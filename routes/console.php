@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('repes:mark-overdue-activities')->hourly();
+Schedule::command('repes:notify-deadlines')->dailyAt('07:00');

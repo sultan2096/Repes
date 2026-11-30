@@ -3,6 +3,9 @@
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Ai\AiController;
+use App\Http\Controllers\BudgetController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ParliamentController;
 use App\Http\Controllers\Ged\DocumentController;
 use App\Http\Controllers\ImportExport\ImportExportController;
 use App\Http\Controllers\Portal\PublicPortalController;
@@ -104,6 +107,12 @@ Route::middleware([
         Route::get('import-export', [ImportExportController::class, 'index'])->name('import-export.index');
         Route::post('import-export/activities', [ImportExportController::class, 'importActivities'])->name('import-export.activities.import');
     });
+
+    Route::middleware(['feature:parliamentary.space', 'permission:parliamentary.access'])->get('parlement', [ParliamentController::class, 'index'])->name('parliament.index');
+    Route::middleware(['feature:budget', 'permission:budget.read'])->get('budget', [BudgetController::class, 'index'])->name('budget.index');
+    Route::middleware(['feature:budget', 'permission:budget.manage'])->post('budget/expenses', [BudgetController::class, 'store'])->name('budget.expenses.store');
+    Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('users', UserController::class)

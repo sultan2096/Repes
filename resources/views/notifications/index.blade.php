@@ -1,0 +1,3 @@
+<x-app-layout><x-slot name="header"><h2 class="font-semibold text-xl">Notifications</h2></x-slot>
+<div class="py-8 max-w-4xl mx-auto sm:px-6 lg:px-8 space-y-4"><form method="post" action="{{ route('notifications.read-all') }}">@csrf<button class="px-3 py-1 border rounded">Tout marquer comme lu</button></form>
+<div class="bg-white rounded shadow divide-y">@forelse($notifications as $n)<div class="p-3 @if(!$n->read_at) font-semibold @endif"><a href="{{ $n->data['url'] ?? '#' }}">{{ $n->data['message'] }}</a><div class="text-xs text-gray-500">{{ $n->created_at->diffForHumans() }}</div></div>@empty<p class="p-4 text-gray-500">Aucune notification.</p>@endforelse</div>{{ $notifications->links() }}</div></x-app-layout>
