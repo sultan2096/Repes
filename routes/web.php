@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Ged\DocumentController;
+use App\Http\Controllers\Ged\MeetingController;
 use App\Http\Controllers\Suivi\ActiviteController;
 use App\Http\Controllers\Suivi\AvancementController;
 use App\Http\Controllers\Suivi\PtbaController;
@@ -44,6 +46,29 @@ Route::middleware([
     Route::post('programmes/{programme}/reports/generate', [ReportController::class, 'generate'])
         ->name('reports.generate')
         ->middleware('permission:reports.generate');
+
+
+    Route::middleware('permission:documents.read')->group(function () {
+        Route::get('documents', [DocumentController::class, 'index'])->name('documents.index');
+        Route::get('documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');
+    });
+    Route::middleware('permission:documents.deposit')->group(function () {
+        Route::get('documents/create', [DocumentController::class, 'create'])->name('documents.create');
+        Route::post('documents', [DocumentController::class, 'store'])->name('documents.store');
+        Route::post('documents/{document}/versions', [DocumentController::class, 'newVersion'])->name('documents.versions.store');
+        Route::delete('documents/{document}', [DocumentController::class, 'destroy'])->name('documents.destroy');
+    });
+
+    Route::middleware('permission:meetings.read')->group(function () {
+        Route::get('meetings', [MeetingController::class, 'index'])->name('meetings.index');
+        Route::get('meetings/{meeting}', [MeetingController::class, 'show'])->whereNumber('meeting')->name('meetings.show');
+    });
+    Route::middleware('permission:meetings.manage')->group(function () {
+        Route::get('meetings/create', [MeetingController::class, 'create'])->name('meetings.create');
+        Route::post('meetings', [MeetingController::class, 'store'])->name('meetings.store');
+        Route::post('meetings/{meeting}/minutes', [MeetingController::class, 'saveMinutes'])->name('meetings.minutes.save');
+        Route::patch('minutes/{minute}/approve', [MeetingController::class, 'approveMinutes'])->name('minutes.approve');
+    });
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('users', UserController::class)

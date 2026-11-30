@@ -1,0 +1,4 @@
+<x-app-layout><x-slot name="header"><h2 class="font-semibold text-xl">Réunions</h2></x-slot>
+<div class="py-8 max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">@if(session('status'))<div class="p-3 bg-green-100 rounded">{{ session('status') }}</div>@endif
+@if(auth()->user()->hasPermission('meetings.manage'))<a href="{{ route('meetings.create') }}" class="inline-block px-4 py-2 bg-[#0B2D4A] text-white rounded">Nouvelle réunion</a>@endif
+<div class="bg-white rounded shadow divide-y">@foreach($meetings as $meeting)<a class="block p-4 hover:bg-gray-50" href="{{ route('meetings.show',$meeting) }}"><strong>{{ $meeting->title }}</strong><br><span class="text-sm text-gray-500">{{ $meeting->starts_at->format('d/m/Y H:i') }} — {{ $meeting->status }} — compte rendu {{ $meeting->minutes?->status ?? 'absent' }}</span></a>@endforeach</div>{{ $meetings->links() }}</div></x-app-layout>
