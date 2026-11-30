@@ -2,6 +2,11 @@
 
 namespace Database\Seeders;
 
+use App\Models\Activite;
+use App\Models\Indicateur;
+use App\Models\Programme;
+use App\Models\Ptba;
+use App\Models\Resultat;
 use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -28,5 +33,33 @@ class DatabaseSeeder extends Seeder
                 ]
             );
         }
+
+        if (app()->environment(['local', 'testing']) || env('REPES_SEED_DEMO', false)) {
+            $this->demoData();
+        }
+    }
+
+    private function demoData(): void
+    {
+        $adminRole = Role::where('code', 'super_admin')->value('id');
+        $agentRole = Role::where('code', 'agent')->value('id');
+        $admin = User::firstOrCreate(['email' => 'admin.demo@repes.local'], [
+            'name' => 'Admin Démo', 'password' => Hash::make('Demo-Repes-123!'), 'role_id' => $adminRole,
+            'active' => true, 'email_verified_at' => now(),
+        ]);
+        $agent = User::firstOrCreate(['email' => 'agent.demo@repes.local'], [
+            'name' => 'Agent Démo', 'password' => Hash::make('Demo-Repes-123!'), 'role_id' => $agentRole,
+            'active' => true, 'email_verified_at' => now(),
+        ]);
+
+        $programme = Programme::firstOrCreate(['title' => 'REPES 2026-2030'], ['description' => 'Programme de renforcement de l’éducation', 'start_date' => '2026-01-01', 'end_date' => '2030-12-31']);
+        $resultat = Resultat::firstOrCreate(['programme_id' => $programme->id, 'code' => 'R1'], ['label' => 'Accès équitable amélioré']);
+        Indicateur::firstOrCreate(['resultat_id' => $resultat->id, 'label' => 'Écoles rénovées'], ['unit' => 'écoles', 'target' => 120, 'actual' => 12]);
+        $ptba = Ptba::firstOrCreate(['programme_id' => $programme->id, 'year' => 2026], ['status' => 'draft']);
+        Activite::firstOrCreate(['ptba_id' => $ptba->id, 'title' => 'Diagnostiquer les écoles pilotes'], [
+            'resultat_id' => $resultat->id, 'description' => 'Collecte des besoins prioritaires',
+            'start_date' => '2026-01-15', 'end_date' => '2026-06-30', 'budget' => 1500000,
+            'owner_id' => $agent->id, 'status' => 'in_progress',
+        ]);
     }
 }

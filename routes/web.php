@@ -6,6 +6,7 @@ use App\Http\Controllers\Ai\AiController;
 use App\Http\Controllers\Ged\DocumentController;
 use App\Http\Controllers\Ged\MeetingController;
 use App\Http\Controllers\Suivi\ActiviteController;
+use App\Http\Controllers\Surveillance\SurveillanceReportController;
 use App\Http\Controllers\Suivi\AvancementController;
 use App\Http\Controllers\Suivi\PtbaController;
 use App\Http\Controllers\Suivi\ReportController;
@@ -14,6 +15,12 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
+});
+
+
+Route::middleware('feature:surveillance')->group(function () {
+    Route::get('surveillance/signaler', [SurveillanceReportController::class, 'create'])->name('surveillance.create');
+    Route::post('surveillance/signalements', [SurveillanceReportController::class, 'store'])->name('surveillance.store');
 });
 
 Route::middleware([
@@ -78,6 +85,13 @@ Route::middleware([
     });
     Route::patch('ai/{aiRequest}/validate', [AiController::class, 'validateProposal'])->name('ai.validate')->middleware('permission:ai.validate');
     Route::patch('ai/{aiRequest}/reject', [AiController::class, 'reject'])->name('ai.reject')->middleware('permission:ai.validate');
+
+
+    Route::middleware(['feature:surveillance', 'permission:surveillance.validate'])->group(function () {
+        Route::get('surveillance/signalements', [SurveillanceReportController::class, 'index'])->name('surveillance.index');
+        Route::patch('surveillance/signalements/{report}/validate', [SurveillanceReportController::class, 'validateReport'])->name('surveillance.validate');
+        Route::patch('surveillance/signalements/{report}/reject', [SurveillanceReportController::class, 'reject'])->name('surveillance.reject');
+    });
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('users', UserController::class)
