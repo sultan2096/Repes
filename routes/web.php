@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Ai\AiController;
 use App\Http\Controllers\Ged\DocumentController;
 use App\Http\Controllers\Ged\MeetingController;
 use App\Http\Controllers\Suivi\ActiviteController;
@@ -69,6 +70,14 @@ Route::middleware([
         Route::post('meetings/{meeting}/minutes', [MeetingController::class, 'saveMinutes'])->name('meetings.minutes.save');
         Route::patch('minutes/{minute}/approve', [MeetingController::class, 'approveMinutes'])->name('minutes.approve');
     });
+
+
+    Route::middleware('permission:ai.use')->group(function () {
+        Route::get('ai', [AiController::class, 'index'])->name('ai.index');
+        Route::post('ai', [AiController::class, 'store'])->name('ai.store');
+    });
+    Route::patch('ai/{aiRequest}/validate', [AiController::class, 'validateProposal'])->name('ai.validate')->middleware('permission:ai.validate');
+    Route::patch('ai/{aiRequest}/reject', [AiController::class, 'reject'])->name('ai.reject')->middleware('permission:ai.validate');
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('users', UserController::class)
