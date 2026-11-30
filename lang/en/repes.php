@@ -2,6 +2,7 @@
 
 return [
     'ui' => [
+        'map_legend' => 'Legend: orange = pending, green = validated, red = rejected. Basemap © OpenStreetMap.',
         'gap' => 'Gap',
         'period' => 'Period',
         'period_execution' => 'Execution by period (planned vs realized)',

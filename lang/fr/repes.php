@@ -2,6 +2,7 @@
 
 return [
     'ui' => [
+        'map_legend' => 'Légende : orange = en attente, vert = validé, rouge = rejeté. Fond de carte © OpenStreetMap.',
         'gap' => 'Écart',
         'period' => 'Période',
         'period_execution' => 'Exécution par période (prévu vs réalisé)',

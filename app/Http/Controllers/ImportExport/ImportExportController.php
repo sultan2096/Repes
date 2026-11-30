@@ -17,13 +17,22 @@ class ImportExportController extends Controller
 {
     public function index() { return view('import_export.index'); }
 
+    private static function csvSafe(mixed $value): mixed
+    {
+        if (is_string($value) && $value !== '' && in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'".$value;
+        }
+
+        return $value;
+    }
+
     public function exportActivities()
     {
         AuditLogger::record('export.activities');
         return response()->streamDownload(function () {
             $out=fopen('php://output','w');
             fputcsv($out,['ptba_id','resultat_id','titre','debut','fin','budget','statut','taux']);
-            Activite::with('avancements')->chunk(500,function($rows)use($out){foreach($rows as $a)fputcsv($out,[$a->ptba_id,$a->resultat_id,$a->title,$a->start_date?->format('Y-m-d'),$a->end_date?->format('Y-m-d'),$a->budget,$a->status,$a->currentRate()]);});
+            Activite::with('avancements')->chunk(500,function($rows)use($out){foreach($rows as $a)fputcsv($out,array_map(self::csvSafe(...),[$a->ptba_id,$a->resultat_id,$a->title,$a->start_date?->format('Y-m-d'),$a->end_date?->format('Y-m-d'),$a->budget,$a->status,$a->currentRate()]));});
             fclose($out);
         },'activites-repes.csv',['Content-Type'=>'text/csv']);
     }

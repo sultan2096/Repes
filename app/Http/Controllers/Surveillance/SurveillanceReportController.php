@@ -13,7 +13,24 @@ class SurveillanceReportController extends Controller
     public function index(Request $request)
     {
         abort_unless($request->user()->hasPermission('surveillance.validate'), 403);
-        return view('surveillance.index', ['reports'=>SurveillanceReport::latest()->paginate(20)]);
+        $status = $request->input('status');
+        abort_if($status && ! in_array($status, ['pending', 'validated', 'rejected'], true), 422);
+
+        $reports = SurveillanceReport::when($status, fn ($q) => $q->where('status', $status))
+            ->latest()->paginate(20)->withQueryString();
+
+        $mapReports = SurveillanceReport::when($status, fn ($q) => $q->where('status', $status))
+            ->whereNotNull('latitude')->whereNotNull('longitude')
+            ->latest()->limit(500)->get()
+            ->map(fn ($r) => [
+                'latitude' => (float) $r->latitude,
+                'longitude' => (float) $r->longitude,
+                'type' => $r->type,
+                'status' => $r->status,
+                'date' => $r->submitted_at?->format('d/m/Y') ?? '',
+            ])->values();
+
+        return view('surveillance.index', ['reports' => $reports, 'mapReports' => $mapReports, 'status' => $status]);
     }
 
     public function create() { return view('surveillance.create'); }
