@@ -13,18 +13,50 @@
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
-                        Tableau de bord
+                        {{ __('repes.nav.dashboard') }}
                     </x-nav-link>
+                    @if (auth()->user()->hasPermission('ptba.read'))
+                        <x-nav-link href="{{ route('ptba.index') }}" :active="request()->routeIs('ptba.*')">{{ __('repes.nav.ptba') }}</x-nav-link>
+                        <x-nav-link href="{{ route('activites.index') }}" :active="request()->routeIs('activites.*')">{{ __('repes.nav.activities') }}</x-nav-link>
+                    @endif
+                    @if (auth()->user()->hasPermission('reports.read'))
+                        <x-nav-link href="{{ route('reports.index') }}" :active="request()->routeIs('reports.*')">{{ __('repes.nav.reports') }}</x-nav-link>
+                    @endif
+                    @if (auth()->user()->hasPermission('documents.read'))
+                        <x-nav-link href="{{ route('documents.index') }}" :active="request()->routeIs('documents.*')">{{ __('repes.nav.documents') }}</x-nav-link>
+                    @endif
+                    @if (auth()->user()->hasPermission('meetings.read'))
+                        <x-nav-link href="{{ route('meetings.index') }}" :active="request()->routeIs('meetings.*')">{{ __('repes.nav.meetings') }}</x-nav-link>
+                    @endif
+                    @if (auth()->user()->hasPermission('budget.read') && \App\Support\Repes::enabled('budget'))
+                        <x-nav-link href="{{ route('budget.index') }}" :active="request()->routeIs('budget.*')">{{ __('repes.nav.budget') }}</x-nav-link>
+                    @endif
+                    @if (auth()->user()->hasPermission('parliamentary.access') && \App\Support\Repes::enabled('parliamentary.space'))
+                        <x-nav-link href="{{ route('parliament.index') }}" :active="request()->routeIs('parliament.*')">{{ __('repes.nav.parliament') }}</x-nav-link>
+                    @endif
+                    @if (auth()->user()->hasPermission('ai.use'))
+                        <x-nav-link href="{{ route('ai.index') }}" :active="request()->routeIs('ai.*')">{{ __('repes.nav.ai') }}</x-nav-link>
+                    @endif
+                    @if (auth()->user()->hasPermission('imports.manage'))
+                        <x-nav-link href="{{ route('import-export.index') }}" :active="request()->routeIs('import-export.*')">{{ __('repes.nav.import_export') }}</x-nav-link>
+                    @endif
+                    @if (auth()->user()->hasPermission('surveillance.validate') && \App\Support\Repes::enabled('surveillance'))
+                        <x-nav-link href="{{ route('surveillance.index') }}" :active="request()->routeIs('surveillance.*')">{{ __('repes.nav.surveillance') }}</x-nav-link>
+                    @endif
+                    <x-nav-link href="{{ route('notifications.index') }}" :active="request()->routeIs('notifications.*')">{{ __('repes.nav.notifications') }}</x-nav-link>
                     @if (auth()->user()->hasPermission('users.manage'))
                         <x-nav-link href="{{ route('admin.users.index') }}" :active="request()->routeIs('admin.users.*')">
-                            Utilisateurs
+                            {{ __('repes.nav.users') }}
                         </x-nav-link>
                     @endif
                     @if (auth()->user()->hasPermission('audit.view'))
                         <x-nav-link href="{{ route('admin.audit-logs.index') }}" :active="request()->routeIs('admin.audit-logs.*')">
-                            Audit
+                            {{ __('repes.nav.audit') }}
                         </x-nav-link>
                     @endif
+                    <x-nav-link href="{{ route('locale.switch', ['locale' => app()->getLocale() === 'fr' ? 'en' : 'fr']) }}">
+                        {{ app()->getLocale() === 'fr' ? 'EN' : 'FR' }}
+                    </x-nav-link>
                 </div>
             </div>
 

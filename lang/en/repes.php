@@ -1,2 +1,46 @@
 <?php
-return ['portal_title'=>'REPES public portal','documents'=>'Public documents','programmes'=>'Programmes','reports'=>'Reports','language'=>'Language'];
+
+return [
+    'portal_title' => 'REPES public portal',
+    'documents' => 'Public documents',
+    'programmes' => 'Programmes',
+    'reports' => 'Reports',
+    'language' => 'Language',
+    'nav' => [
+        'dashboard' => 'Dashboard',
+        'ptba' => 'AWPB',
+        'activities' => 'Activities',
+        'reports' => 'Reports',
+        'documents' => 'Documents',
+        'meetings' => 'Meetings',
+        'budget' => 'Budget',
+        'parliament' => 'Parliamentary space',
+        'ai' => 'AI assistance',
+        'import_export' => 'Import / export',
+        'notifications' => 'Notifications',
+        'surveillance' => 'Reports',
+        'users' => 'Users',
+        'audit' => 'Audit',
+    ],
+    'dashboard' => [
+        'activities' => 'Activities',
+        'late' => 'Late',
+        'completed' => 'Completed',
+        'global_rate' => 'Overall rate',
+        'by_status' => 'Activities by status',
+        'pending_validations' => 'Pending validations',
+        'budget_by_activity' => 'Budget by activity (planned vs spent)',
+        'deadlines' => 'Deadlines within 30 days',
+        'no_deadline' => 'No upcoming deadline.',
+    ],
+    'common' => [
+        'create' => 'Create',
+        'save' => 'Save',
+        'search' => 'Search',
+        'download' => 'Download',
+        'validate' => 'Validate',
+        'reject' => 'Reject',
+        'edit' => 'Edit',
+        'status' => 'Status',
+    ],
+];

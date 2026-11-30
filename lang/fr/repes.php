@@ -1,2 +1,46 @@
 <?php
-return ['portal_title'=>'Portail public REPES','documents'=>'Documents publics','programmes'=>'Programmes','reports'=>'Rapports','language'=>'Langue'];
+
+return [
+    'portal_title' => 'Portail public REPES',
+    'documents' => 'Documents publics',
+    'programmes' => 'Programmes',
+    'reports' => 'Rapports',
+    'language' => 'Langue',
+    'nav' => [
+        'dashboard' => 'Tableau de bord',
+        'ptba' => 'PTBA',
+        'activities' => 'Activités',
+        'reports' => 'Rapports',
+        'documents' => 'Documents',
+        'meetings' => 'Réunions',
+        'budget' => 'Budget',
+        'parliament' => 'Espace parlementaire',
+        'ai' => 'Assistance IA',
+        'import_export' => 'Import / export',
+        'notifications' => 'Notifications',
+        'surveillance' => 'Signalements',
+        'users' => 'Utilisateurs',
+        'audit' => 'Audit',
+    ],
+    'dashboard' => [
+        'activities' => 'Activités',
+        'late' => 'En retard',
+        'completed' => 'Terminées',
+        'global_rate' => 'Taux global',
+        'by_status' => 'Activités par statut',
+        'pending_validations' => 'Validations en attente',
+        'budget_by_activity' => 'Budget par activité (prévu vs consommé)',
+        'deadlines' => 'Échéances à 30 jours',
+        'no_deadline' => 'Aucune échéance proche.',
+    ],
+    'common' => [
+        'create' => 'Créer',
+        'save' => 'Enregistrer',
+        'search' => 'Rechercher',
+        'download' => 'Télécharger',
+        'validate' => 'Valider',
+        'reject' => 'Rejeter',
+        'edit' => 'Modifier',
+        'status' => 'Statut',
+    ],
+];
