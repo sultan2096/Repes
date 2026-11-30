@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\AuditLogController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Ai\AiController;
 use App\Http\Controllers\Ged\DocumentController;
+use App\Http\Controllers\ImportExport\ImportExportController;
+use App\Http\Controllers\Portal\PublicPortalController;
 use App\Http\Controllers\Ged\MeetingController;
 use App\Http\Controllers\Suivi\ActiviteController;
 use App\Http\Controllers\Surveillance\SurveillanceReportController;
@@ -13,9 +15,12 @@ use App\Http\Controllers\Suivi\ReportController;
 use App\Services\DashboardService;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::middleware('feature:portal.public')->get('/', [PublicPortalController::class, 'index'])->name('portal.index');
+Route::get('lang/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, ['fr', 'en'], true), 404);
+    session(['locale' => $locale]);
+    return back();
+})->name('locale.switch');
 
 
 Route::middleware('feature:surveillance')->group(function () {
@@ -91,6 +96,13 @@ Route::middleware([
         Route::get('surveillance/signalements', [SurveillanceReportController::class, 'index'])->name('surveillance.index');
         Route::patch('surveillance/signalements/{report}/validate', [SurveillanceReportController::class, 'validateReport'])->name('surveillance.validate');
         Route::patch('surveillance/signalements/{report}/reject', [SurveillanceReportController::class, 'reject'])->name('surveillance.reject');
+    });
+
+
+    Route::middleware('permission:exports.manage')->get('import-export/activities/export', [ImportExportController::class, 'exportActivities'])->name('import-export.activities.export');
+    Route::middleware('permission:imports.manage')->group(function () {
+        Route::get('import-export', [ImportExportController::class, 'index'])->name('import-export.index');
+        Route::post('import-export/activities', [ImportExportController::class, 'importActivities'])->name('import-export.activities.import');
     });
 
     Route::prefix('admin')->name('admin.')->group(function () {
