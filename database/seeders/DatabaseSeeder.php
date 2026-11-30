@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use App\Models\Activite;
 use App\Models\Indicateur;
+use App\Models\Page;
 use App\Models\Programme;
 use App\Models\Ptba;
 use App\Models\Resultat;
@@ -60,6 +61,19 @@ class DatabaseSeeder extends Seeder
             'resultat_id' => $resultat->id, 'description' => 'Collecte des besoins prioritaires',
             'start_date' => '2026-01-15', 'end_date' => '2026-06-30', 'budget' => 1500000,
             'owner_id' => $agent->id, 'status' => 'in_progress',
+        ]);
+
+        Page::firstOrCreate(['slug' => 'repes'], [
+            'title_fr' => 'Le réseau REPES', 'title_en' => 'The REPES network',
+            'body_fr' => 'Présentation du réseau — contenu à compléter par le responsable communication.',
+            'body_en' => 'Presentation of the network — content to be completed by the communication officer.',
+            'is_published' => true,
+        ]);
+        Page::firstOrCreate(['slug' => 'principes'], [
+            'title_fr' => 'Les 10 principes', 'title_en' => 'The 10 principles',
+            'body_fr' => 'Les 10 principes — contenu à compléter par le responsable communication.',
+            'body_en' => 'The 10 principles — content to be completed by the communication officer.',
+            'is_published' => true,
         ]);
     }
 }

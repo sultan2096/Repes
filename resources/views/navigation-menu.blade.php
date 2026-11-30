@@ -44,6 +44,9 @@
                         <x-nav-link href="{{ route('surveillance.index') }}" :active="request()->routeIs('surveillance.*')">{{ __('repes.nav.surveillance') }}</x-nav-link>
                     @endif
                     <x-nav-link href="{{ route('notifications.index') }}" :active="request()->routeIs('notifications.*')">{{ __('repes.nav.notifications') }}</x-nav-link>
+                    @if (auth()->user()->hasPermission('content.manage'))
+                        <x-nav-link href="{{ route('admin.content.index') }}" :active="request()->routeIs('admin.content.*')">{{ __('repes.nav.content') }}</x-nav-link>
+                    @endif
                     @if (auth()->user()->hasPermission('users.manage'))
                         <x-nav-link href="{{ route('admin.users.index') }}" :active="request()->routeIs('admin.users.*')">
                             {{ __('repes.nav.users') }}

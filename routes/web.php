@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuditLogController;
+use App\Http\Controllers\Admin\ContentController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Ai\AiController;
 use App\Http\Controllers\BudgetController;
@@ -19,6 +20,18 @@ use App\Services\DashboardService;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('feature:portal.public')->get('/', [PublicPortalController::class, 'index'])->name('portal.index');
+Route::middleware('feature:portal.public')->group(function () {
+    Route::get('actualites', [PublicPortalController::class, 'posts'])->name('portal.posts');
+    Route::get('actualites/{post}', [PublicPortalController::class, 'post'])->name('portal.post');
+    Route::get('agenda', [PublicPortalController::class, 'agenda'])->name('portal.agenda');
+    Route::get('galerie', [PublicPortalController::class, 'gallery'])->name('portal.gallery');
+    Route::get('publications', [PublicPortalController::class, 'publications'])->name('portal.publications');
+    Route::get('partenaires', [PublicPortalController::class, 'partners'])->name('portal.partners');
+    Route::get('contact', [PublicPortalController::class, 'contact'])->name('portal.contact');
+    Route::post('contact', [PublicPortalController::class, 'sendContact'])->name('portal.contact.send');
+    Route::get('pages/{slug}', [PublicPortalController::class, 'page'])->name('portal.page');
+});
+
 Route::get('lang/{locale}', function (string $locale) {
     abort_unless(in_array($locale, ['fr', 'en'], true), 404);
     session(['locale' => $locale]);
@@ -121,6 +134,15 @@ Route::middleware([
         Route::patch('users/{user}/reset-2fa', [UserController::class, 'resetTwoFactor'])
             ->name('users.reset-2fa')
             ->middleware('permission:users.manage');
+        Route::middleware('permission:content.manage')->group(function () {
+            Route::get('contenus', [ContentController::class, 'index'])->name('content.index');
+            Route::post('contenus/posts', [ContentController::class, 'storePost'])->name('content.posts.store');
+            Route::patch('contenus/posts/{post}', [ContentController::class, 'updatePost'])->name('content.posts.update');
+            Route::patch('contenus/pages/{page}', [ContentController::class, 'updatePage'])->name('content.pages.update');
+            Route::post('contenus/events', [ContentController::class, 'storeEvent'])->name('content.events.store');
+            Route::post('contenus/gallery', [ContentController::class, 'storeGalleryItem'])->name('content.gallery.store');
+            Route::patch('contenus/messages/{message}/read', [ContentController::class, 'markMessageRead'])->name('content.messages.read');
+        });
         Route::get('audit-logs', [AuditLogController::class, 'index'])
             ->name('audit-logs.index')
             ->middleware('permission:audit.view');
