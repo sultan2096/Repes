@@ -29,4 +29,5 @@
     </ul>
     @endif
 </section>
+    <div class="mt-8 rounded-[20px] bg-white p-5 shadow-md"><x-share-buttons :title="__('repes.portal.agenda')" /></div>
 @endsection

@@ -42,6 +42,8 @@
     </ul>
     <div class="mt-8">{{ $documents->links() }}</div>
 
+    <div class="mt-8 rounded-[20px] bg-white p-5 shadow-md"><x-share-buttons :title="__('repes.portal.publications')" /></div>
+
     @if($reports->isNotEmpty())
     <h2 class="mt-12 font-display text-2xl font-bold text-[#0B2D4A]">{{ __('repes.ui.reports') }}</h2>
     <ul class="mt-5 divide-y divide-slate-100 rounded-[20px] bg-white px-6 shadow-md">

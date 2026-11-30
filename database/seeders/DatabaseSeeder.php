@@ -117,5 +117,17 @@ class DatabaseSeeder extends Seeder
             'duration' => 6000,
             'active' => true,
         ]);
+
+        // Réseaux sociaux officiels du REPES — modifiables depuis le back-office
+        $socialLinks = [
+            ['network' => 'linkedin', 'url' => 'https://www.linkedin.com/in/repes-sn-659908452', 'position' => 1],
+            ['network' => 'facebook', 'url' => 'https://www.facebook.com/share/1ABZPn344g/?mibextid=wwXIfr', 'position' => 2],
+            ['network' => 'instagram', 'url' => 'https://www.instagram.com/repes_sn', 'position' => 3],
+            ['network' => 'tiktok', 'url' => 'https://www.tiktok.com/@repes78', 'position' => 4],
+            ['network' => 'x', 'url' => 'https://x.com/repes', 'position' => 5],
+        ];
+        foreach ($socialLinks as $link) {
+            \App\Models\SocialLink::updateOrCreate(['network' => $link['network']], $link + ['active' => true]);
+        }
     }
 }

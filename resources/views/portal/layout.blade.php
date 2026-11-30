@@ -53,6 +53,17 @@
         </nav>
 
         <div class="flex items-center gap-3">
+            {{-- Réseaux sociaux officiels --}}
+            @if($socialLinks->isNotEmpty())
+            <div class="hidden items-center gap-1.5 xl:flex" aria-label="{{ __('repes.portal.follow_us') }}">
+                @foreach($socialLinks as $link)
+                <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer" class="flex h-8 w-8 items-center justify-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-[#F2C300] focus-visible:ring-2 focus-visible:ring-[#F2C300]" aria-label="{{ $link->networkLabel() }}">
+                    <x-social-icon :network="$link->network" class="h-4 w-4" />
+                </a>
+                @endforeach
+            </div>
+            @endif
+
             {{-- Sélecteur de langue --}}
             <div class="hidden items-center rounded-full border border-white/25 text-xs font-semibold sm:flex" role="group" aria-label="{{ __('repes.language') }}">
                 <a href="/lang/fr" class="rounded-l-full px-2.5 py-1.5 {{ app()->getLocale() === 'fr' ? 'bg-white text-[#0B2D4A]' : 'text-white/80 hover:text-white' }}" @if(app()->getLocale() === 'fr') aria-current="true" @endif>FR</a>
