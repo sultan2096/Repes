@@ -53,6 +53,12 @@ class DatabaseSeeder extends Seeder
             'active' => true, 'email_verified_at' => now(),
         ]);
 
+        User::firstOrCreate(['email' => 'admin.repes.demo@repes.local'], [
+            'name' => 'Admin REPES Démo', 'password' => Hash::make('Demo-Repes-123!'),
+            'role_id' => Role::where('code', 'admin_repes')->value('id'),
+            'active' => true, 'email_verified_at' => now(),
+        ]);
+
         foreach ([
             'coordinateur' => 'Coordonnateur Démo',
             'suivi_evaluation' => 'Suivi-Évaluation Démo',

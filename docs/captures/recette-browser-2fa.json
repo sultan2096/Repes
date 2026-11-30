@@ -1,0 +1,82 @@
+[
+ {
+  "test": "raf: connexion 2FA complete",
+  "ok": true,
+  "detail": "http://localhost:8090/dashboard"
+ },
+ {
+  "test": "raf: GET /budget == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "raf: GET /ptba == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "raf: GET /documents == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "raf: GET /admin/users refuse",
+  "ok": true,
+  "detail": "status=403"
+ },
+ {
+  "test": "raf: GET /admin/contenus refuse",
+  "ok": true,
+  "detail": "status=403"
+ },
+ {
+  "test": "raf: GET /parlement refuse",
+  "ok": true,
+  "detail": "status=403"
+ },
+ {
+  "test": "raf: GET /meetings refuse",
+  "ok": true,
+  "detail": "status=403"
+ },
+ {
+  "test": "raf: sidebar sans admin/users",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "super_admin: connexion 2FA complete",
+  "ok": true,
+  "detail": "http://localhost:8090/dashboard"
+ },
+ {
+  "test": "super_admin: GET /admin/users == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "super_admin: GET /admin/contenus == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "super_admin: GET /ptba == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "super_admin: GET /budget == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "super_admin: GET /import-export == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "super_admin: sidebar sans admin/users",
+  "ok": false,
+  "detail": ""
+ }
+]

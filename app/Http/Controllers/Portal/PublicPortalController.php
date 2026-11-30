@@ -114,7 +114,7 @@ class PublicPortalController extends Controller
             'documents' => $query->paginate(12)->withQueryString(),
             'reports' => Rapport::latest()->limit(8)->get(),
             'categories' => Document::where('visibility', 'public')->where('status', 'published')->whereNotNull('category')->distinct()->orderBy('category')->pluck('category'),
-            'years' => Document::where('visibility', 'public')->where('status', 'published')->selectRaw('EXTRACT(YEAR FROM created_at) as y')->distinct()->orderByDesc('y')->pluck('y'),
+            'years' => Document::where('visibility', 'public')->where('status', 'published')->get(['created_at'])->map(fn ($d) => $d->created_at?->year)->filter()->unique()->sortDesc()->values(),
         ]);
     }
 

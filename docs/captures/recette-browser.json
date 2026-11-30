@@ -1,0 +1,122 @@
+[
+ {
+  "test": "agent: connexion aboutit au tableau de bord",
+  "ok": true,
+  "detail": "http://localhost:8090/dashboard"
+ },
+ {
+  "test": "agent: voit Activités dans la navigation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "agent: ne voit PAS Administration utilisateurs",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "agent: ne voit PAS le lien budget dans la navigation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "agent: accès direct /budget refusé",
+  "ok": true,
+  "detail": "http://localhost:8090/budget"
+ },
+ {
+  "test": "agent: GET /budget != 200",
+  "ok": true,
+  "detail": "status=403"
+ },
+ {
+  "test": "agent: GET /admin/users != 200",
+  "ok": true,
+  "detail": "status=403"
+ },
+ {
+  "test": "agent: GET /ptba == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "agent: page activités accessible et rendue",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "partenaire: connexion aboutit",
+  "ok": true,
+  "detail": "http://localhost:8090/dashboard"
+ },
+ {
+  "test": "partenaire: GET /parlement != 200",
+  "ok": true,
+  "detail": "status=403"
+ },
+ {
+  "test": "partenaire: GET /budget != 200",
+  "ok": true,
+  "detail": "status=403"
+ },
+ {
+  "test": "partenaire: GET /documents == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "partenaire: GET /ptba != 200",
+  "ok": true,
+  "detail": "status=403"
+ },
+ {
+  "test": "suivi_evaluation: GET /import-export == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "suivi_evaluation: GET /admin/users != 200",
+  "ok": true,
+  "detail": "status=403"
+ },
+ {
+  "test": "suivi_evaluation: GET /reports == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "communication: GET /admin/contenus == 200",
+  "ok": true,
+  "detail": "status=200"
+ },
+ {
+  "test": "communication: GET /budget != 200",
+  "ok": true,
+  "detail": "status=403"
+ },
+ {
+  "test": "communication: GET /ptba != 200",
+  "ok": true,
+  "detail": "status=403"
+ },
+ {
+  "test": "parlementaire: compte sans 2FA redirigé vers configuration 2FA ou dashboard",
+  "ok": true,
+  "detail": "http://localhost:8090/two-factor-challenge"
+ },
+ {
+  "test": "portail: accueil rendu avec hero",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "portail: icônes réseaux sociaux officiels présents",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "test": "portail: chatbot REPES AI présent",
+  "ok": true,
+  "detail": ""
+ }
+]

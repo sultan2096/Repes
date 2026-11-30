@@ -266,7 +266,6 @@
         <div class="mt-4">{{ $messages->appends(request()->except('messages'))->links() }}</div>
     </section>
 </div>
-</x-app-layout>
 {{-- Réseaux sociaux --}}
 <section class="r-card mt-8" aria-labelledby="titre-social-admin">
     <h2 id="titre-social-admin" class="font-display text-lg font-bold text-[#0B2D4A]">Réseaux sociaux</h2>
@@ -301,5 +300,6 @@
         <button class="r-btn-primary !py-2 text-sm">Ajouter</button>
     </form>
 </section>
-@endsection
+</x-app-layout>
+
 
