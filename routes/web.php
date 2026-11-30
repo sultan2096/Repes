@@ -122,6 +122,16 @@ Route::middleware([
     Route::middleware('permission:imports.manage')->group(function () {
         Route::get('import-export', [ImportExportController::class, 'index'])->name('import-export.index');
         Route::post('import-export/activities', [ImportExportController::class, 'importActivities'])->name('import-export.activities.import');
+        Route::post('import-export/indicateurs', [ImportExportController::class, 'importIndicateurs'])->name('import-export.indicateurs.import');
+        Route::post('import-export/parlementaires', [ImportExportController::class, 'importParlementaires'])->name('import-export.parlementaires.import');
+    });
+
+    Route::middleware('permission:partners.read')->get('partenaires-interne', [App\Http\Controllers\PartnerController::class, 'index'])->name('partners.index');
+    Route::middleware('permission:partners.manage')->group(function () {
+        Route::post('partenaires-interne', [App\Http\Controllers\PartnerController::class, 'store'])->name('partners.store');
+        Route::patch('partenaires-interne/{partner}', [App\Http\Controllers\PartnerController::class, 'update'])->name('partners.update');
+        Route::post('partenaires-interne/{partner}/contacts', [App\Http\Controllers\PartnerController::class, 'storeContact'])->name('partners.contacts.store');
+        Route::delete('contacts-partenaires/{contact}', [App\Http\Controllers\PartnerController::class, 'destroyContact'])->name('partners.contacts.destroy');
     });
 
     Route::middleware(['feature:parliamentary.space', 'permission:parliamentary.access'])->get('parlement', [ParliamentController::class, 'index'])->name('parliament.index');

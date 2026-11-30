@@ -8,4 +8,8 @@ class Partner extends Model
 {
     protected $fillable = ['name','organization','email','active'];
     protected function casts(): array { return ['active'=>'boolean']; }
+    public function contacts(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(PartnerContact::class);
+    }
 }

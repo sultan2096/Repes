@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Journal d’audit</h2>
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('repes.ui.audit_log') }}</h2>
     </x-slot>
 
     <div class="py-8">
@@ -18,14 +18,14 @@
                     <x-label for="to" value="Au" />
                     <x-input id="to" name="to" type="date" value="{{ request('to') }}" class="mt-1" />
                 </div>
-                <x-button>Filtrer</x-button>
+                <x-button>{{ __('repes.ui.filter') }}</x-button>
             </form>
 
             <div class="bg-white shadow sm:rounded-lg p-6 overflow-x-auto">
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
                     <thead>
                         <tr class="text-left text-gray-500">
-                            <th class="py-2 pe-4">Date</th><th class="py-2 pe-4">Utilisateur</th><th class="py-2 pe-4">Action</th><th class="py-2 pe-4">Objet</th><th class="py-2 pe-4">IP</th><th class="py-2">Détails</th>
+                            <th class="py-2 pe-4">{{ __('repes.ui.date') }}</th><th class="py-2 pe-4">{{ __('repes.ui.user') }}</th><th class="py-2 pe-4">{{ __('repes.ui.action') }}</th><th class="py-2 pe-4">{{ __('repes.ui.subject') }}</th><th class="py-2 pe-4">{{ __('repes.ui.ip') }}</th><th class="py-2">{{ __('repes.ui.details') }}</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-100">

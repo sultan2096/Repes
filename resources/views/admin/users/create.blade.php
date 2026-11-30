@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">Inviter un utilisateur</h2>
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('repes.ui.invite_user') }}</h2>
     </x-slot>
 
     <div class="py-8">
@@ -24,8 +24,8 @@
                 </div>
 
                 <div class="flex justify-end gap-3">
-                    <a href="{{ route('admin.users.index') }}" class="px-4 py-2 text-sm text-gray-700">Annuler</a>
-                    <x-button>Envoyer l’invitation</x-button>
+                    <a href="{{ route('admin.users.index') }}" class="px-4 py-2 text-sm text-gray-700">{{ __('repes.ui.cancel') }}</a>
+                    <x-button>{{ __('repes.ui.send_invitation') }}</x-button>
                 </div>
             </form>
         </div>

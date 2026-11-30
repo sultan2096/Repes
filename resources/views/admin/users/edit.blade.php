@@ -26,18 +26,18 @@
                     <div>
                         <x-label for="locale" value="Langue" />
                         <select id="locale" name="locale" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm">
-                            <option value="fr" @selected(old('locale', $user->locale) === 'fr')>Français</option>
-                            <option value="en" @selected(old('locale', $user->locale) === 'en')>English</option>
+                            <option value="fr" @selected(old('locale', $user->locale) === 'fr')>{{ __('repes.ui.french') }}</option>
+                            <option value="en" @selected(old('locale', $user->locale) === 'en')>{{ __('repes.ui.english') }}</option>
                         </select>
                     </div>
                     <label class="flex items-end gap-2 pb-2">
                         <input type="checkbox" name="active" value="1" class="rounded" @checked(old('active', $user->active))>
-                        <span>Compte actif</span>
+                        <span>{{ __('repes.ui.active_account') }}</span>
                     </label>
                 </div>
 
                 <fieldset>
-                    <legend class="font-medium text-gray-800 mb-2">Permissions additionnelles</legend>
+                    <legend class="font-medium text-gray-800 mb-2">{{ __('repes.ui.extra_permissions') }}</legend>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         @foreach ($permissions as $module => $modulePermissions)
                             <div class="border rounded-md p-3">
@@ -54,8 +54,8 @@
                 </fieldset>
 
                 <div class="flex justify-end gap-3">
-                    <a href="{{ route('admin.users.index') }}" class="px-4 py-2 text-sm text-gray-700">Annuler</a>
-                    <x-button>Enregistrer</x-button>
+                    <a href="{{ route('admin.users.index') }}" class="px-4 py-2 text-sm text-gray-700">{{ __('repes.ui.cancel') }}</a>
+                    <x-button>{{ __('repes.ui.save') }}</x-button>
                 </div>
             </form>
         </div>

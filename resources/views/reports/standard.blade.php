@@ -7,14 +7,14 @@
 @foreach ($programme->resultats as $resultat)
     <h2>{{ $resultat->code }} — {{ $resultat->label }}</h2>
     <p>Taux d’exécution pondéré : {{ $resultat->executionRate() ?? 'N/A' }} %</p>
-    <h3>Indicateurs</h3>
-    <table><thead><tr><th>Indicateur</th><th>Cible</th><th>Réel</th><th>Atteinte</th></tr></thead><tbody>
+    <h3>{{ __('repes.ui.indicators') }}</h3>
+    <table><thead><tr><th>{{ __('repes.ui.indicator') }}</th><th>{{ __('repes.ui.target') }}</th><th>{{ __('repes.ui.actual') }}</th><th>{{ __('repes.ui.reached') }}</th></tr></thead><tbody>
     @foreach ($resultat->indicateurs as $indicateur)
         <tr><td>{{ $indicateur->label }}</td><td>{{ $indicateur->target }} {{ $indicateur->unit }}</td><td>{{ $indicateur->actual }} {{ $indicateur->unit }}</td><td>{{ $indicateur->achievementRate() ?? 'N/A' }} %</td></tr>
     @endforeach
     </tbody></table>
-    <h3>Activités</h3>
-    <table><thead><tr><th>Activité</th><th>Échéance</th><th>Statut</th><th>Budget</th><th>Taux</th></tr></thead><tbody>
+    <h3>{{ __('repes.ui.activities') }}</h3>
+    <table><thead><tr><th>{{ __('repes.ui.activity') }}</th><th>{{ __('repes.ui.deadline') }}</th><th>{{ __('repes.ui.status') }}</th><th>{{ __('repes.ui.budget') }}</th><th>{{ __('repes.ui.rate') }}</th></tr></thead><tbody>
     @foreach ($resultat->activites as $activite)
         <tr><td>{{ $activite->title }}</td><td>{{ $activite->end_date->format('d/m/Y') }}</td><td>{{ $activite->status }}</td><td>{{ number_format((float) $activite->budget, 0, ',', ' ') }}</td><td>{{ $activite->currentRate() }} %</td></tr>
     @endforeach
