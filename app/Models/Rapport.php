@@ -10,7 +10,7 @@ class Rapport extends Model
 {
     protected $fillable = [
         'programme_id', 'report_template_id', 'type', 'title', 'period_start', 'period_end',
-        'file_pdf', 'file_excel', 'generated_by', 'generated_at', 'metadata',
+        'file_pdf', 'file_excel', 'file_word', 'generated_by', 'generated_at', 'metadata',
     ];
 
     protected function casts(): array

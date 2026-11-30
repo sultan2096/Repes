@@ -29,6 +29,8 @@ class ReportGenerationTest extends TestCase
         $this->assertInstanceOf(Rapport::class, $report);
         Storage::assertExists($report->file_pdf);
         Storage::assertExists($report->file_excel);
+        Storage::assertExists($report->file_word);
+        $this->assertStringStartsWith('PK', Storage::get($report->file_word));
         $this->assertDatabaseHas('audit_logs', ['action' => 'report.generated', 'user_id' => $user->id]);
 
         $this->expectException(LogicException::class);

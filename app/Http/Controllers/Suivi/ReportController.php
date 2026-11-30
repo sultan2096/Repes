@@ -31,8 +31,8 @@ class ReportController extends Controller
 
     public function download(Rapport $report, string $format)
     {
-        abort_unless(in_array($format, ['pdf', 'excel'], true), 404);
-        $path = $format === 'pdf' ? $report->file_pdf : $report->file_excel;
+        abort_unless(in_array($format, ['pdf', 'excel', 'word'], true), 404);
+        $path = match ($format) { 'pdf' => $report->file_pdf, 'excel' => $report->file_excel, default => $report->file_word };
         abort_unless(Storage::exists($path), 404);
 
         return Storage::download($path);
