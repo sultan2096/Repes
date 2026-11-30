@@ -1,5 +1,17 @@
 @extends('portal.layout')
+@section('title', __('repes.portal.gallery') . ' — ' . __('repes.portal_title'))
 @section('content')
-<h2>{{ __('repes.portal.gallery') }}</h2>
-<div class="grid">@forelse($items as $item)<div class="card"><img class="gal" loading="lazy" src="{{ asset('storage/'.$item->image_path) }}" alt="{{ $item->localizedTitle() }}">@if($item->title_fr)<p>{{ $item->localizedTitle() }}</p>@endif</div>@empty<p>{{ __('repes.portal.no_photos') }}</p>@endforelse</div>
+@include('portal._bandeau', ['titre' => __('repes.portal.gallery')])
+<section class="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        @forelse($items as $item)
+        <li class="overflow-hidden rounded-[20px] bg-white shadow-md transition hover:-translate-y-1 hover:shadow-lg">
+            <img class="h-56 w-full object-cover" loading="lazy" src="{{ asset('storage/' . $item->image_path) }}" alt="{{ $item->localizedTitle() }}">
+            @if($item->title_fr)<p class="p-4 text-sm font-semibold text-[#0B2D4A]">{{ $item->localizedTitle() }}</p>@endif
+        </li>
+        @empty
+        <li class="col-span-full rounded-[20px] bg-white p-10 text-center text-slate-400 shadow">{{ __('repes.portal.no_photos') }}</li>
+        @endforelse
+    </ul>
+</section>
 @endsection

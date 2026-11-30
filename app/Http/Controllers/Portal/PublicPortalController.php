@@ -10,6 +10,7 @@ use App\Models\GalleryItem;
 use App\Models\Page;
 use App\Models\Partner;
 use App\Models\Post;
+use App\Models\Principle;
 use App\Models\Programme;
 use App\Models\Rapport;
 use App\Services\SearchService;
@@ -19,10 +20,22 @@ class PublicPortalController extends Controller
 {
     public function index()
     {
+        $programme = Programme::with('resultats')->first();
+
         return view('portal.index', [
-            'programmes' => Programme::with('resultats.indicateurs')->get(),
+            'programme' => $programme,
             'posts' => Post::where('status', 'published')->latest('published_at')->limit(3)->get(),
             'events' => Event::where('is_published', true)->where('starts_at', '>=', now())->orderBy('starts_at')->limit(3)->get(),
+            'principles' => Principle::orderBy('position')->get(),
+            'partners' => Partner::where('active', true)->orderBy('name')->get(),
+            'publications' => Document::where('visibility', 'public')->where('status', 'published')->latest()->limit(3)->get(),
+            'stats' => [
+                'activites' => \App\Models\Activite::count(),
+                'partenaires' => Partner::where('active', true)->count(),
+                'resultats' => $programme?->resultats->count() ?? 0,
+                'annees' => $programme ? ($programme->start_date ? $programme->start_date->format('Y') : '2026') . '–' . ($programme->end_date ? $programme->end_date->format('Y') : '2029') : '2026–2029',
+            ],
+            'programmePage' => Page::where('slug', 'programme')->first(),
         ]);
     }
 
@@ -65,9 +78,9 @@ class PublicPortalController extends Controller
 
     public function page(string $slug)
     {
-        abort_unless(in_array($slug, ['repes', 'principes'], true), 404);
+        abort_unless(in_array($slug, ['repes', 'principes', 'programme'], true), 404);
         $page = Page::where('slug', $slug)->where('is_published', true)->firstOrFail();
-        return view('portal.page', ['page' => $page]);
+        return view('portal.page', ['page' => $page, 'principles' => $slug === 'principes' ? Principle::orderBy('position')->get() : collect()]);
     }
 
     public function search(Request $request, SearchService $search)

@@ -78,6 +78,13 @@ class DatabaseSeeder extends Seeder
             'owner_id' => $agent->id, 'status' => 'in_progress',
         ]);
 
+        Page::firstOrCreate(['slug' => 'programme'], [
+            'title_fr' => 'Le programme O5 Sénégal EJF 2026',
+            'title_en' => 'The O5 Senegal EJF 2026 programme',
+            'body_fr' => 'Le programme « O5 Sénégal EJF 2026 / GPS 2 » promeut les principes de transparence et renforce la surveillance participative des pêches au Sénégal. — contenu à compléter par le responsable communication.',
+            'body_en' => 'The programme promotes transparency principles and strengthens participatory fisheries monitoring in Senegal. — content to be completed.',
+            'is_published' => true,
+        ]);
         Page::firstOrCreate(['slug' => 'repes'], [
             'title_fr' => 'Le réseau REPES', 'title_en' => 'The REPES network',
             'body_fr' => 'Présentation du réseau — contenu à compléter par le responsable communication.',
@@ -90,5 +97,14 @@ class DatabaseSeeder extends Seeder
             'body_en' => 'The 10 principles — content to be completed by the communication officer.',
             'is_published' => true,
         ]);
+
+        // Charte : 10 principes provisoires, editables dans le back-office contenus (EF-16)
+        foreach (range(1, 10) as $pos) {
+            \App\Models\Principle::firstOrCreate(['position' => $pos], [
+                'title_fr' => 'Principe ' . $pos . ' — intitulé provisoire à éditer',
+                'title_en' => 'Principle ' . $pos . ' — provisional title to edit',
+                'is_provisional' => true,
+            ]);
+        }
     }
 }

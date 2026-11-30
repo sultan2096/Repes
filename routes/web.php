@@ -152,6 +152,7 @@ Route::middleware([
             Route::post('contenus/posts', [ContentController::class, 'storePost'])->name('content.posts.store');
             Route::patch('contenus/posts/{post}', [ContentController::class, 'updatePost'])->name('content.posts.update');
             Route::patch('contenus/pages/{page}', [ContentController::class, 'updatePage'])->name('content.pages.update');
+            Route::patch('contenus/principes/{principle}', [ContentController::class, 'updatePrinciple'])->name('content.principles.update');
             Route::post('contenus/events', [ContentController::class, 'storeEvent'])->name('content.events.store');
             Route::post('contenus/gallery', [ContentController::class, 'storeGalleryItem'])->name('content.gallery.store');
             Route::patch('contenus/messages/{message}/read', [ContentController::class, 'markMessageRead'])->name('content.messages.read');

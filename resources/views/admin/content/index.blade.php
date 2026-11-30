@@ -3,7 +3,7 @@
 @if($errors->any())<div class="p-3 bg-red-100 rounded">{{ $errors->first() }}</div>@endif
 
 <section class="bg-white p-4 rounded shadow"><h3 class="font-bold text-lg">{{ __('repes.content.news') }}</h3>
-<form method="post" action="{{ route('admin.content.posts.store') }}" class="space-y-2 border-b pb-4 mb-4">@csrf
+<form method="post" action="{{ route('admin.content.posts.store') }}" enctype="multipart/form-data" class="space-y-2 border-b pb-4 mb-4">@csrf
 <input name="title_fr" placeholder="Titre (FR)" class="border rounded p-2 w-full" required>
 <input name="title_en" placeholder="Title (EN)" class="border rounded p-2 w-full">
 <textarea name="body_fr" rows="4" placeholder="Texte (FR) — mise en forme simple, un paragraphe par ligne" class="border rounded p-2 w-full" required></textarea>
@@ -52,6 +52,20 @@
 <input name="title_en" placeholder="Title (EN)" class="border rounded p-2 w-full">
 <button class="px-3 py-2 bg-[#128C8A] text-white rounded">{{ __('repes.common.create') }}</button></form>
 <div class="flex flex-wrap gap-3">@foreach($gallery as $item)<div class="w-32"><img src="{{ asset('storage/'.$item->image_path) }}" class="rounded w-full"><p class="text-xs">{{ $item->title_fr }}</p></div>@endforeach</div></section>
+
+<section class="bg-white p-4 rounded shadow"><h3 class="font-bold text-lg">{{ __('repes.portal.charter_title') }}</h3>
+<p class="text-sm text-gray-500 mb-3">{{ __('repes.portal.provisional_notice') }}</p>
+@foreach($principles as $principle)
+<form method="post" action="{{ route('admin.content.principles.update',$principle) }}" class="space-y-2 border-b py-3">@csrf @method('patch')
+<div class="flex gap-2 items-center"><span class="font-bold text-[#128C8A] w-8">{{ str_pad($principle->position,2,'0',STR_PAD_LEFT) }}</span>
+<input name="title_fr" value="{{ $principle->title_fr }}" class="border rounded px-2 py-1 flex-1" placeholder="Titre FR">
+<input name="title_en" value="{{ $principle->title_en }}" class="border rounded px-2 py-1 flex-1" placeholder="Title EN">
+<button class="bg-[#0B2D4A] text-white px-3 py-1 rounded">{{ __('repes.common.save') }}</button></div>
+<input name="description_fr" value="{{ $principle->description_fr }}" class="border rounded px-2 py-1 w-full" placeholder="Description FR (optionnelle)">
+<input name="description_en" value="{{ $principle->description_en }}" class="border rounded px-2 py-1 w-full" placeholder="Description EN (optional)">
+</form>
+@endforeach
+</section>
 
 <section class="bg-white p-4 rounded shadow"><h3 class="font-bold text-lg">{{ __('repes.content.messages') }}</h3>
 @forelse($messages as $message)<div class="border-b py-2 {{ $message->read_at ? 'opacity-60' : '' }}"><p><strong>{{ $message->subject }}</strong> — {{ $message->name }} ({{ $message->email }}) · {{ $message->created_at->format('d/m/Y H:i') }}</p><p class="text-sm">{{ $message->message }}</p>@unless($message->read_at)<form method="post" action="{{ route('admin.content.messages.read',$message) }}">@csrf @method('patch')<button class="text-sm text-[#128C8A]">{{ __('repes.content.mark_read') }}</button></form>@endunless</div>@empty<p>{{ __('repes.content.no_messages') }}</p>@endforelse

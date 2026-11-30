@@ -1,15 +1,136 @@
-<!doctype html><html lang="{{ app()->getLocale() }}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>@yield('title', __('repes.portal_title'))</title><style>body{font-family:Inter,Arial,sans-serif;margin:0;background:#f6f8fa;color:#123}header{background:#0B2D4A;color:white;padding:20px 8vw}header a{color:white;text-decoration:none}nav{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:.95em}main{max-width:1050px;margin:auto;padding:24px}.card{background:white;margin:14px 0;padding:18px;border-radius:10px;box-shadow:0 1px 4px #0002}a{color:#128C8A}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}.btn{display:inline-block;background:#128C8A;color:white;padding:8px 16px;border-radius:6px;border:0;text-decoration:none;cursor:pointer}input,textarea{width:100%;padding:8px;margin:4px 0 12px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}.flash{background:#e6f7e6;border:1px solid #8c8;padding:10px;border-radius:6px}footer{text-align:center;color:#678;padding:20px;font-size:.85em}img.gal{width:100%;border-radius:8px}</style></head><body><header><h1 style="margin:0"><a href="{{ route('portal.index') }}">{{ __('repes.portal_title') }}</a></h1><nav>
-<a href="{{ route('portal.index') }}">{{ __('repes.portal.home') }}</a>
-<a href="{{ route('portal.index') }}#programmes">{{ __('repes.portal.programme') }}</a>
-<a href="{{ route('portal.page','repes') }}">REPES</a>
-<a href="{{ route('portal.partners') }}">{{ __('repes.portal.partners') }}</a>
-<a href="{{ route('portal.page','principes') }}">{{ __('repes.portal.principles') }}</a>
-<a href="{{ route('portal.posts') }}">{{ __('repes.portal.news') }}</a>
-<a href="{{ route('portal.publications') }}">{{ __('repes.portal.publications') }}</a>
-<a href="{{ route('portal.agenda') }}">{{ __('repes.portal.agenda') }}</a>
-<a href="{{ route('portal.gallery') }}">{{ __('repes.portal.gallery') }}</a>
-<a href="{{ route('portal.contact') }}">{{ __('repes.portal.contact') }}</a>
-<form method="get" action="{{ route('portal.search') }}" style="margin-left:auto;display:inline"><input name="q" placeholder="{{ __('repes.portal.search_placeholder') }}" style="width:150px;padding:4px;margin:0;border-radius:4px;border:0"></form><span>{{ __('repes.language') }} : <a href="/lang/fr">FR</a> / <a href="/lang/en">EN</a></span></nav></header><main>
-@if(session('status'))<p class="flash">{{ session('status') }}</p>@endif
+<!doctype html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@yield('title', __('repes.portal_title'))</title>
+<meta name="description" content="{{ __('repes.portal.intro') }}">
+@vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="bg-[#F3F6F8] font-sans text-slate-800 antialiased">
+
+{{-- Bande tricolore du Sénégal --}}
+<div class="flex h-1.5 w-full" role="presentation" aria-hidden="true">
+    <div class="w-1/3 bg-[#00853F]"></div>
+    <div class="w-1/3 bg-[#FDEF42]"></div>
+    <div class="w-1/3 bg-[#E31B23]"></div>
+</div>
+
+{{-- En-tête institutionnel --}}
+<header class="bg-[#0B2D4A] text-white shadow-lg" x-data="{ open: false }">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <a href="{{ route('portal.index') }}" class="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2C300] rounded">
+            <img src="{{ asset('assets/repes/logos/repes-logo.jpg') }}" alt="{{ __('repes.portal_title') }}" class="h-12 w-12 rounded-xl bg-white object-contain p-1">
+            <span class="leading-tight">
+                <span class="block font-display text-xl font-bold tracking-wide">REPES</span>
+                <span class="hidden text-[11px] text-white/70 sm:block">{{ __('repes.portal.tagline') }}</span>
+            </span>
+        </a>
+
+        {{-- Menu bureau --}}
+        <nav class="hidden items-center gap-1 text-sm lg:flex" aria-label="{{ __('repes.portal.main_nav') }}">
+            <a class="rounded-full px-3 py-2 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#F2C300] {{ request()->routeIs('portal.index') ? 'bg-white/15 font-semibold' : '' }}" href="{{ route('portal.index') }}">{{ __('repes.portal.home') }}</a>
+            <a class="rounded-full px-3 py-2 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#F2C300]" href="{{ route('portal.index') }}#programme">{{ __('repes.portal.programme') }}</a>
+            <a class="rounded-full px-3 py-2 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#F2C300] {{ request()->is('pages/repes') ? 'bg-white/15 font-semibold' : '' }}" href="{{ route('portal.page', 'repes') }}">REPES</a>
+            <a class="rounded-full px-3 py-2 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#F2C300] {{ request()->is('pages/principes') ? 'bg-white/15 font-semibold' : '' }}" href="{{ route('portal.page', 'principes') }}">{{ __('repes.portal.charter') }}</a>
+            <a class="rounded-full px-3 py-2 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#F2C300] {{ request()->routeIs('portal.posts') || request()->routeIs('portal.post') ? 'bg-white/15 font-semibold' : '' }}" href="{{ route('portal.posts') }}">{{ __('repes.portal.news') }}</a>
+            <a class="rounded-full px-3 py-2 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#F2C300] {{ request()->routeIs('portal.publications') ? 'bg-white/15 font-semibold' : '' }}" href="{{ route('portal.publications') }}">{{ __('repes.portal.publications') }}</a>
+            <a class="rounded-full px-3 py-2 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#F2C300] {{ request()->routeIs('portal.agenda') ? 'bg-white/15 font-semibold' : '' }}" href="{{ route('portal.agenda') }}">{{ __('repes.portal.agenda') }}</a>
+            <a class="rounded-full px-3 py-2 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#F2C300] {{ request()->routeIs('portal.contact') ? 'bg-white/15 font-semibold' : '' }}" href="{{ route('portal.contact') }}">{{ __('repes.portal.contact') }}</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+            {{-- Sélecteur de langue --}}
+            <div class="hidden items-center rounded-full border border-white/25 text-xs font-semibold sm:flex" role="group" aria-label="{{ __('repes.language') }}">
+                <a href="/lang/fr" class="rounded-l-full px-2.5 py-1.5 {{ app()->getLocale() === 'fr' ? 'bg-white text-[#0B2D4A]' : 'text-white/80 hover:text-white' }}" @if(app()->getLocale() === 'fr') aria-current="true" @endif>FR</a>
+                <a href="/lang/en" class="rounded-r-full px-2.5 py-1.5 {{ app()->getLocale() === 'en' ? 'bg-white text-[#0B2D4A]' : 'text-white/80 hover:text-white' }}" @if(app()->getLocale() === 'en') aria-current="true" @endif>EN</a>
+            </div>
+            <a href="{{ route('login') }}" class="hidden rounded-full bg-[#F2C300] px-5 py-2 text-sm font-semibold text-[#0B2D4A] shadow transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:ring-2 focus-visible:ring-white sm:inline-block">{{ __('repes.portal.login') }}</a>
+
+            {{-- Bouton menu mobile --}}
+            <button type="button" @click="open = !open" :aria-expanded="open.toString()" aria-controls="menu-mobile" class="rounded-lg p-2 transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#F2C300] lg:hidden" aria-label="{{ __('repes.portal.menu') }}">
+                <svg x-show="!open" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                <svg x-show="open" x-cloak class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+        </div>
+    </div>
+
+    {{-- Menu mobile repliable (Alpine) --}}
+    <nav id="menu-mobile" x-show="open" x-cloak x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0 -translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" class="border-t border-white/10 px-4 pb-4 lg:hidden" aria-label="{{ __('repes.portal.main_nav') }}">
+        <div class="flex flex-col gap-1 pt-3 text-sm">
+            <a class="rounded-lg px-3 py-2.5 hover:bg-white/10" href="{{ route('portal.index') }}">{{ __('repes.portal.home') }}</a>
+            <a class="rounded-lg px-3 py-2.5 hover:bg-white/10" href="{{ route('portal.index') }}#programme">{{ __('repes.portal.programme') }}</a>
+            <a class="rounded-lg px-3 py-2.5 hover:bg-white/10" href="{{ route('portal.page', 'repes') }}">REPES</a>
+            <a class="rounded-lg px-3 py-2.5 hover:bg-white/10" href="{{ route('portal.page', 'principes') }}">{{ __('repes.portal.charter') }}</a>
+            <a class="rounded-lg px-3 py-2.5 hover:bg-white/10" href="{{ route('portal.posts') }}">{{ __('repes.portal.news') }}</a>
+            <a class="rounded-lg px-3 py-2.5 hover:bg-white/10" href="{{ route('portal.publications') }}">{{ __('repes.portal.publications') }}</a>
+            <a class="rounded-lg px-3 py-2.5 hover:bg-white/10" href="{{ route('portal.agenda') }}">{{ __('repes.portal.agenda') }}</a>
+            <a class="rounded-lg px-3 py-2.5 hover:bg-white/10" href="{{ route('portal.gallery') }}">{{ __('repes.portal.gallery') }}</a>
+            <a class="rounded-lg px-3 py-2.5 hover:bg-white/10" href="{{ route('portal.partners') }}">{{ __('repes.portal.partners') }}</a>
+            <a class="rounded-lg px-3 py-2.5 hover:bg-white/10" href="{{ route('portal.contact') }}">{{ __('repes.portal.contact') }}</a>
+            <div class="mt-2 flex items-center gap-3 border-t border-white/10 pt-3">
+                <a href="/lang/fr" class="rounded-full px-3 py-1.5 text-xs font-semibold {{ app()->getLocale() === 'fr' ? 'bg-white text-[#0B2D4A]' : 'border border-white/30' }}">FR</a>
+                <a href="/lang/en" class="rounded-full px-3 py-1.5 text-xs font-semibold {{ app()->getLocale() === 'en' ? 'bg-white text-[#0B2D4A]' : 'border border-white/30' }}">EN</a>
+                <a href="{{ route('login') }}" class="ml-auto rounded-full bg-[#F2C300] px-5 py-2 text-sm font-semibold text-[#0B2D4A]">{{ __('repes.portal.login') }}</a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<main id="contenu">
+@if(session('status'))
+    <div class="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
+        <p class="rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800" role="status">{{ session('status') }}</p>
+    </div>
+@endif
 @yield('content')
-</main><footer>REPES DIGITAL — {{ date('Y') }}</footer></body></html>
+</main>
+
+{{-- Pied de page institutionnel --}}
+<footer class="mt-16 bg-[#0B2D4A] text-white">
+    <div class="flex h-1 w-full" aria-hidden="true">
+        <div class="w-1/3 bg-[#00853F]"></div>
+        <div class="w-1/3 bg-[#FDEF42]"></div>
+        <div class="w-1/3 bg-[#E31B23]"></div>
+    </div>
+    <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+        <div>
+            <div class="flex items-center gap-3">
+                <img src="{{ asset('assets/repes/logos/repes-logo.jpg') }}" alt="" class="h-10 w-10 rounded-lg bg-white object-contain p-1" aria-hidden="true">
+                <span class="font-display text-lg font-bold">REPES</span>
+            </div>
+            <p class="mt-4 text-sm leading-relaxed text-white/70">{{ __('repes.portal.footer_about') }}</p>
+        </div>
+        <nav aria-label="{{ __('repes.portal.programme') }}">
+            <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-[#F2C300]">{{ __('repes.portal.programme') }}</h2>
+            <ul class="mt-4 space-y-2 text-sm text-white/75">
+                <li><a class="transition hover:text-white" href="{{ route('portal.index') }}#programme">{{ __('repes.portal.programme') }}</a></li>
+                <li><a class="transition hover:text-white" href="{{ route('portal.page', 'principes') }}">{{ __('repes.portal.charter') }}</a></li>
+                <li><a class="transition hover:text-white" href="{{ route('portal.publications') }}">{{ __('repes.portal.publications') }}</a></li>
+                <li><a class="transition hover:text-white" href="{{ route('portal.partners') }}">{{ __('repes.portal.partners') }}</a></li>
+            </ul>
+        </nav>
+        <nav aria-label="{{ __('repes.portal.network') }}">
+            <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-[#F2C300]">{{ __('repes.portal.network') }}</h2>
+            <ul class="mt-4 space-y-2 text-sm text-white/75">
+                <li><a class="transition hover:text-white" href="{{ route('portal.page', 'repes') }}">REPES</a></li>
+                <li><a class="transition hover:text-white" href="{{ route('portal.posts') }}">{{ __('repes.portal.news') }}</a></li>
+                <li><a class="transition hover:text-white" href="{{ route('portal.agenda') }}">{{ __('repes.portal.agenda') }}</a></li>
+                <li><a class="transition hover:text-white" href="{{ route('portal.gallery') }}">{{ __('repes.portal.gallery') }}</a></li>
+            </ul>
+        </nav>
+        <div>
+            <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-[#F2C300]">{{ __('repes.portal.contact') }}</h2>
+            <ul class="mt-4 space-y-2 text-sm text-white/75">
+                <li>{{ __('repes.portal.footer_address') }}</li>
+                <li><a class="transition hover:text-white" href="{{ route('portal.contact') }}">{{ __('repes.portal.contact_form') }}</a></li>
+                <li><a class="transition hover:text-white" href="{{ route('login') }}">{{ __('repes.portal.secure_area') }}</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="border-t border-white/10 py-5 text-center text-xs text-white/50">
+        REPES DIGITAL — {{ __('repes.portal.footer_rights') }} © {{ date('Y') }}
+    </div>
+</footer>
+</body>
+</html>

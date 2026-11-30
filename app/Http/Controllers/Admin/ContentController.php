@@ -8,6 +8,7 @@ use App\Models\Event;
 use App\Models\GalleryItem;
 use App\Models\Page;
 use App\Models\Post;
+use App\Models\Principle;
 use Illuminate\Http\Request;
 
 class ContentController extends Controller
@@ -20,6 +21,7 @@ class ContentController extends Controller
             'events' => Event::orderByDesc('starts_at')->paginate(10, ['*'], 'events'),
             'gallery' => GalleryItem::orderBy('sort_order')->get(),
             'messages' => ContactMessage::latest()->paginate(10, ['*'], 'messages'),
+            'principles' => Principle::orderBy('position')->get(),
         ]);
     }
 
@@ -31,7 +33,11 @@ class ContentController extends Controller
             'body_fr' => 'required|string',
             'body_en' => 'nullable|string',
             'action' => 'required|in:draft,publish',
+            'image' => 'nullable|image|max:4096',
         ]);
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('posts', 'public');
+        }
         $post = Post::create($data + [
             'author_id' => $request->user()->id,
             'status' => $data['action'] === 'publish' ? 'published' : 'draft',
@@ -58,6 +64,21 @@ class ContentController extends Controller
         }
         $post->save();
         return back()->with('status', __('repes.content.saved'));
+    }
+
+
+    public function updatePrinciple(Request $request, Principle $principle)
+    {
+        $data = $request->validate([
+            'title_fr' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'description_fr' => 'nullable|string|max:2000',
+            'description_en' => 'nullable|string|max:2000',
+        ]);
+        $principle->update($data + ['is_provisional' => false]);
+        \App\Services\AuditLogger::record('content.principle.updated', $principle);
+
+        return back()->with('status', 'Principe mis à jour.');
     }
 
     public function updatePage(Request $request, Page $page)
