@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Activite;
 use App\Models\Avancement;
 use App\Models\User;
+use App\Notifications\RepesAlertNotification;
 use App\Support\AuditLogger;
 use DomainException;
 
@@ -57,6 +58,12 @@ class ProgressionService
 
         AuditLogger::record('advancement.validated', $progress, ['rate' => $progress->rate], $validator->id);
 
+        $progress->author?->notify(new RepesAlertNotification(
+            'advancement_validated',
+            'Avancement validé : '.$activity->title.' ('.$progress->rate.' %)',
+            route('activites.show', $activity)
+        ));
+
         return $progress;
     }
 
@@ -81,6 +88,12 @@ class ProgressionService
         $activity->forceFill(['status' => $activity->isOverdue() ? Activite::STATUS_LATE : Activite::STATUS_IN_PROGRESS])->save();
 
         AuditLogger::record('advancement.rejected', $progress, ['reason' => $reason], $validator->id);
+
+        $progress->author?->notify(new RepesAlertNotification(
+            'advancement_rejected',
+            'Avancement rejeté : '.$activity->title.' — '.$reason,
+            route('activites.show', $activity)
+        ));
 
         return $progress;
     }

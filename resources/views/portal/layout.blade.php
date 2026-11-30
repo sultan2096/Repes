@@ -9,7 +9,7 @@
 <a href="{{ route('portal.agenda') }}">{{ __('repes.portal.agenda') }}</a>
 <a href="{{ route('portal.gallery') }}">{{ __('repes.portal.gallery') }}</a>
 <a href="{{ route('portal.contact') }}">{{ __('repes.portal.contact') }}</a>
-<span style="margin-left:auto">{{ __('repes.language') }} : <a href="/lang/fr">FR</a> / <a href="/lang/en">EN</a></span></nav></header><main>
+<form method="get" action="{{ route('portal.search') }}" style="margin-left:auto;display:inline"><input name="q" placeholder="{{ __('repes.portal.search_placeholder') }}" style="width:150px;padding:4px;margin:0;border-radius:4px;border:0"></form><span>{{ __('repes.language') }} : <a href="/lang/fr">FR</a> / <a href="/lang/en">EN</a></span></nav></header><main>
 @if(session('status'))<p class="flash">{{ session('status') }}</p>@endif
 @yield('content')
 </main><footer>REPES DIGITAL — {{ date('Y') }}</footer></body></html>

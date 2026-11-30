@@ -10,3 +10,5 @@ Artisan::command('inspire', function () {
 
 Schedule::command('repes:mark-overdue-activities')->hourly();
 Schedule::command('repes:notify-deadlines')->dailyAt('07:00');
+
+Schedule::command('repes:remind-actions')->dailyAt('07:30');

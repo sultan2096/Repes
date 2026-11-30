@@ -29,6 +29,7 @@ Route::middleware('feature:portal.public')->group(function () {
     Route::get('partenaires', [PublicPortalController::class, 'partners'])->name('portal.partners');
     Route::get('contact', [PublicPortalController::class, 'contact'])->name('portal.contact');
     Route::post('contact', [PublicPortalController::class, 'sendContact'])->name('portal.contact.send');
+    Route::get('recherche', [PublicPortalController::class, 'search'])->name('portal.search');
     Route::get('pages/{slug}', [PublicPortalController::class, 'page'])->name('portal.page');
 });
 
@@ -96,7 +97,9 @@ Route::middleware([
         Route::get('meetings/create', [MeetingController::class, 'create'])->name('meetings.create');
         Route::post('meetings', [MeetingController::class, 'store'])->name('meetings.store');
         Route::post('meetings/{meeting}/minutes', [MeetingController::class, 'saveMinutes'])->name('meetings.minutes.save');
+        Route::patch('meeting-actions/{action}/complete', [MeetingController::class, 'completeAction'])->name('meeting-actions.complete')->withoutMiddleware('permission:meetings.manage');
         Route::patch('minutes/{minute}/approve', [MeetingController::class, 'approveMinutes'])->name('minutes.approve');
+        Route::post('meetings/{meeting}/actions', [MeetingController::class, 'storeAction'])->name('meetings.actions.store');
     });
 
 

@@ -14,4 +14,5 @@ class Meeting extends Model
     public function organizer(): BelongsTo { return $this->belongsTo(User::class,'organizer_id'); }
     public function participants(): HasMany { return $this->hasMany(MeetingParticipant::class); }
     public function minutes(): HasOne { return $this->hasOne(Minute::class); }
+    public function actions(): HasMany { return $this->hasMany(MeetingAction::class); }
 }

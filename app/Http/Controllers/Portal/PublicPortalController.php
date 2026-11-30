@@ -12,6 +12,7 @@ use App\Models\Partner;
 use App\Models\Post;
 use App\Models\Programme;
 use App\Models\Rapport;
+use App\Services\SearchService;
 use Illuminate\Http\Request;
 
 class PublicPortalController extends Controller
@@ -67,6 +68,12 @@ class PublicPortalController extends Controller
         abort_unless(in_array($slug, ['repes', 'principes'], true), 404);
         $page = Page::where('slug', $slug)->where('is_published', true)->firstOrFail();
         return view('portal.page', ['page' => $page]);
+    }
+
+    public function search(Request $request, SearchService $search)
+    {
+        $query = (string) $request->q;
+        return view('portal.search', ['query' => $query, 'results' => $search->searchPublic($query)]);
     }
 
     public function contact()

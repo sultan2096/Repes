@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Ged;
 
 use App\Http\Controllers\Controller;
 use App\Models\Document;
+use App\Models\User;
+use App\Notifications\RepesAlertNotification;
 use App\Support\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -17,7 +19,10 @@ class DocumentController extends Controller
         $documents = Document::query()
             ->when(! $user->hasPermission('documents.internal'), fn ($q) => $q->where('visibility', '!=', 'internal'))
             ->when(! $user->hasPermission('documents.parliamentary'), fn ($q) => $q->where('visibility', '!=', 'parliamentary'))
-            ->when($request->filled('q'), fn ($q) => $q->where('title', 'like', '%'.$request->q.'%'))
+            ->when($request->filled('q'), function ($q) use ($request) {
+                $like = '%'.str_replace(['%', '_'], ['\%', '\_'], $request->q).'%';
+                $q->where(fn ($s) => $s->where('title', 'like', $like)->orWhere('category', 'like', $like)->orWhere('original_name', 'like', $like));
+            })
             ->latest()->paginate(20)->withQueryString();
         return view('documents.index', compact('documents'));
     }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Ged;
 
 use App\Http\Controllers\Controller;
 use App\Models\Meeting;
+use App\Models\MeetingAction;
 use App\Models\Minute;
 use App\Models\Partner;
 use App\Models\User;
@@ -36,8 +37,8 @@ class MeetingController extends Controller
 
     public function show(Meeting $meeting)
     {
-        $meeting->load(['participants.user','participants.partner','minutes']);
-        return view('meetings.show', compact('meeting'));
+        $meeting->load(['participants.user','participants.partner','minutes','actions.owner']);
+        return view('meetings.show', ['meeting' => $meeting, 'users' => User::where('active', true)->orderBy('name')->get()]);
     }
 
     public function saveMinutes(Request $request, Meeting $meeting)
@@ -61,6 +62,32 @@ class MeetingController extends Controller
         $minute->update(['status'=>'approved','approved_by'=>$request->user()->id,'approved_at'=>now()]);
         AuditLogger::record('minutes.approved', $minute);
         return back()->with('status','Compte rendu approuvé et figé.');
+    }
+
+
+    public function storeAction(Request $request, Meeting $meeting)
+    {
+        abort_unless($request->user()->hasPermission('meetings.manage'), 403);
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'owner_id' => ['nullable', 'exists:users,id'],
+            'due_date' => ['required', 'date'],
+        ]);
+        $action = $meeting->actions()->create($data + ['status' => MeetingAction::STATUS_OPEN]);
+        AuditLogger::record('meeting_action.created', $action);
+        return back()->with('status', 'Action enregistrée.');
+    }
+
+    public function completeAction(Request $request, MeetingAction $action)
+    {
+        abort_unless(
+            $request->user()->hasPermission('meetings.manage') || $request->user()->id === $action->owner_id,
+            403
+        );
+        abort_if($action->status === MeetingAction::STATUS_DONE, 422, 'Action déjà clôturée.');
+        $action->update(['status' => MeetingAction::STATUS_DONE, 'completed_at' => now()]);
+        AuditLogger::record('meeting_action.completed', $action);
+        return back()->with('status', 'Action clôturée.');
     }
 
     private function validateData(Request $request): array

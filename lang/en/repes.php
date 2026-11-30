@@ -32,6 +32,12 @@ return [
         'contact_subject' => 'Subject',
         'contact_send' => 'Send',
         'contact_sent' => 'Your message has been sent. Thank you.',
+        'search_placeholder' => 'Search…',
+        'no_results' => 'No results.',
+    ],
+    'notifications' => [
+        'mail_greeting' => 'Hello :name,',
+        'mail_action' => 'View',
     ],
     'content' => [
         'title' => 'Public site content',
