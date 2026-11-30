@@ -8,6 +8,7 @@ use App\Models\MeetingAction;
 use App\Models\Minute;
 use App\Models\Partner;
 use App\Models\User;
+use App\Notifications\RepesAlertNotification;
 use App\Support\AuditLogger;
 use Illuminate\Http\Request;
 
@@ -32,6 +33,16 @@ class MeetingController extends Controller
             $meeting->participants()->create($type === 'user' ? ['user_id'=>$id] : ['partner_id'=>$id]);
         }
         AuditLogger::record('meeting.created', $meeting);
+
+        foreach ($meeting->participants()->whereNotNull('user_id')->with('user')->get() as $participant) {
+            if ($participant->user && $participant->user->id !== $request->user()->id) {
+                $participant->user->notify(new RepesAlertNotification(
+                    'meeting_invitation',
+                    'Convocation : '.$meeting->title.' — '.$meeting->starts_at->format('d/m/Y H:i'),
+                    route('meetings.show', $meeting)
+                ));
+            }
+        }
         return redirect()->route('meetings.show', $meeting)->with('status','Réunion créée.');
     }
 

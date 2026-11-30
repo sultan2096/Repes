@@ -53,6 +53,21 @@ class DatabaseSeeder extends Seeder
             'active' => true, 'email_verified_at' => now(),
         ]);
 
+        foreach ([
+            'coordinateur' => 'Coordonnateur Démo',
+            'suivi_evaluation' => 'Suivi-Évaluation Démo',
+            'resp_admin_financier' => 'RAF Démo',
+            'resp_communication' => 'Communication Démo',
+            'parlementaire' => 'Parlementaire Démo',
+            'partenaire' => 'Partenaire Démo',
+        ] as $code => $name) {
+            User::firstOrCreate(['email' => str_replace('_', '.', $code).'.demo@repes.local'], [
+                'name' => $name, 'password' => Hash::make('Demo-Repes-123!'),
+                'role_id' => Role::where('code', $code)->value('id'),
+                'active' => true, 'email_verified_at' => now(),
+            ]);
+        }
+
         $programme = Programme::firstOrCreate(['title' => 'REPES 2026-2030'], ['description' => 'Programme de renforcement de l’éducation', 'start_date' => '2026-01-01', 'end_date' => '2030-12-31']);
         $resultat = Resultat::firstOrCreate(['programme_id' => $programme->id, 'code' => 'R1'], ['label' => 'Accès équitable amélioré']);
         Indicateur::firstOrCreate(['resultat_id' => $resultat->id, 'label' => 'Écoles rénovées'], ['unit' => 'écoles', 'target' => 120, 'actual' => 12]);

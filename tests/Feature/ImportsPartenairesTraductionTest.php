@@ -138,4 +138,12 @@ class ImportsPartenairesTraductionTest extends TestCase
             $this->assertArrayHasKey($key, $en['ui'], "Missing EN key: $key");
         }
     }
+
+    public function test_demo_seeder_creates_one_account_per_role(): void
+    {
+        $this->seed(\Database\Seeders\DatabaseSeeder::class);
+        foreach (['admin', 'coordinateur', 'suivi.evaluation', 'resp.admin.financier', 'resp.communication', 'parlementaire', 'partenaire', 'agent'] as $prefix) {
+            $this->assertDatabaseHas('users', ['email' => $prefix.'.demo@repes.local']);
+        }
+    }
 }

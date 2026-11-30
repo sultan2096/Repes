@@ -134,4 +134,18 @@ class NotificationsRelancesRechercheTest extends TestCase
         ])->assertRedirect();
         $this->assertDatabaseHas('meeting_actions', ['title' => 'Préparer le compte rendu', 'status' => 'open']);
     }
+
+    public function test_meeting_participants_are_notified_on_creation(): void
+    {
+        Notification::fake();
+        $manager = $this->userWithRole('coordinateur', ['meetings.manage', 'meetings.read']);
+        $participant = User::factory()->create();
+
+        $this->actingAs($manager)->post('/meetings', [
+            'title' => 'Comité de pilotage', 'type' => 'copil', 'starts_at' => now()->addDays(3)->toDateTimeString(),
+            'participants' => ['user:'.$participant->id],
+        ]);
+
+        Notification::assertSentTo($participant, RepesAlertNotification::class, fn ($n) => $n->type === 'meeting_invitation');
+    }
 }
