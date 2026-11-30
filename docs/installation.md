@@ -10,7 +10,7 @@ docker compose up --build
 
 La plateforme est ensuite disponible sur `http://localhost:8080`. L’entrypoint applique les migrations, charge les rôles/permissions et crée le premier administrateur si `REPES_ADMIN_EMAIL` et `REPES_ADMIN_PASSWORD` sont fournis.
 
-Compte de démonstration local si non changé : `admin.demo@repes.local` / `Demo-Repes-123!` (à supprimer avant production).
+Données de démonstration : elles sont chargées automatiquement en environnement `local`/`testing`, ou en définissant `REPES_SEED_DEMO=true`. Compte de démonstration : `admin.demo@repes.local` / `Demo-Repes-123!` (à ne jamais activer en production).
 
 ## Variables importantes
 
