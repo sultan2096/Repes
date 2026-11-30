@@ -16,6 +16,10 @@
             </div>
             <textarea name="body_fr" rows="4" placeholder="Texte (FR) — mise en forme simple, un paragraphe par ligne" class="r-input" required aria-label="Texte (FR)"></textarea>
             <textarea name="body_en" rows="4" placeholder="Text (EN)" class="r-input" aria-label="Text (EN)"></textarea>
+            <div class="grid gap-4 md:grid-cols-2">
+                <input name="category" placeholder="Catégorie (ex. Communiqué, Événement)" class="r-input" aria-label="Catégorie">
+                <input name="author_name" placeholder="Auteur (défaut : REPES)" class="r-input" aria-label="Auteur">
+            </div>
             <div class="r-field max-w-sm">
                 <label for="post-image" class="r-label">Image</label>
                 <input id="post-image" type="file" name="image" accept="image/*" class="r-input file:mr-4 file:rounded-full file:border-0 file:bg-[#0B2D4A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white">
@@ -43,6 +47,10 @@
                     </div>
                     <textarea name="body_fr" rows="4" class="r-input" required aria-label="Texte (FR)">{{ $post->body_fr }}</textarea>
                     <textarea name="body_en" rows="4" class="r-input" aria-label="Text (EN)">{{ $post->body_en }}</textarea>
+                    <div class="grid gap-3 md:grid-cols-2">
+                        <input name="category" value="{{ $post->category }}" placeholder="Catégorie" class="r-input" aria-label="Catégorie">
+                        <input name="author_name" value="{{ $post->author_name }}" placeholder="Auteur" class="r-input" aria-label="Auteur">
+                    </div>
                     <input type="file" name="image" accept="image/*" class="r-input max-w-sm file:mr-4 file:rounded-full file:border-0 file:bg-[#0B2D4A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white" aria-label="Image">
                     <div class="flex flex-wrap gap-3">
                         <button name="action" value="draft" class="r-btn-ghost !px-4 !py-2 text-xs">{{ __('repes.common.save') }}</button>
@@ -259,3 +267,39 @@
     </section>
 </div>
 </x-app-layout>
+{{-- Réseaux sociaux --}}
+<section class="r-card mt-8" aria-labelledby="titre-social-admin">
+    <h2 id="titre-social-admin" class="font-display text-lg font-bold text-[#0B2D4A]">Réseaux sociaux</h2>
+    <table class="r-table mt-4">
+        <thead><tr><th>Réseau</th><th>URL</th><th>Ordre</th><th>Actif</th><th></th></tr></thead>
+        <tbody>
+        @foreach($socialLinks as $link)
+        <tr>
+            <td colspan="5" class="!p-0">
+                <form method="post" action="{{ route('admin.content.social.update', $link) }}" class="flex flex-wrap items-center gap-3 p-3">
+                    @csrf @method('PATCH')
+                    <select name="network" class="r-input !w-32">
+                        @foreach(\App\Models\SocialLink::networks() as $net)<option value="{{ $net }}" @selected($link->network === $net)>{{ ucfirst($net) }}</option>@endforeach
+                    </select>
+                    <input name="url" value="{{ $link->url }}" class="r-input flex-1" required>
+                    <input name="position" type="number" value="{{ $link->position }}" class="r-input !w-20" min="1">
+                    <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="active" value="1" @checked($link->active) class="rounded"> Actif</label>
+                    <button class="r-btn-primary !py-1.5 text-xs">Enregistrer</button>
+                </form>
+            </td>
+        </tr>
+        @endforeach
+        </tbody>
+    </table>
+    <form method="post" action="{{ route('admin.content.social.store') }}" class="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-slate-50 p-4">
+        @csrf
+        <select name="network" class="r-input !w-36" required>
+            @foreach(\App\Models\SocialLink::networks() as $net)<option value="{{ $net }}">{{ ucfirst($net) }}</option>@endforeach
+        </select>
+        <input name="url" placeholder="https://…" class="r-input flex-1" required>
+        <input name="position" type="number" placeholder="Ordre" class="r-input !w-24" min="1">
+        <button class="r-btn-primary !py-2 text-sm">Ajouter</button>
+    </form>
+</section>
+@endsection
+

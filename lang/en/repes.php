@@ -2,6 +2,7 @@
 
 return [
     'ui' => [
+        'view_all' => 'View all',
         'no_data' => 'No data yet.',
         'progress_submit_cta' => 'Submit progress',
         'rejection_reason_ph' => 'Rejection reason',
@@ -167,6 +168,27 @@ return [
     'reports' => 'Reports',
     'language' => 'Language',
     'portal' => [
+
+        'share' => 'Share',
+        'similar_news' => 'Similar news',
+        'all_categories' => 'All categories',
+        'follow_us' => 'Follow REPES',
+        'gallery_home' => 'The programme in pictures',
+        'ai_title' => 'REPES AI',
+        'ai_subtitle' => 'Your intelligent assistant for fisheries transparency and maritime governance.',
+        'ai_welcome' => 'Hello! I am REPES AI. Ask me anything about REPES, fisheries transparency and maritime governance in Senegal.',
+        'ai_placeholder' => 'Type your question…',
+        'ai_send' => 'Send',
+        'ai_new' => 'New conversation',
+        'ai_listening' => 'Listening…',
+        'ai_thinking' => 'REPES AI is thinking…',
+        'ai_offline' => 'The REPES AI service is temporarily unavailable. Please try again later.',
+        'ai_sources' => 'Sources',
+        'ai_listen' => 'Listen to the answer',
+        'ai_stop' => 'Stop playback',
+        'ai_mic' => 'Speak into the mic',
+        'ai_mic_denied' => 'Microphone access denied. Check your browser permissions.',
+
         'home' => 'Home',
         'programme' => 'Programme',
         'partners' => 'Partners',

@@ -22,7 +22,7 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('feature:portal.public')->get('/', [PublicPortalController::class, 'index'])->name('portal.index');
 Route::middleware('feature:portal.public')->group(function () {
     Route::get('actualites', [PublicPortalController::class, 'posts'])->name('portal.posts');
-    Route::get('actualites/{post}', [PublicPortalController::class, 'post'])->name('portal.post');
+    Route::get('actualites/{post:slug}', [PublicPortalController::class, 'post'])->name('portal.post');
     Route::get('agenda', [PublicPortalController::class, 'agenda'])->name('portal.agenda');
     Route::get('galerie', [PublicPortalController::class, 'gallery'])->name('portal.gallery');
     Route::get('publications', [PublicPortalController::class, 'publications'])->name('portal.publications');
@@ -31,6 +31,8 @@ Route::middleware('feature:portal.public')->group(function () {
     Route::post('contact', [PublicPortalController::class, 'sendContact'])->name('portal.contact.send');
     Route::get('recherche', [PublicPortalController::class, 'search'])->name('portal.search');
     Route::get('pages/{slug}', [PublicPortalController::class, 'page'])->name('portal.page');
+    Route::get('publications/{document}/telecharger', [PublicPortalController::class, 'downloadPublication'])->name('portal.publications.download');
+    Route::get('rapports/{report}/telecharger/{format}', [PublicPortalController::class, 'downloadReport'])->name('portal.reports.download');
 });
 
 Route::get('lang/{locale}', function (string $locale) {
@@ -158,6 +160,9 @@ Route::middleware([
             Route::post('contenus/hero', [ContentController::class, 'storeHeroSlide'])->name('content.hero.store');
             Route::patch('contenus/hero/{slide}', [ContentController::class, 'updateHeroSlide'])->name('content.hero.update');
             Route::delete('contenus/hero/{slide}', [ContentController::class, 'destroyHeroSlide'])->name('content.hero.destroy');
+            Route::post('contenus/reseaux-sociaux', [ContentController::class, 'storeSocialLink'])->name('content.social.store');
+            Route::patch('contenus/reseaux-sociaux/{link}', [ContentController::class, 'updateSocialLink'])->name('content.social.update');
+            Route::delete('contenus/reseaux-sociaux/{link}', [ContentController::class, 'destroySocialLink'])->name('content.social.destroy');
             Route::patch('contenus/messages/{message}/read', [ContentController::class, 'markMessageRead'])->name('content.messages.read');
         });
         Route::get('audit-logs', [AuditLogController::class, 'index'])

@@ -4,10 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title', __('repes.portal_title'))</title>
-<meta name="description" content="{{ __('repes.portal.intro') }}">
+<meta name="description" content="@yield('meta_description', __('repes.portal.intro'))">
+<meta property="og:type" content="@yield('og_type', 'website')">
+<meta property="og:site_name" content="REPES DIGITAL">
+<meta property="og:title" content="@yield('title', __('repes.portal_title'))">
+<meta property="og:description" content="@yield('meta_description', __('repes.portal.intro'))">
+<meta property="og:url" content="{{ url()->current() }}">
+@hasSection('og_image')<meta property="og:image" content="@yield('og_image')">@endif
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="@yield('title', __('repes.portal_title'))">
+<meta name="twitter:description" content="@yield('meta_description', __('repes.portal.intro'))">
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="bg-[#F3F6F8] font-sans text-slate-800 antialiased">
+@php
+    $socialLinks = \App\Models\SocialLink::where('active', true)->orderBy('position')->get();
+@endphp
+
 
 {{-- Bande tricolore du Sénégal --}}
 <div class="flex h-1.5 w-full" role="presentation" aria-hidden="true">
@@ -129,6 +142,16 @@
         </div>
     </div>
     <div class="border-t border-white/10 py-5 text-center text-xs text-white/50">
+        @if($socialLinks->isNotEmpty())
+        <div class="mb-6 flex items-center gap-3">
+            <span class="text-sm font-semibold text-white/80">{{ __('repes.portal.follow_us') }}</span>
+            @foreach($socialLinks as $link)
+            <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer" class="flex h-9 w-9 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-[#F2C300] hover:text-[#0B2D4A]" aria-label="{{ $link->networkLabel() }}">
+                <x-social-icon :network="$link->network" class="h-4 w-4" />
+            </a>
+            @endforeach
+        </div>
+        @endif
         REPES DIGITAL — {{ __('repes.portal.footer_rights') }} © {{ date('Y') }}
     </div>
 </footer>

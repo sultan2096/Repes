@@ -2,6 +2,7 @@
 
 return [
     'ui' => [
+        'view_all' => 'Tout voir',
         'no_data' => 'Aucune donnée pour le moment.',
         'progress_submit_cta' => 'Soumettre un avancement',
         'rejection_reason_ph' => 'Motif du rejet',
@@ -167,6 +168,27 @@ return [
     'reports' => 'Rapports',
     'language' => 'Langue',
     'portal' => [
+
+        'share' => 'Partager',
+        'similar_news' => 'Actualités similaires',
+        'all_categories' => 'Toutes les catégories',
+        'follow_us' => 'Suivez le REPES',
+        'gallery_home' => 'La vie du programme en images',
+        'ai_title' => 'REPES AI',
+        'ai_subtitle' => 'Votre assistant intelligent pour la transparence des pêches et la gouvernance maritime.',
+        'ai_welcome' => 'Bonjour ! Je suis REPES AI. Posez-moi vos questions sur le REPES, la transparence des pêches et la gouvernance maritime au Sénégal.',
+        'ai_placeholder' => 'Écrivez votre question…',
+        'ai_send' => 'Envoyer',
+        'ai_new' => 'Nouvelle conversation',
+        'ai_listening' => 'Écoute en cours…',
+        'ai_thinking' => 'REPES AI réfléchit…',
+        'ai_offline' => 'Le service REPES AI est temporairement indisponible. Réessayez plus tard.',
+        'ai_sources' => 'Sources',
+        'ai_listen' => 'Écouter la réponse',
+        'ai_stop' => 'Arrêter la lecture',
+        'ai_mic' => 'Parler au micro',
+        'ai_mic_denied' => 'Accès au micro refusé. Vérifiez les autorisations de votre navigateur.',
+
         'home' => 'Accueil',
         'programme' => 'Programme',
         'partners' => 'Partenaires',

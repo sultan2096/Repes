@@ -10,6 +10,7 @@ use App\Models\HeroSlide;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Principle;
+use App\Models\SocialLink;
 use Illuminate\Http\Request;
 
 class ContentController extends Controller
@@ -24,6 +25,7 @@ class ContentController extends Controller
             'messages' => ContactMessage::latest()->paginate(10, ['*'], 'messages'),
             'principles' => Principle::orderBy('position')->get(),
             'heroSlides' => HeroSlide::orderBy('position')->get(),
+            'socialLinks' => SocialLink::orderBy('position')->get(),
         ]);
     }
 
@@ -36,6 +38,8 @@ class ContentController extends Controller
             'body_en' => 'nullable|string',
             'action' => 'required|in:draft,publish',
             'image' => 'nullable|image|max:4096',
+            'category' => 'nullable|string|max:100',
+            'author_name' => 'nullable|string|max:255',
         ]);
         if ($request->hasFile('image')) {
             $data['image'] = $request->file('image')->store('posts', 'public');
@@ -56,7 +60,13 @@ class ContentController extends Controller
             'body_fr' => 'required|string',
             'body_en' => 'nullable|string',
             'action' => 'required|in:draft,publish,unpublish',
+            'image' => 'nullable|image|max:4096',
+            'category' => 'nullable|string|max:100',
+            'author_name' => 'nullable|string|max:255',
         ]);
+        if ($request->hasFile('image')) {
+            $data['image'] = $request->file('image')->store('posts', 'public');
+        }
         $post->fill(collect($data)->except('action')->toArray());
         if ($data['action'] === 'publish') {
             $post->status = 'published';
@@ -190,6 +200,39 @@ class ContentController extends Controller
     public function destroyHeroSlide(HeroSlide $slide)
     {
         $slide->delete();
+        return back()->with('status', __('repes.content.saved'));
+    }
+
+    public function storeSocialLink(Request $request)
+    {
+        $data = $request->validate([
+            'network' => 'required|in:' . implode(',', SocialLink::networks()),
+            'url' => 'required|url|max:500',
+            'position' => 'nullable|integer|min:1|max:50',
+        ]);
+        SocialLink::create($data + [
+            'position' => $data['position'] ?? ((SocialLink::max('position') ?? 0) + 1),
+            'active' => true,
+        ]);
+        return back()->with('status', __('repes.content.saved'));
+    }
+
+    public function updateSocialLink(Request $request, SocialLink $link)
+    {
+        $data = $request->validate([
+            'network' => 'required|in:' . implode(',', SocialLink::networks()),
+            'url' => 'required|url|max:500',
+            'position' => 'nullable|integer|min:1|max:50',
+        ]);
+        $link->fill($data);
+        $link->active = $request->boolean('active');
+        $link->save();
+        return back()->with('status', __('repes.content.saved'));
+    }
+
+    public function destroySocialLink(SocialLink $link)
+    {
+        $link->delete();
         return back()->with('status', __('repes.content.saved'));
     }
 }

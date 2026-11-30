@@ -34,8 +34,8 @@
     @if($heroSlides->count() > 1)
     <div class="absolute bottom-6 left-4 right-24 sm:left-6" aria-live="polite">
         @foreach($heroSlides as $i => $slide)
-            @if($slide->localizedCaption())
-            <p class="hero-caption absolute bottom-0 left-0 max-w-md text-sm text-white/70" x-show="isActive({{ $i }})" x-transition.opacity.duration.700ms>{{ $slide->localizedCaption() }}</p>
+            @if($slide->localizedTitle())
+            <p class="hero-caption absolute bottom-0 left-0 max-w-md text-sm text-white/70" x-show="isActive({{ $i }})" x-transition.opacity.duration.700ms>{{ $slide->localizedTitle() }}</p>
             @endif
         @endforeach
     </div>
@@ -241,4 +241,47 @@
         @endforelse
     </ul>
 </section>
+
+{{-- Galerie photographique --}}
+@if(isset($galleryItems) && $galleryItems->isNotEmpty())
+<section class="mx-auto max-w-7xl px-4 py-16 sm:px-6" aria-labelledby="titre-galerie" data-reveal>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#128C8A]">{{ __('repes.portal.gallery') }}</p>
+            <h2 id="titre-galerie" class="mt-2 font-display text-2xl font-bold text-[#0B2D4A] sm:text-3xl">{{ __('repes.portal.gallery_home') }}</h2>
+        </div>
+        <a href="{{ route('portal.gallery') }}" class="r-btn-ghost !py-2 text-sm">{{ __('repes.ui.view_all') }}</a>
+    </div>
+    <ul class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3">
+        @foreach($galleryItems as $item)
+        <li class="group relative overflow-hidden rounded-[18px] shadow-md" data-reveal>
+            <img src="{{ asset('storage/' . $item->image_path) }}" alt="{{ $item->localizedTitle() ?? '' }}" class="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
+            @if($item->localizedTitle())
+            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0B2D4A]/90 to-transparent px-4 pb-3 pt-8 text-xs font-semibold text-white">{{ $item->localizedTitle() }}</span>
+            @endif
+        </li>
+        @endforeach
+    </ul>
+</section>
+@endif
+
+{{-- Réseaux sociaux --}}
+@php $homeSocial = \App\Models\SocialLink::where('active', true)->orderBy('position')->get(); @endphp
+@if($homeSocial->isNotEmpty())
+<section class="bg-[#0B2D4A] py-14 text-white" aria-labelledby="titre-social" data-reveal>
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-6 px-4 sm:px-6">
+        <h2 id="titre-social" class="font-display text-xl font-bold">{{ __('repes.portal.follow_us') }}</h2>
+        <ul class="flex items-center gap-4">
+            @foreach($homeSocial as $link)
+            <li>
+                <a href="{{ $link->url }}" target="_blank" rel="noopener noreferrer" class="flex h-12 w-12 items-center justify-center rounded-full bg-white/10 transition hover:-translate-y-1 hover:bg-[#F2C300] hover:text-[#0B2D4A]" aria-label="{{ $link->networkLabel() }}">
+                    <x-social-icon :network="$link->network" class="h-5 w-5" />
+                </a>
+            </li>
+            @endforeach
+        </ul>
+    </div>
+</section>
+@endif
 @endsection
+

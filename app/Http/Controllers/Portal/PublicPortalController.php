@@ -8,6 +8,8 @@ use App\Models\Document;
 use App\Models\Event;
 use App\Models\GalleryItem;
 use App\Models\HeroSlide;
+use App\Models\SocialLink;
+use Illuminate\Support\Facades\Storage;
 use App\Models\Page;
 use App\Models\Partner;
 use App\Models\Post;
@@ -38,18 +40,49 @@ class PublicPortalController extends Controller
             ],
             'programmePage' => Page::where('slug', 'programme')->first(),
             'heroSlides' => HeroSlide::where('active', true)->orderBy('position')->get(),
+            'galleryItems' => GalleryItem::where('is_published', true)->orderBy('sort_order')->limit(6)->get(),
         ]);
     }
 
     public function posts()
     {
-        return view('portal.posts', ['posts' => Post::where('status', 'published')->latest('published_at')->paginate(9)]);
+        $query = Post::where('status', 'published')->latest('published_at');
+        if ($category = request('category')) {
+            $query->where('category', $category);
+        }
+        if ($q = request('q')) {
+            $query->where(function ($sub) use ($q) {
+                $sub->where('title_fr', 'like', '%' . $q . '%')
+                    ->orWhere('title_en', 'like', '%' . $q . '%')
+                    ->orWhere('body_fr', 'like', '%' . $q . '%')
+                    ->orWhere('body_en', 'like', '%' . $q . '%');
+            });
+        }
+        return view('portal.posts', [
+            'posts' => $query->paginate(9)->withQueryString(),
+            'categories' => Post::where('status', 'published')->whereNotNull('category')->distinct()->orderBy('category')->pluck('category'),
+        ]);
     }
 
     public function post(Post $post)
     {
         abort_unless($post->status === 'published', 404);
-        return view('portal.post', ['post' => $post]);
+        $similar = Post::where('status', 'published')
+            ->where('id', '!=', $post->id)
+            ->when($post->category, fn ($q) => $q->where('category', $post->category))
+            ->latest('published_at')->limit(3)->get();
+        if ($similar->count() < 3) {
+            $similar = $similar->merge(Post::where('status', 'published')
+                ->where('id', '!=', $post->id)
+                ->whereNotIn('id', $similar->pluck('id'))
+                ->latest('published_at')->limit(3 - $similar->count())->get());
+        }
+        return view('portal.post', [
+            'post' => $post,
+            'similar' => $similar,
+            'previous' => Post::where('status', 'published')->where('published_at', '<', $post->published_at)->latest('published_at')->first(),
+            'next' => Post::where('status', 'published')->where('published_at', '>', $post->published_at)->oldest('published_at')->first(),
+        ]);
     }
 
     public function agenda()
@@ -67,9 +100,21 @@ class PublicPortalController extends Controller
 
     public function publications()
     {
+        $query = Document::where('visibility', 'public')->where('status', 'published')->latest();
+        if ($category = request('category')) {
+            $query->where('category', $category);
+        }
+        if ($year = request('year')) {
+            $query->whereYear('created_at', (int) $year);
+        }
+        if ($q = request('q')) {
+            $query->where('title', 'like', '%' . $q . '%');
+        }
         return view('portal.publications', [
-            'documents' => Document::where('visibility', 'public')->where('status', 'published')->latest()->paginate(12),
+            'documents' => $query->paginate(12)->withQueryString(),
             'reports' => Rapport::latest()->limit(8)->get(),
+            'categories' => Document::where('visibility', 'public')->where('status', 'published')->whereNotNull('category')->distinct()->orderBy('category')->pluck('category'),
+            'years' => Document::where('visibility', 'public')->where('status', 'published')->selectRaw('EXTRACT(YEAR FROM created_at) as y')->distinct()->orderByDesc('y')->pluck('y'),
         ]);
     }
 
@@ -106,5 +151,20 @@ class PublicPortalController extends Controller
         ]);
         ContactMessage::create($data);
         return back()->with('status', __('repes.portal.contact_sent'));
+    }
+
+    public function downloadPublication(Document $document)
+    {
+        abort_unless($document->visibility === 'public' && $document->status === 'published', 404);
+        abort_unless(Storage::disk('local')->exists($document->file_path) || Storage::exists($document->file_path), 404);
+        return Storage::download($document->file_path, $document->original_name ?: $document->title);
+    }
+
+    public function downloadReport(Rapport $report, string $format)
+    {
+        abort_unless(in_array($format, ['pdf', 'excel'], true), 404);
+        $path = $format === 'pdf' ? $report->file_pdf : $report->file_excel;
+        abort_unless($path && Storage::exists($path), 404);
+        return Storage::download($path);
     }
 }
