@@ -26,6 +26,7 @@ services:
       AI_API_KEY: ${AI_API_KEY:-}
       AI_MODEL: ${AI_MODEL:-}
       AI_BASE_URL: ${AI_BASE_URL:-}
+      REPES_SEED_DEMO: ${REPES_SEED_DEMO:-false}
       REPES_ADMIN_EMAIL: ${REPES_ADMIN_EMAIL:-admin@example.org}
       REPES_ADMIN_PASSWORD: ${REPES_ADMIN_PASSWORD:-ChangeMe-Repes-123!}
     volumes:
