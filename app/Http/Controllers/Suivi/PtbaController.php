@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Programme;
 use App\Models\Ptba;
 use App\Models\PtbaChangeRequest;
+use App\Services\ExecutionService;
 use App\Support\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -33,7 +34,10 @@ class PtbaController extends Controller
     {
         $ptba->load(['programme', 'activites.owner', 'activites.resultat', 'changeRequests.requester']);
 
-        return view('ptba.show', compact('ptba'));
+        return view('ptba.show', [
+            'ptba' => $ptba,
+            'periods' => app(ExecutionService::class)->periods($ptba->programme, (int) $ptba->year),
+        ]);
     }
 
     public function validatePtba(Request $request, Ptba $ptba)

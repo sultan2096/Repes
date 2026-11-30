@@ -2,6 +2,9 @@
 
 return [
     'ui' => [
+        'gap' => 'Écart',
+        'period' => 'Période',
+        'period_execution' => 'Exécution par période (prévu vs réalisé)',
         'import_activities_format' => 'CSV ou Excel : ptba_id,resultat_id,titre,debut,fin,budget',
         'accounts' => 'Comptes',
         'action' => 'Action',

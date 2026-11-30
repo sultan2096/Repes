@@ -2,6 +2,9 @@
 
 return [
     'ui' => [
+        'gap' => 'Gap',
+        'period' => 'Period',
+        'period_execution' => 'Execution by period (planned vs realized)',
         'import_activities_format' => 'CSV or Excel: ptba_id,resultat_id,title,start,end,budget',
         'accounts' => 'Accounts',
         'action' => 'Action',
