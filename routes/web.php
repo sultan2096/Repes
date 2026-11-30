@@ -38,7 +38,7 @@ Route::middleware([
     '2fa.configured',
 ])->group(function () {
     Route::get('/dashboard', function () {
-        return view('dashboard', ['dashboard' => app(DashboardService::class)->data()]);
+        return view('dashboard', ['dashboard' => app(DashboardService::class)->data(user: request()->user()), 'roleView' => app(DashboardService::class)->roleView(request()->user())]);
     })->name('dashboard');
 
     Route::middleware('permission:ptba.read')->group(function () {
