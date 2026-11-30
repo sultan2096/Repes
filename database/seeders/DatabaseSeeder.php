@@ -106,5 +106,16 @@ class DatabaseSeeder extends Seeder
                 'is_provisional' => true,
             ]);
         }
+
+        // Diapositive du bandeau d'accueil : photo des pecheurs fournie par le client
+        \App\Models\HeroSlide::firstOrCreate(['image_path' => 'assets/repes/hero/pecheurs.webp'], [
+            'alt_fr' => 'Pêcheurs sénégalais tirant un filet sur la plage, pirogues en arrière-plan',
+            'alt_en' => 'Senegalese fishers pulling a net on the beach, pirogues in the background',
+            'caption_fr' => 'Communautés de pêche artisanale — Sénégal',
+            'caption_en' => 'Small-scale fishing communities — Senegal',
+            'position' => 1,
+            'duration' => 6000,
+            'active' => true,
+        ]);
     }
 }

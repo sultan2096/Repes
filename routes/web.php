@@ -155,6 +155,9 @@ Route::middleware([
             Route::patch('contenus/principes/{principle}', [ContentController::class, 'updatePrinciple'])->name('content.principles.update');
             Route::post('contenus/events', [ContentController::class, 'storeEvent'])->name('content.events.store');
             Route::post('contenus/gallery', [ContentController::class, 'storeGalleryItem'])->name('content.gallery.store');
+            Route::post('contenus/hero', [ContentController::class, 'storeHeroSlide'])->name('content.hero.store');
+            Route::patch('contenus/hero/{slide}', [ContentController::class, 'updateHeroSlide'])->name('content.hero.update');
+            Route::delete('contenus/hero/{slide}', [ContentController::class, 'destroyHeroSlide'])->name('content.hero.destroy');
             Route::patch('contenus/messages/{message}/read', [ContentController::class, 'markMessageRead'])->name('content.messages.read');
         });
         Route::get('audit-logs', [AuditLogController::class, 'index'])

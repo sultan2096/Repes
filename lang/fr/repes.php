@@ -225,7 +225,11 @@ return [
         'partners_title' => 'Nos partenaires',
         'partners_subtitle' => 'Ils accompagnent le programme aux côtés du réseau.',
         'search_placeholder' => 'Rechercher…',
-        'no_results' => 'Aucun résultat.',
+        'no_results' => 'Aucun résultat.',        'slides_label' => 'Diapositives',
+        'slide_n' => 'Diapositive',
+        'slide_prev' => 'Diapositive précédente',
+        'slide_next' => 'Diapositive suivante',
+
     ],
     'notifications' => [
         'mail_greeting' => 'Bonjour :name,',
@@ -246,7 +250,15 @@ return [
         'saved' => 'Contenu enregistré.',
         'location' => 'Lieu',
         'mark_read' => 'Marquer comme lu',
-        'no_messages' => 'Aucun message.',
+        'no_messages' => 'Aucun message.',        'hero_slides' => 'Diaporama du bandeau d\'accueil',
+        'slide_add' => 'Ajouter une diapositive',
+        'caption_fr' => 'Légende (FR)',
+        'caption_en' => 'Légende (EN)',
+        'alt_fr' => 'Texte alternatif (FR)',
+        'alt_en' => 'Texte alternatif (EN)',
+        'duration_ms' => 'Durée (ms)',
+        'position' => 'Ordre',
+
     ],
     'nav' => [
         'dashboard' => 'Tableau de bord',

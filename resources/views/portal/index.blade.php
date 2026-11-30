@@ -3,44 +3,77 @@
 @section('title', __('repes.portal_title'))
 
 @section('content')
-{{-- Hero --}}
-<section class="relative overflow-hidden bg-[#0B2D4A] text-white" aria-label="{{ __('repes.portal.home') }}">
-    @if(file_exists(public_path('assets/repes/hero/pirogues.jpg')))
-    <img src="{{ asset('assets/repes/hero/pirogues.jpg') }}" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover">
+{{-- Hero photographique dynamique --}}
+<section class="relative overflow-hidden bg-[#0B2D4A] text-white" aria-label="{{ __('repes.portal.home') }}" x-data="heroCarousel" @mouseenter="pause()" @mouseleave="resume()">
+    @if($heroSlides->isNotEmpty())
+    <div class="absolute inset-0" aria-hidden="true">
+        @foreach($heroSlides as $i => $slide)
+        <div data-slide data-duration="{{ $slide->duration }}" class="hero-slide absolute inset-0" :class="{ 'is-active': isActive({{ $i }}) }">
+            <img class="hero-slide-image absolute inset-0 h-full w-full object-cover" src="{{ $slide->imageUrl() }}" alt="" @if($i === 0) fetchpriority="high" @else loading="lazy" @endif>
+        </div>
+        @endforeach
+    </div>
     @endif
-    <div class="absolute inset-0 bg-gradient-to-r from-[#0B2D4A] via-[#0B2D4A]/95 to-[#0B2D4A]/70" aria-hidden="true"></div>
-    <div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 85% 20%, #128C8A 0%, transparent 45%), radial-gradient(circle at 70% 90%, #F2C300 0%, transparent 35%)" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0B2D4A] via-[#0B2D4A]/90 to-[#0B2D4A]/55" aria-hidden="true"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-[#0B2D4A]/80 via-transparent to-transparent" aria-hidden="true"></div>
+
     <div class="relative mx-auto max-w-7xl px-4 pb-28 pt-16 sm:px-6 sm:pb-32 sm:pt-24">
         <p class="inline-flex items-center gap-2 rounded-full border border-[#F2C300]/50 bg-[#F2C300]/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-[#F2C300]">
             {{ $programme?->title ?? 'O5 Sénégal EJF 2026 · GPS 2' }}
         </p>
-        <h1 class="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
+        <h1 class="mt-6 max-w-3xl font-display text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl" style="animation: repes-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both">
             {{ __('repes.portal.hero_title') }}
         </h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">{{ __('repes.portal.hero_intro') }}</p>
-        <div class="mt-8 flex flex-wrap gap-4">
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-white/80" style="animation: repes-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both">{{ __('repes.portal.hero_intro') }}</p>
+        <div class="mt-8 flex flex-wrap gap-4" style="animation: repes-fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both">
             <a href="#programme" class="rounded-full bg-[#F2C300] px-7 py-3 font-semibold text-[#0B2D4A] shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-white">{{ __('repes.portal.discover_programme') }}</a>
             <a href="{{ route('login') }}" class="rounded-full border-2 border-white/70 px-7 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-[#F2C300]">{{ __('repes.portal.access_secure_area') }}</a>
         </div>
     </div>
+
+    @if($heroSlides->count() > 1)
+    <div class="absolute bottom-6 left-4 right-24 sm:left-6" aria-live="polite">
+        @foreach($heroSlides as $i => $slide)
+            @if($slide->localizedCaption())
+            <p class="hero-caption absolute bottom-0 left-0 max-w-md text-sm text-white/70" x-show="isActive({{ $i }})" x-transition.opacity.duration.700ms>{{ $slide->localizedCaption() }}</p>
+            @endif
+        @endforeach
+    </div>
+
+    <div class="absolute bottom-6 right-4 flex items-center gap-3 sm:right-6">
+        <div class="flex items-center gap-2" role="tablist" aria-label="{{ __('repes.portal.slides_label') }}">
+            @foreach($heroSlides as $i => $slide)
+            <button type="button" @click="goTo({{ $i }})" class="h-2.5 rounded-full transition-all duration-500 focus-visible:ring-2 focus-visible:ring-[#F2C300]" :class="isActive({{ $i }}) ? 'w-8 bg-[#F2C300]' : 'w-2.5 bg-white/40 hover:bg-white/70'" :aria-current="isActive({{ $i }}).toString()" aria-label="{{ __('repes.portal.slide_n') }} {{ $i + 1 }}"></button>
+            @endforeach
+        </div>
+        <div class="hidden items-center gap-1 sm:flex">
+            <button type="button" @click="previous()" class="rounded-full bg-white/10 p-2 text-white backdrop-blur transition hover:bg-white/25 focus-visible:ring-2 focus-visible:ring-[#F2C300]" aria-label="{{ __('repes.portal.slide_prev') }}">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button type="button" @click="next()" class="rounded-full bg-white/10 p-2 text-white backdrop-blur transition hover:bg-white/25 focus-visible:ring-2 focus-visible:ring-[#F2C300]" aria-label="{{ __('repes.portal.slide_next') }}">
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+    </div>
+    @endif
 </section>
 
 {{-- Chiffres clés chevauchant le hero --}}
 <section class="relative z-10 mx-auto -mt-16 max-w-7xl px-4 sm:px-6" aria-label="{{ __('repes.portal.stat_period') }}">
     <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div class="rounded-[20px] bg-white p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl">
+        <div class="rounded-[20px] bg-white p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl" data-reveal>
             <dt class="text-sm font-medium text-slate-500">{{ __('repes.portal.stat_activities') }}</dt>
-            <dd class="mt-2 font-display text-4xl font-bold text-[#0B2D4A]">{{ $stats['activites'] }}</dd>
+            <dd class="mt-2 font-display text-4xl font-bold text-[#0B2D4A]" data-counter="{{ $stats['activites'] }}">{{ $stats['activites'] }}</dd>
         </div>
-        <div class="rounded-[20px] bg-white p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl">
+        <div class="rounded-[20px] bg-white p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl" data-reveal>
             <dt class="text-sm font-medium text-slate-500">{{ __('repes.portal.stat_partners') }}</dt>
-            <dd class="mt-2 font-display text-4xl font-bold text-[#128C8A]">{{ $stats['partenaires'] }}</dd>
+            <dd class="mt-2 font-display text-4xl font-bold text-[#128C8A]" data-counter="{{ $stats['partenaires'] }}">{{ $stats['partenaires'] }}</dd>
         </div>
-        <div class="rounded-[20px] bg-white p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl">
+        <div class="rounded-[20px] bg-white p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl" data-reveal>
             <dt class="text-sm font-medium text-slate-500">{{ __('repes.portal.stat_results') }}</dt>
-            <dd class="mt-2 font-display text-4xl font-bold text-[#0B2D4A]">{{ $stats['resultats'] }}</dd>
+            <dd class="mt-2 font-display text-4xl font-bold text-[#0B2D4A]" data-counter="{{ $stats['resultats'] }}">{{ $stats['resultats'] }}</dd>
         </div>
-        <div class="rounded-[20px] bg-[#F2C300] p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl">
+        <div class="rounded-[20px] bg-[#F2C300] p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl" data-reveal data-reveal-delay="2">
             <dt class="text-sm font-medium text-[#0B2D4A]/70">{{ __('repes.portal.stat_period') }}</dt>
             <dd class="mt-2 font-display text-4xl font-bold text-[#0B2D4A]">{{ $stats['annees'] }}</dd>
         </div>
@@ -66,7 +99,7 @@
         </div>
         <ul class="space-y-4" aria-label="{{ __('repes.portal.stat_results') }}">
             @foreach(($programme?->resultats ?? collect()) as $i => $r)
-            <li class="flex items-start gap-4 rounded-[20px] bg-white p-5 shadow-md transition hover:-translate-y-1 hover:shadow-lg">
+            <li class="flex items-start gap-4 rounded-[20px] bg-white p-5 shadow-md transition hover:-translate-y-1 hover:shadow-lg" data-reveal>
                 <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#128C8A]/10 font-display text-lg font-bold text-[#128C8A]">{{ $r->code ?: 'R' . ($i + 1) }}</span>
                 <div>
                     <h3 class="font-semibold text-[#0B2D4A]">{{ $r->label }}</h3>
@@ -94,7 +127,7 @@
         <p class="mt-3 max-w-2xl text-white/70">{{ __('repes.portal.charter_subtitle') }}</p>
         <ul class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             @foreach($principles as $principle)
-            <li class="group rounded-[18px] bg-white/5 p-5 ring-1 ring-white/10 backdrop-blur transition hover:-translate-y-1 hover:bg-white/10 hover:shadow-lg">
+            <li class="group rounded-[18px] bg-white/5 p-5 ring-1 ring-white/10 backdrop-blur transition hover:-translate-y-1 hover:bg-white/10 hover:shadow-lg" data-reveal>
                 <span class="font-display text-3xl font-bold text-[#F2C300]/90 transition group-hover:text-[#F2C300]">{{ str_pad($principle->position, 2, '0', STR_PAD_LEFT) }}</span>
                 <h3 class="mt-3 text-sm font-semibold leading-snug">{{ $principle->localizedTitle() }}</h3>
                 @if($principle->localizedDescription())<p class="mt-2 text-xs leading-relaxed text-white/60">{{ $principle->localizedDescription() }}</p>@endif
@@ -120,7 +153,7 @@
     <div class="mt-8 grid gap-6 lg:grid-cols-2">
         {{-- À la une --}}
         @php $featured = $posts->first(); @endphp
-        <article class="group overflow-hidden rounded-[22px] bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+        <article class="group overflow-hidden rounded-[22px] bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl" data-reveal>
             <div class="h-56 bg-gradient-to-br from-[#0B2D4A] to-[#128C8A] bg-cover bg-center" @if($featured->image) style="background-image:url('{{ Storage::url($featured->image) }}')" role="img" aria-label="{{ $featured->localizedTitle() }}" @endif></div>
             <div class="p-6">
                 <time class="text-xs font-semibold uppercase tracking-wider text-[#128C8A]" datetime="{{ $featured->published_at?->toDateString() }}">{{ $featured->published_at?->translatedFormat('d F Y') }}</time>
@@ -133,7 +166,7 @@
         <ul class="space-y-6">
             @foreach($posts->skip(1) as $post)
             <li>
-                <article class="group flex h-full flex-col justify-center rounded-[22px] bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-xl">
+                <article class="group flex h-full flex-col justify-center rounded-[22px] bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-xl" data-reveal>
                     <time class="text-xs font-semibold uppercase tracking-wider text-[#128C8A]" datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->translatedFormat('d F Y') }}</time>
                     <h3 class="mt-2 font-display text-lg font-bold text-[#0B2D4A]">
                         <a href="{{ route('portal.post', $post) }}" class="transition group-hover:text-[#128C8A]">{{ $post->localizedTitle() }}</a>
@@ -202,7 +235,7 @@
     <p class="mt-2 text-center text-sm text-slate-500">{{ __('repes.portal.partners_subtitle') }}</p>
     <ul class="mt-8 flex flex-wrap items-stretch justify-center gap-4">
         @forelse($partners as $partner)
-        <li class="flex min-w-[150px] items-center justify-center rounded-[18px] bg-white px-6 py-5 text-center font-display text-sm font-semibold text-[#0B2D4A] shadow-md transition hover:-translate-y-1 hover:shadow-lg">{{ $partner->name }}</li>
+        <li class="flex min-w-[150px] items-center justify-center rounded-[18px] bg-white px-6 py-5 text-center font-display text-sm font-semibold text-[#0B2D4A] shadow-md transition hover:-translate-y-1 hover:shadow-lg" data-reveal>{{ $partner->name }}</li>
         @empty
         <li class="text-sm italic text-slate-400">{{ __('repes.portal.no_partners') }}</li>
         @endforelse

@@ -225,7 +225,11 @@ return [
         'partners_title' => 'Our partners',
         'partners_subtitle' => 'They support the programme alongside the network.',
         'search_placeholder' => 'Search…',
-        'no_results' => 'No results.',
+        'no_results' => 'No results.',        'slides_label' => 'Slides',
+        'slide_n' => 'Slide',
+        'slide_prev' => 'Previous slide',
+        'slide_next' => 'Next slide',
+
     ],
     'notifications' => [
         'mail_greeting' => 'Hello :name,',
@@ -246,7 +250,15 @@ return [
         'saved' => 'Content saved.',
         'location' => 'Location',
         'mark_read' => 'Mark as read',
-        'no_messages' => 'No messages.',
+        'no_messages' => 'No messages.',        'hero_slides' => 'Homepage hero slideshow',
+        'slide_add' => 'Add a slide',
+        'caption_fr' => 'Caption (FR)',
+        'caption_en' => 'Caption (EN)',
+        'alt_fr' => 'Alt text (FR)',
+        'alt_en' => 'Alt text (EN)',
+        'duration_ms' => 'Duration (ms)',
+        'position' => 'Order',
+
     ],
     'nav' => [
         'dashboard' => 'Dashboard',

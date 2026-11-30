@@ -7,6 +7,7 @@ use App\Models\ContactMessage;
 use App\Models\Document;
 use App\Models\Event;
 use App\Models\GalleryItem;
+use App\Models\HeroSlide;
 use App\Models\Page;
 use App\Models\Partner;
 use App\Models\Post;
@@ -36,6 +37,7 @@ class PublicPortalController extends Controller
                 'annees' => $programme ? ($programme->start_date ? $programme->start_date->format('Y') : '2026') . '–' . ($programme->end_date ? $programme->end_date->format('Y') : '2029') : '2026–2029',
             ],
             'programmePage' => Page::where('slug', 'programme')->first(),
+            'heroSlides' => HeroSlide::where('active', true)->orderBy('position')->get(),
         ]);
     }
 

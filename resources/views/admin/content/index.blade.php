@@ -151,6 +151,65 @@
         </div>
     </section>
 
+    
+    {{-- Diaporama du bandeau d'accueil --}}
+    <section class="r-card">
+        <h3 class="font-display text-lg font-bold text-[#0B2D4A]">{{ __('repes.content.hero_slides') }}</h3>
+        <form method="post" action="{{ route('admin.content.hero.store') }}" enctype="multipart/form-data" class="mt-5 grid gap-4 border-b border-slate-100 pb-6">
+            @csrf
+            <input type="file" name="image" accept="image/*" required class="r-input max-w-sm file:mr-4 file:rounded-full file:border-0 file:bg-[#0B2D4A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white" aria-label="Image">
+            <div class="grid gap-4 md:grid-cols-2">
+                <input name="alt_fr" placeholder="{{ __('repes.content.alt_fr') }}" class="r-input" aria-label="{{ __('repes.content.alt_fr') }}">
+                <input name="alt_en" placeholder="{{ __('repes.content.alt_en') }}" class="r-input" aria-label="{{ __('repes.content.alt_en') }}">
+            </div>
+            <div class="grid gap-4 md:grid-cols-2">
+                <input name="caption_fr" placeholder="{{ __('repes.content.caption_fr') }}" class="r-input" aria-label="{{ __('repes.content.caption_fr') }}">
+                <input name="caption_en" placeholder="{{ __('repes.content.caption_en') }}" class="r-input" aria-label="{{ __('repes.content.caption_en') }}">
+            </div>
+            <div class="grid gap-4 md:grid-cols-2">
+                <div class="r-field">
+                    <label for="hs-pos" class="r-label">{{ __('repes.content.position') }}</label>
+                    <input id="hs-pos" type="number" name="position" min="1" max="50" class="r-input">
+                </div>
+                <div class="r-field">
+                    <label for="hs-dur" class="r-label">{{ __('repes.content.duration_ms') }}</label>
+                    <input id="hs-dur" type="number" name="duration" min="3000" max="15000" step="500" value="6000" class="r-input">
+                </div>
+            </div>
+            <div><button class="r-btn-accent">{{ __('repes.content.slide_add') }}</button></div>
+        </form>
+
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            @foreach($heroSlides as $slide)
+            <div class="overflow-hidden rounded-2xl border border-slate-200">
+                <img src="{{ $slide->imageUrl() }}" alt="{{ $slide->alt_fr }}" class="h-32 w-full object-cover">
+                <form method="post" action="{{ route('admin.content.hero.update', $slide) }}" enctype="multipart/form-data" class="grid gap-2 p-3 text-xs">
+                    @csrf @method('patch')
+                    <input name="caption_fr" value="{{ $slide->caption_fr }}" placeholder="{{ __('repes.content.caption_fr') }}" class="r-input !py-1.5 text-xs" aria-label="{{ __('repes.content.caption_fr') }}">
+                    <input name="caption_en" value="{{ $slide->caption_en }}" placeholder="{{ __('repes.content.caption_en') }}" class="r-input !py-1.5 text-xs" aria-label="{{ __('repes.content.caption_en') }}">
+                    <input name="alt_fr" value="{{ $slide->alt_fr }}" placeholder="{{ __('repes.content.alt_fr') }}" class="r-input !py-1.5 text-xs" aria-label="{{ __('repes.content.alt_fr') }}">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="number" name="position" value="{{ $slide->position }}" min="1" max="50" class="r-input !w-16 !py-1.5 text-xs" aria-label="{{ __('repes.content.position') }}">
+                        <input type="number" name="duration" value="{{ $slide->duration }}" min="3000" max="15000" step="500" class="r-input !w-24 !py-1.5 text-xs" aria-label="{{ __('repes.content.duration_ms') }}">
+                        <label class="flex items-center gap-1 font-semibold text-slate-500">
+                            <input type="checkbox" name="active" value="1" class="rounded border-slate-300 text-[#128C8A] focus:ring-[#128C8A]" @checked($slide->active)>
+                            {{ __('repes.partners.active') }}
+                        </label>
+                    </div>
+                    <input type="file" name="image" accept="image/*" class="r-input !py-1 text-xs" aria-label="Image">
+                    <div class="flex items-center gap-2">
+                        <button class="r-btn-primary !px-3 !py-1.5 text-xs">{{ __('repes.common.save') }}</button>
+                    </div>
+                </form>
+                <form method="post" action="{{ route('admin.content.hero.destroy', $slide) }}" onsubmit="return confirm('Supprimer cette diapositive ?')" class="px-3 pb-3">
+                    @csrf @method('delete')
+                    <button class="r-btn-danger !px-3 !py-1.5 text-xs">{{ __('repes.common.delete') }}</button>
+                </form>
+            </div>
+            @endforeach
+        </div>
+    </section>
+
     {{-- Principes de la Charte --}}
     <section class="r-card">
         <h3 class="font-display text-lg font-bold text-[#0B2D4A]">{{ __('repes.portal.charter_title') }}</h3>

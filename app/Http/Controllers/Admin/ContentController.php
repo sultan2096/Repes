@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use App\Models\Event;
 use App\Models\GalleryItem;
+use App\Models\HeroSlide;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Principle;
@@ -22,6 +23,7 @@ class ContentController extends Controller
             'gallery' => GalleryItem::orderBy('sort_order')->get(),
             'messages' => ContactMessage::latest()->paginate(10, ['*'], 'messages'),
             'principles' => Principle::orderBy('position')->get(),
+            'heroSlides' => HeroSlide::orderBy('position')->get(),
         ]);
     }
 
@@ -130,6 +132,64 @@ class ContentController extends Controller
     public function markMessageRead(ContactMessage $message)
     {
         $message->update(['read_at' => now()]);
+        return back()->with('status', __('repes.content.saved'));
+    }
+
+    public function storeHeroSlide(Request $request)
+    {
+        $data = $request->validate([
+            'alt_fr' => 'nullable|string|max:255',
+            'alt_en' => 'nullable|string|max:255',
+            'caption_fr' => 'nullable|string|max:255',
+            'caption_en' => 'nullable|string|max:255',
+            'position' => 'nullable|integer|min:1|max:50',
+            'duration' => 'nullable|integer|min:3000|max:15000',
+            'image' => 'required|image|max:4096',
+        ]);
+        $path = $request->file('image')->store('hero', 'public');
+        HeroSlide::create([
+            'image_path' => $path,
+            'alt_fr' => $data['alt_fr'] ?? null,
+            'alt_en' => $data['alt_en'] ?? null,
+            'caption_fr' => $data['caption_fr'] ?? null,
+            'caption_en' => $data['caption_en'] ?? null,
+            'position' => $data['position'] ?? ((HeroSlide::max('position') ?? 0) + 1),
+            'duration' => $data['duration'] ?? 6000,
+            'active' => true,
+        ]);
+        return back()->with('status', __('repes.content.saved'));
+    }
+
+    public function updateHeroSlide(Request $request, HeroSlide $slide)
+    {
+        $data = $request->validate([
+            'alt_fr' => 'nullable|string|max:255',
+            'alt_en' => 'nullable|string|max:255',
+            'caption_fr' => 'nullable|string|max:255',
+            'caption_en' => 'nullable|string|max:255',
+            'position' => 'nullable|integer|min:1|max:50',
+            'duration' => 'nullable|integer|min:3000|max:15000',
+            'active' => 'nullable|boolean',
+            'image' => 'nullable|image|max:4096',
+        ]);
+        if ($request->hasFile('image')) {
+            $slide->image_path = $request->file('image')->store('hero', 'public');
+        }
+        $slide->fill([
+            'alt_fr' => $data['alt_fr'] ?? $slide->alt_fr,
+            'alt_en' => $data['alt_en'] ?? $slide->alt_en,
+            'caption_fr' => $data['caption_fr'] ?? $slide->caption_fr,
+            'caption_en' => $data['caption_en'] ?? $slide->caption_en,
+            'position' => $data['position'] ?? $slide->position,
+            'duration' => $data['duration'] ?? $slide->duration,
+            'active' => $request->boolean('active'),
+        ])->save();
+        return back()->with('status', __('repes.content.saved'));
+    }
+
+    public function destroyHeroSlide(HeroSlide $slide)
+    {
+        $slide->delete();
         return back()->with('status', __('repes.content.saved'));
     }
 }
