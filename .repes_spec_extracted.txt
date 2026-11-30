@@ -1,0 +1,1448 @@
+RÉSEAU DES PARLEMENTAIRES POUR LA PROTECTION DE L’ENVIRONNEMENT AU SÉNÉGAL
+CAHIER DES CHARGES
+REPES DIGITAL
+Conception, développement, hébergement, déploiement et maintenance d’une plateforme numérique intégrée de transparence et de suivi du programme
+« O5 Sénégal EJF 2026 / GPS 2 – Promotion des principes de transparence et renforcement de la surveillance participative au Sénégal »
+Version 1.1 –
+Dakar, 28 novembre 2026
+Sommaire
+PARTIE A  Cadrage général : identité, contexte, objectifs, périmètre (1 à 4)
+PARTIE B  Analyse fonctionnelle : profils, habilitations, exigences, modules, règles de gestion (5 à 11)
+PARTIE C  Conception : architecture, UML, base de données, API, sécurité, données personnelles, UI/UX (12 à 19)
+PARTIE D  Réalisation : méthode, planning, tests, hébergement, déploiement, sauvegardes, formation, livrables, maintenance (20 à 28)
+PARTIE E  Pilotage : gouvernance, risques, KPI, propriété intellectuelle, réception, budget, convention (29 à 36)
+ANNEXES  Glossaire, signatures
+Figures UML incluses : cas d’utilisation, classes (2), séquences (2), activités, états-transitions, déploiement, modèle conceptuel de données, architecture, planning.
+PARTIE A – CADRAGE GÉNÉRAL
+1. Fiche d’identité du document
+Rubrique
+Contenu
+Organisation demandeuse
+REPES – Réseau des Parlementaires pour la Protection de l’Environnement au Sénégal
+Intitulé du projet
+Plateforme numérique intégrée de transparence et de suivi du programme O5 Sénégal EJF 2026-2029
+Nom de la solution
+REPES DIGITAL
+Chef de projet / Responsable technique
+Mohamed sow
+Sidaty Diédhiou
+Version / Statut
+1.1 – pour validation (offres et IA mises à jour le 29 novembre 2026)
+Date de rédaction
+28 novembre 2026
+Durée
+6 mois de développement ; convention de 3 ans (2027-2029)
+2. Contexte, problématique et justification
+2.1. Contexte
+Le REPES regroupe des députés engagés pour l’environnement. Il met en œuvre, avec EJF, un programme visant à introduire les principes de la Charte pour la transparence des pêches dans le droit sénégalais, en cohérence avec la Constitution (droit à un environnement sain), le Plan Sénégal 2050 et la Lettre de politique sectorielle de la pêche et de l’aquaculture.
+2.2. Problématique
+Les informations du programme (documents, comptes rendus, rapports) sont dispersées (emails, messageries, fichiers Word).
+Le suivi des activités et des indicateurs est manuel et produit des rapports tardifs.
+Les parlementaires n’ont pas d’espace unique pour accéder aux textes et aux expertises.
+Le public et les communautés côtières n’ont pas de canal officiel pour s’informer ou signaler des pratiques illégales.
+Le programme manque de visibilité numérique alors que sa mission est la transparence.
+2.3. Justification
+Un programme dédié à la transparence doit être lui-même transparent et traçable. Une plateforme numérique permet de centraliser l’information, d’automatiser les rapports aux bailleurs (rapports semestriels), de renforcer la visibilité du REPES et de préparer la surveillance participative.
+3. Objectifs
+3.1. Objectif général
+Concevoir, déployer et maintenir, sur la période 2027-2029, une plateforme numérique intégrée assurant la communication, la gestion, le suivi-évaluation et la valorisation des résultats du programme O5 Sénégal.
+3.2. Objectifs spécifiques et résultats mesurables
+N°
+Objectif spécifique
+Résultat mesurable
+OS1
+Mettre en ligne un portail public institutionnel
+Portail publié, ≥ 30 contenus à 6 mois
+OS2
+Digitaliser la gestion du PTBA et des activités
+100 % des activités du PTBA saisies dans l’outil
+OS3
+Centraliser les documents
+Bibliothèque ≥ 100 documents classés à 12 mois
+OS4
+Mettre en place le suivi-évaluation
+Taux d’exécution calculé automatiquement
+OS5
+Automatiser les rapports
+Rapport semestriel PDF/Excel généré en &lt; 5 minutes
+OS6
+Donner aux parlementaires un espace sécurisé
+≥ 80 % des députés du réseau avec un compte actif
+OS7
+Préparer la surveillance participative
+Prototype validé dans l’option surveillance
+4. Périmètre
+Trois phases annuelles – INCLUS (2027-2029)
+Option surveillance – OPTIONNEL (2028-2029)
+EXCLUS
+Portail public
+Administration et rôles
+PTBA et activités
+Suivi-évaluation et rapports
+GED (documents)
+Espace parlementaire
+Réunions et comptes rendus
+Notifications email
+Hébergement, déploiement, formation
+Application de signalement (PWA)
+Géolocalisation et photos
+Carte des observations
+Validation des signalements
+Tableau de bord cartographique
+Publication de données halieutiques ouvertes
+Gestion comptable complète
+Paiements en ligne
+Intégration SI de l’État
+Application iOS/Android natives
+Collecte de données sur les navires (VMS/AIS)
+Paie, RH
+Trois offres : l’offre Essentielle, l’offre Intermédiaire (recommandée) et l’offre Complète couvrent chacune les trois années 2027, 2028 et 2029 et se paient par tranche annuelle. Les fonctions de chaque offre sont détaillées au chapitre 35. Les fonctions d’intelligence artificielle (résumés automatiques, assistant) sont proposées dans les offres Intermédiaire et Complète (exigences EF-27 à EF-32, module M13).
+Périmètre organisationnel : bureau du REPES, ~20 parlementaires, équipe de coordination, partenaires (EJF, PRCM, ADEPA, CONAPED, BV). Périmètre géographique : national (Sénégal), usage depuis Dakar et les zones côtières.
+PARTIE B – ANALYSE FONCTIONNELLE ET EXPRESSION DES BESOINS
+5. Acteurs et profils utilisateurs
+Profil
+Responsabilités
+Accès
+Super administrateur
+Administration technique globale, comptes, sauvegardes
+Total
+Administrateur REPES
+Gestion institutionnelle, validation des comptes
+Total sauf technique
+Coordonnateur du projet
+Supervision, validation des avancements, PTBA
+Gestion du programme
+Responsable suivi-évaluation
+Indicateurs, rapports, analyse
+S&amp;E, rapports
+Resp. administratif et financier
+Suivi budgétaire, justificatifs
+Budget (lecture/écriture)
+Responsable communication
+Actualités, galerie, agenda
+Contenus publics
+Agent de projet
+Saisie des avancements, dépôt de documents
+Ses activités
+Parlementaire
+Consultation des ressources, comptes rendus
+Espace parlementaire
+Partenaire technique
+Consultation et contribution selon autorisation
+Selon convention
+Visiteur public
+Consultation des contenus publics, formulaire de contact
+Public
+6. Matrice des habilitations
+Fonctionnalité
+Super admin
+Admin REPES
+Coord.
+S&amp;E
+Agent
+Parlem.
+Partenaire
+Gérer utilisateurs et rôles
+Oui
+Oui
+Non
+Non
+Non
+Non
+Non
+Gérer le PTBA
+Oui
+Oui
+Oui
+Lecture
+Non
+Non
+Non
+Créer / modifier une activité
+Oui
+Oui
+Oui
+Selon
+Les siennes
+Non
+Non
+Saisir un avancement
+Oui
+Oui
+Oui
+Non
+Oui
+Non
+Non
+Valider un avancement
+Oui
+Oui
+Oui
+Non
+Non
+Non
+Non
+Gérer les indicateurs
+Oui
+Oui
+Selon
+Oui
+Non
+Non
+Non
+Générer les rapports
+Oui
+Oui
+Oui
+Oui
+Non
+Lecture
+Lecture
+Gérer les documents
+Oui
+Oui
+Oui
+Oui
+Dépôt
+Non
+Dépôt
+Consulter l’espace parlementaire
+Oui
+Oui
+Oui
+Oui
+Non
+Oui
+Selon
+Publier actualités
+Oui
+Oui
+Selon
+Non
+Non
+Non
+Non
+Consulter le journal d’audit
+Oui
+Oui
+Non
+Non
+Non
+Non
+Non
+7. Exigences fonctionnelles
+Priorités selon la méthode MoSCoW : M = indispensable, S = important, C = souhaitable.
+Code
+Exigence
+Prio.
+EF-01
+Le système permet de créer un compte sur invitation et de s’authentifier avec email, mot de passe et double authentification (2FA).
+M
+EF-02
+L’administrateur gère les utilisateurs, rôles et permissions.
+M
+EF-03
+Le système enregistre le PTBA annuel, ses résultats (R1, R2, R3…) et ses activités.
+M
+EF-04
+Chaque activité a un responsable, un budget, des dates, un statut et des pièces jointes.
+M
+EF-05
+L’agent saisit un avancement (taux, commentaire, preuves) soumis à validation.
+M
+EF-06
+Le coordonnateur valide ou rejette un avancement avec motif.
+M
+EF-07
+Le système calcule les taux d’exécution (prévu vs réalisé) par activité, résultat et période.
+M
+EF-08
+Le système suit les indicateurs (cible, valeur réelle, fréquence).
+M
+EF-09
+Génération du rapport semestriel/annuel en PDF et Excel selon le modèle du bailleur.
+M
+EF-10
+Tableau de bord graphique (avancement, retards, budget consommé).
+M
+EF-11
+Bibliothèque documentaire avec catégories, versions, recherche et niveaux d’accès (public, parlementaire, interne).
+M
+EF-12
+Gestion des réunions : convocation, ordre du jour, compte rendu, décisions et actions.
+S
+EF-13
+Suivi des actions décidées en réunion avec échéances et relances automatiques.
+S
+EF-14
+Gestion des partenaires et de leurs contacts.
+S
+EF-15
+Portail public : accueil, programme, REPES, partenaires, 10 principes, actualités, publications, agenda, galerie, contact.
+M
+EF-16
+Éditeur de contenu pour actualités et pages (sans code).
+M
+EF-17
+Recherche plein texte dans les documents et les actualités.
+S
+EF-18
+Espace parlementaire : textes de loi, expertises, comptes rendus, dossier de révision du Code de la pêche.
+M
+EF-19
+Notifications par email et dans l’application (échéances, validations, nouveaux documents).
+S
+EF-20
+Journal d’audit consultable (qui a fait quoi, quand).
+M
+EF-21
+Site bilingue français / anglais (anglais pour les partenaires internationaux).
+C
+EF-22
+Suivi budgétaire simple (budget par ligne, dépenses saisies, solde).
+S
+EF-23
+Import Excel/CSV (liste des parlementaires, indicateurs, activités).
+S
+EF-24
+Export des données en CSV/Excel/PDF.
+M
+EF-25
+Option surveillance : signalement mobile avec position GPS, photo, commentaire (hors ligne possible).
+C
+EF-26
+Option surveillance : carte interactive des signalements avec filtres et validation par un responsable.
+C
+EF-27
+Offres Intermédiaire et Complète : résumé automatique par IA des comptes rendus de réunion, relu et validé par un utilisateur avant publication.
+S
+EF-28
+Offres Intermédiaire et Complète : résumé automatique par IA des documents longs et des rapports de la bibliothèque.
+S
+EF-29
+Offre Complète : assistant IA qui répond aux questions en s’appuyant uniquement sur les documents du programme, avec indication des sources.
+C
+EF-30
+Offre Complète : aide par IA à la rédaction du rapport semestriel (proposition de texte à partir des données du suivi-évaluation).
+C
+EF-31
+Offre Complète : traduction assistée français / anglais des contenus du site public.
+C
+EF-32
+Toute sortie d’IA est relue et validée par une personne ; les documents internes ne servent pas à entraîner des modèles et les accès respectent les habilitations.
+M
+8. Description détaillée des modules
+Module
+M1 – Authentification et sécurité
+Objectif
+Accès sécurisé à la plateforme
+Utilisateurs
+Tous les utilisateurs
+Fonctionnalités
+Connexion email/mot de passe + 2FA, mot de passe oublié, verrouillage après 5 échecs, déconnexion automatique à 30 min d’inactivité.
+Règles clés
+Comptes sur invitation uniquement. Mot de passe ≥ 12 caractères.
+Dépendances
+Aucune
+Module
+M2 – Utilisateurs, rôles, permissions
+Objectif
+Gérer qui peut faire quoi
+Utilisateurs
+Super admin, Admin REPES
+Fonctionnalités
+CRUD utilisateurs, affectation de rôle, activation/désactivation, permissions fines par module.
+Règles clés
+Un utilisateur désactivé conserve son historique. Suppression logique uniquement.
+Dépendances
+M1
+Module
+M3 – Programme, PTBA, activités
+Objectif
+Planifier et organiser le travail
+Utilisateurs
+Coordonnateur, Admin, Agents
+Fonctionnalités
+Programme &gt; Résultats &gt; PTBA annuel &gt; Activités. Affectation, échéances, statuts, budget, pièces jointes.
+Règles clés
+Un PTBA validé est verrouillé ; modification par demande de changement.
+Dépendances
+M1, M2
+Module
+M4 – Suivi-évaluation
+Objectif
+Mesurer la performance
+Utilisateurs
+S&amp;E, Coordonnateur
+Fonctionnalités
+Indicateurs, avancements, taux d’exécution, comparaison prévu/réalisé, difficultés, recommandations.
+Règles clés
+Un avancement n’est pris en compte qu’après validation.
+Dépendances
+M3
+Module
+M5 – Rapports
+Objectif
+Produire les rapports bailleurs
+Utilisateurs
+S&amp;E, Coordonnateur
+Fonctionnalités
+Rapport semestriel et annuel PDF/Word/Excel, modèles configurables, historique des versions.
+Règles clés
+Un rapport généré est archivé et horodaté.
+Dépendances
+M3, M4
+Module
+M6 – Gestion documentaire
+Objectif
+Centraliser les documents
+Utilisateurs
+Tous selon droits
+Fonctionnalités
+Dépôt, catégories, étiquettes, versions, aperçu PDF, recherche, niveaux d’accès.
+Règles clés
+Formats autorisés : PDF, DOCX, XLSX, PPTX, images. Taille ≤ 25 Mo.
+Dépendances
+M1, M2
+Module
+M7 – Réunions et comptes rendus
+Objectif
+Suivre les décisions
+Utilisateurs
+Coordonnateur, Admin, Agents
+Fonctionnalités
+Planification, ordre du jour, présences, compte rendu, décisions et actions assignées.
+Règles clés
+Une action décidée devient une tâche suivie.
+Dépendances
+M3, M6
+Module
+M8 – Portail public
+Objectif
+Visibilité et information
+Utilisateurs
+Visiteurs, Resp. communication
+Fonctionnalités
+Pages, actualités, publications, agenda, galerie, partenaires, 10 principes, contact, recherche.
+Règles clés
+Publication après relecture (brouillon → publié).
+Dépendances
+M6
+Module
+M9 – Espace parlementaire
+Objectif
+Ressources réservées aux députés
+Utilisateurs
+Parlementaires
+Fonctionnalités
+Textes, expertises, comptes rendus, dossier de réforme, favoris, notifications.
+Règles clés
+Accès aux seuls comptes parlementaires validés.
+Dépendances
+M1, M6
+Module
+M10 – Notifications
+Objectif
+Alerter au bon moment
+Utilisateurs
+Tous
+Fonctionnalités
+Email et notifications internes : échéances, validations, nouveaux documents, rappels.
+Règles clés
+Aucune notification en double ; préférences par utilisateur.
+Dépendances
+M3, M7
+Module
+M11 – Audit et supervision
+Objectif
+Traçabilité
+Utilisateurs
+Super admin, Admin
+Fonctionnalités
+Journal des actions, connexions, exports ; indicateurs d’usage.
+Règles clés
+Journal non modifiable, conservé 5 ans.
+Dépendances
+Tous
+Module
+M12 – Surveillance participative (option surveillance)
+Objectif
+Signalements citoyens
+Utilisateurs
+Communautés, Responsables
+Fonctionnalités
+PWA mobile, GPS, photo, commentaire, carte, validation, anonymisation.
+Règles clés
+Signalement validé avant publication ; données sensibles protégées.
+Dépendances
+M1, M11
+Module
+M13 – Assistant IA (offres Intermédiaire et Complète)
+Objectif
+Gagner du temps sur la lecture et la rédaction
+Utilisateurs
+Secrétariat, Coordination, Parlementaires
+Fonctionnalités
+Résumés automatiques ; assistant de questions sur les documents, aide au rapport semestriel et traduction (offre Complète).
+Règles clés
+L’IA propose, une personne valide ; sources citées ; pas d’entraînement sur les données internes.
+Dépendances
+M1, GED, Suivi-évaluation
+9. Règles de gestion
+Code
+Règle
+RG001
+Un compte est créé uniquement par invitation d’un administrateur ; le lien expire après 72 h.
+RG002
+Le mot de passe contient au moins 12 caractères ; il est stocké haché (bcrypt/argon2).
+RG003
+Après 5 échecs de connexion, le compte est bloqué 15 minutes et l’incident est journalisé.
+RG004
+Un utilisateur ne peut avoir qu’un seul rôle principal ; des permissions additionnelles sont possibles.
+RG005
+Toute suppression est logique (corbeille), la suppression définitive est réservée au super administrateur.
+RG006
+Une activité appartient à un seul PTBA et à un seul résultat.
+RG007
+Un PTBA au statut « Validé » ne peut plus être modifié sans demande de changement approuvée.
+RG008
+Un avancement doit être validé par le coordonnateur avant d’alimenter les indicateurs.
+RG009
+Le taux d’exécution d’une activité est la valeur du dernier avancement validé (0 à 100 %).
+RG010
+Le taux d’un résultat est la moyenne pondérée des taux de ses activités (pondération = budget).
+RG011
+Une activité dont l’échéance est dépassée sans statut « Réalisée » passe automatiquement « Retardée ».
+RG012
+Un document porte un niveau d’accès : public, parlementaire, interne ; le niveau le plus restrictif prévaut.
+RG013
+Une nouvelle version d’un document archive l’ancienne ; l’historique reste consultable.
+RG014
+Un rapport généré est figé, horodaté et ne peut plus être modifié.
+RG015
+Toute action sensible (connexion, export, validation, suppression) est inscrite au journal d’audit.
+RG016
+Les actualités suivent le cycle brouillon → relecture → publié.
+RG017
+Un parlementaire n’accède jamais aux documents « internes ».
+RG018
+Les comptes inactifs depuis 12 mois sont désactivés après notification.
+RG019
+Les signalements (option surveillance) sont publics seulement après validation et anonymisation.
+RG020
+Les emails sont envoyés en différé via une file d’attente, avec 3 tentatives maximum.
+10. Processus métiers
+Les principaux processus que la plateforme reproduit et améliore : (1) validation d’un avancement d’activité, (2) authentification sécurisée, (3) cycle de vie d’une activité, (4) production du rapport semestriel (chaque 6 mois : consolidation des avancements validés, génération du document, relecture par le S&amp;E, approbation du coordonnateur, transmission à EJF). Les diagrammes sont présentés en partie D.
+11. Exigences non fonctionnelles
+Critère
+Exigence mesurable
+Performance
+Page chargée en &lt; 3 s sur 4G ; réponse API &lt; 500 ms (95e centile)
+Disponibilité
+≥ 99 % par mois (hors maintenance planifiée)
+Sécurité
+HTTPS partout, 2FA, protection OWASP Top 10, audit avant mise en production
+Compatibilité
+Chrome, Edge, Firefox, Safari (2 dernières versions) ; mobile, tablette, ordinateur
+Ergonomie
+Tâches courantes en ≤ 3 clics ; interface en français claire
+Accessibilité
+Respect du niveau AA des WCAG 2.1 pour le portail public
+Faible débit
+Pages légères (&lt; 1,5 Mo), images compressées, mode hors ligne pour la PWA (option surveillance)
+Évolutivité
+Architecture modulaire : ajout d’un module sans refonte
+Maintenabilité
+Code documenté, tests automatiques ≥ 60 % de couverture sur le cœur métier
+Sauvegarde
+Quotidienne, rétention 30 jours, test de restauration trimestriel
+Capacité
+Dimensionné pour 200 utilisateurs et 50 000 documents
+PARTIE C – CONCEPTION ET ARCHITECTURE TECHNIQUE
+12. Architecture technique
+Architecture web monolithique modulaire : un seul code Laravel, organisé en modules, simple à héberger et à maintenir par une petite équipe. Elle expose une API REST réutilisable par la future application mobile.
+Figure 1 – Architecture technique globale
+Composant
+Choix
+Justification
+Backend
+Laravel (dernière version stable, ≥ 12) + PHP 8.3
+Framework mature, sécurité intégrée, rapidité de développement, large communauté
+Frontend
+Blade + Livewire/Alpine.js, ou Vue.js 3 ; Tailwind CSS
+Léger, rapide sur connexion lente, responsive
+Base de données
+PostgreSQL 16 + PostGIS
+Robuste, requêtes géographiques pour l’option surveillance
+Cache et files
+Redis
+Emails et rapports PDF en arrière-plan
+Cartographie
+Leaflet + OpenStreetMap
+Gratuit, sans licence
+PDF / Excel
+DomPDF ou Snappy ; Laravel Excel
+Rapports automatiques
+Serveur web
+Nginx + PHP-FPM sous Ubuntu Server LTS
+Standard, performant
+Sécurité réseau
+UFW, Fail2ban, SSL Let’s Encrypt
+Protection de base gratuite
+Versionnement
+Git (GitHub/GitLab privé) + CI/CD
+Traçabilité et déploiement automatisé
+Conteneurs (option)
+Docker
+Reproductibilité des environnements
+Mobile (option surveillance)
+PWA (installable, hors ligne)
+Un seul code, coût réduit, pas de store
+13. Modélisation UML
+13.1. Diagramme de cas d’utilisation
+Figure 2 – Cas d’utilisation (acteurs et fonctions principales)
+13.2. Diagramme de classes
+Figure 3 – Classes du cœur métier (programme, activités, suivi)
+Figure 4 – Classes de support (documents, réunions, rapports, audit)
+13.3. Diagrammes de séquence
+Figure 5 – Séquence : saisie et validation d’un avancement
+Figure 6 – Séquence : authentification sécurisée avec 2FA
+13.4. Diagramme d’activités
+Figure 7 – Activité : circuit de validation d’un avancement
+13.5. Diagramme d’états-transitions
+Figure 8 – États d’une activité
+13.6. Diagramme de déploiement
+Figure 9 – Chaîne de déploiement et d’exploitation
+14. Conception de la base de données
+14.1. Modèle conceptuel de données
+Figure 10 – Modèle de données simplifié (tables et relations)
+14.2. Dictionnaire des principales tables
+Table
+Champs principaux
+Clés / contraintes
+users
+id, name, email, password, role_id, two_factor_secret, active, last_login_at
+PK id ; email unique ; FK role_id
+roles / permissions / role_permission
+code, label, module
+Clés composées ; codes uniques
+programmes
+id, title, start_date, end_date, total_budget
+PK id
+resultats
+id, programme_id, code, label
+FK programme_id
+indicateurs
+id, resultat_id, label, unit, target, actual, frequency
+FK resultat_id ; target ≥ 0
+ptba
+id, programme_id, year, status, validated_at, validated_by
+Unique (programme_id, year)
+activites
+id, ptba_id, resultat_id, title, start_date, end_date, status, budget, owner_id
+FK ; end_date ≥ start_date
+avancements
+id, activite_id, author_id, rate, comment, status, validated_by, validated_at
+FK ; rate 0..100
+documents
+id, title, category_id, file_path, access_level, version, author_id, checksum
+FK ; index plein texte
+reunions
+id, title, date, place, agenda, minutes, created_by
+FK created_by
+actions_reunion
+id, reunion_id, activite_id, owner_id, due_date, status
+FK multiples
+partenaires
+id, name, type, contact_name, email
+PK id
+articles
+id, title, slug, body, status, published_at, author_id
+slug unique
+rapports
+id, type, period_start, period_end, file_path, generated_by
+FK generated_by
+notifications
+id, user_id, type, payload, read_at
+Index (user_id, read_at)
+audit_logs
+id, user_id, action, object_type, object_id, ip, created_at
+Insertion seule ; index created_at
+signalements (option surveillance)
+id, geom (PostGIS), photo_path, comment, status, validated_by
+Index spatial GIST
+Conventions : clés primaires UUID ou bigint, horodatage `created_at/updated_at`, suppression logique (`deleted_at`), migrations versionnées, contraintes d’intégrité référentielle, index sur les clés étrangères et les champs de recherche. Sauvegarde : dump quotidien chiffré, conservé 30 jours, copie distante.
+15. Interfaces de programmation (API REST)
+Format JSON, authentification par jeton (Laravel Sanctum), versionnement `/api/v1`, pagination, limitation de débit, documentation OpenAPI (Swagger).
+Méthode
+Route
+Fonction
+Accès
+POST
+/auth/login
+Connexion
+Public
+POST
+/auth/2fa
+Validation du code 2FA
+Public
+POST
+/auth/logout
+Déconnexion
+Connecté
+GET/POST
+/users
+Lister / créer
+Admin
+PATCH
+/users/{id}
+Modifier / désactiver
+Admin
+GET
+/ptba/{annee}
+Consulter le PTBA
+Interne
+POST
+/ptba/{id}/valider
+Valider le PTBA
+Coordonnateur
+GET/POST
+/activites
+Lister / créer
+Interne
+PATCH
+/activites/{id}
+Modifier
+Responsable
+POST
+/activites/{id}/avancements
+Soumettre un avancement
+Agent
+PATCH
+/avancements/{id}
+Valider / rejeter
+Coordonnateur
+GET
+/indicateurs
+Lister les indicateurs
+S&amp;E
+GET
+/dashboard
+Tableau de bord
+Interne
+POST
+/rapports/generer
+Générer un rapport
+S&amp;E
+GET
+/rapports/{id}/download
+Télécharger
+S&amp;E
+GET/POST
+/documents
+Lister / déposer
+Selon droits
+GET
+/documents/{id}/download
+Télécharger
+Selon niveau
+GET
+/public/articles
+Actualités publiques
+Public
+POST
+/public/contact
+Formulaire de contact
+Public
+GET
+/audit-logs
+Journal d’audit
+Admin
+POST
+/signalements
+Créer un signalement (option surveillance)
+Public/inscrit
+16. Interopérabilité et reprise des données
+Import : Excel/CSV pour parlementaires, activités du PTBA et indicateurs existants.
+Export : PDF, Excel, CSV ; export complet des données (réversibilité).
+Reprise de l’existant : inventaire des documents (Word, PDF, rapports narratifs, TDR), nettoyage, classement par catégorie, import dans la GED, contrôle de cohérence.
+Intégrations : SMTP pour les emails, OpenStreetMap pour la carte, ouverture future vers des données ouvertes sur la pêche.
+17. Sécurité informatique
+Domaine
+Mesures
+Accès
+Authentification forte (2FA), mots de passe hachés, blocage après échecs, sessions expirantes, rôles et permissions
+Application
+Protection contre injections SQL (requêtes préparées), XSS, CSRF ; validation des entrées ; en-têtes de sécurité (CSP, HSTS) ; limitation de débit
+Fichiers
+Contrôle du type et de la taille, analyse antivirus (ClamAV), stockage hors dossier public, liens signés temporaires
+Réseau
+HTTPS/TLS, pare-feu UFW, Fail2ban, ports minimaux, accès SSH par clé uniquement
+Données
+Chiffrement des sauvegardes, chiffrement des champs sensibles, minimisation, journal d’audit
+Exploitation
+Mises à jour de sécurité mensuelles, supervision (disponibilité, disque, erreurs), alertes par email
+Qualité
+Revue de code, analyse des dépendances, audit de sécurité avant mise en production (OWASP Top 10)
+Incidents
+Procédure : détection, isolement, correction, information du REPES sous 24 h, rapport post-incident
+18. Protection des données personnelles et conformité
+La plateforme traite des données personnelles (noms, emails, fonctions des parlementaires et partenaires) et, dans l’option surveillance, potentiellement des données sensibles (localisation, photos, témoins). Elle doit respecter la loi sénégalaise n° 2008-12 du 25 janvier 2008 sur la protection des données à caractère personnel et les obligations auprès de la Commission de Protection des Données Personnelles (CDP). À vérifier : toute évolution récente de la réglementation applicable.
+Déclaration ou autorisation préalable auprès de la CDP avant la mise en production.
+Politique de confidentialité et mentions légales publiées sur le portail.
+Consentement explicite pour les signalements et possibilité d’anonymat.
+Limitation des accès, durée de conservation définie (comptes : durée du programme + 12 mois ; journaux : 5 ans).
+Droits d’accès, de rectification et de suppression exercés via une adresse dédiée.
+Hébergement : privilégier un datacenter offrant des garanties (localisation et contrat de traitement à préciser dans la convention).
+19. Interface et expérience utilisateur
+19.1. Identité visuelle
+Basée sur les logos fournis : bleu marine (#0B2D4A), turquoise (#128C8A), jaune (#F2C300), vert / jaune / rouge du drapeau sénégalais en filet. Typographie : Poppins (titres) et Inter ou Open Sans (texte). Logo à utiliser : « Transparence des pêches – Sénégal · REPES » et le logo REPES / Assemblée nationale. Les logos EJF et PRCM s’utilisent selon leurs chartes.
+19.2. Arborescence du portail public
+Accueil (bandeau, chiffres clés, dernières actualités)
+Le programme : contexte, objectifs, résultats attendus, calendrier
+La Charte : les 10 principes de transparence
+REPES : mission, bureau, membres
+Partenaires
+Actualités et publications : articles, rapports, textes de loi
+Agenda
+Galerie multimédia
+Contact
+Connexion (accès parlementaires et équipe)
+19.3. Écrans principaux de l’application interne
+Écran
+Contenu
+Tableau de bord
+Avancement global, activités en retard, prochaines échéances, budget consommé, indicateurs clés
+PTBA
+Liste et calendrier des activités par résultat, filtres, statuts colorés
+Fiche activité
+Informations, responsable, avancements, documents, historique
+Suivi-évaluation
+Tableau des indicateurs, graphiques prévu/réalisé, export
+Documents
+Arborescence, recherche, aperçu, versions
+Réunions
+Calendrier, comptes rendus, actions
+Rapports
+Génération, historique, téléchargement
+Administration
+Utilisateurs, rôles, journal d’audit, paramètres
+Livrable UX : wireframes de tous les écrans, puis maquettes haute fidélité (Figma) et prototype cliquable, validés par le comité de pilotage avant le développement.
+PARTIE D – RÉALISATION, HÉBERGEMENT ET DÉPLOIEMENT
+20. Méthodologie et équipe
+Méthode Agile Scrum en sprints de 2 semaines : démonstration à la fin de chaque sprint, backlog priorisé par le client, revues de code, intégration continue.
+Rôle
+Responsabilités
+Charge
+Développeur full stack n°1
+Backend Laravel, base de données, API, sécurité, déploiement
+Temps plein
+Développeur full stack n°2
+Frontend, portail public, interfaces, intégration des maquettes, rapports
+Temps plein
+Chef de projet
+Coordination, relation avec le REPES, planning, recettes
+Temps partiel
+Gestion / management
+Contrat, budget, suivi, reporting
+Temps partiel
+Designer UX/UI
+Maquettes, charte, prototype
+Ponctuel
+Audit qualité / sécurité (externe)
+Revue de sécurité indépendante avant production
+Ponctuel
+21. Planification
+Phase
+Activités
+Durée
+Livrable
+1
+Cadrage, entretiens, validation du périmètre
+Sem. 1-3
+Rapport de cadrage
+2
+Conception : UML, base de données, maquettes
+Sem. 4-6
+Dossier de conception
+3
+Développement portail public
+Sem. 7-10
+Portail en recette
+4
+Développement administration, PTBA, S&amp;E, rapports
+Sem. 8-17
+Application interne
+5
+Espace parlementaire et GED
+Sem. 16-20
+Espace sécurisé
+6
+Tests, correction, audit sécurité
+Sem. 20-24
+Rapport de tests
+7
+Déploiement, formation, mise en production
+Sem. 24-26
+Plateforme en ligne, PV de recette
+8
+Maintenance 36 mois
+dès la sem. 27
+Rapports trimestriels
+9
+Option surveillance : surveillance participative (optionnelle)
+24 sem. (après)
+PWA + carte
+Figure 11 – Planning prévisionnel – développement en 6 mois (semaines)
+22. Tests et validation
+Type
+Objectif
+Outil / méthode
+Unitaires
+Vérifier chaque fonction métier (calcul des taux, règles RG)
+PHPUnit / Pest
+Intégration
+Vérifier les échanges entre modules et l’API
+Pest, Postman
+Fonctionnels
+Vérifier chaque exigence EF
+Scénarios écrits
+Sécurité
+Détecter les vulnérabilités
+OWASP ZAP, revue de code
+Performance
+Charge de 200 utilisateurs
+k6 / JMeter
+Compatibilité
+Navigateurs et appareils
+BrowserStack ou tests manuels
+Utilisateurs (recette)
+Validation par le REPES
+Séance de recette guidée, fiche d’anomalies
+Exemples de scénarios de test
+N°
+Scénario
+Résultat attendu
+T01
+Connexion avec bon mot de passe + code 2FA
+Accès accordé, connexion journalisée
+T02
+5 mots de passe erronés consécutifs
+Compte bloqué 15 min
+T03
+Un agent soumet un avancement de 60 %
+Statut « En validation », notification au coordonnateur
+T04
+Le coordonnateur rejette sans motif
+Refus du système : motif obligatoire
+T05
+Un parlementaire ouvre un document « interne »
+Accès refusé (403)
+T06
+Génération du rapport semestriel
+PDF + Excel produits en &lt; 5 min, archivés
+T07
+Dépôt d’un fichier .exe
+Rejeté (type interdit)
+T08
+Restauration d’une sauvegarde
+Données restaurées, RPO respecté
+23. Hébergement et infrastructure
+Élément
+Spécification recommandée
+Serveur de production
+VPS Linux Ubuntu LTS : 2 vCPU, 4 Go RAM, 80 Go SSD NVMe (évolutif selon l’usage)
+Serveur de recette
+Environnement Docker sur le même serveur pour limiter les coûts (serveur séparé possible plus tard)
+Fournisseurs possibles
+Hetzner, OVHcloud, Scaleway, DigitalOcean ou un hébergeur local sénégalais (à comparer)
+Nom de domaine
+.sn (ex. repes.sn) ou .org, enregistré au nom du REPES
+Certificat SSL
+Let’s Encrypt (gratuit, renouvelé automatiquement)
+Email transactionnel
+Service SMTP (Brevo, Mailgun ou Amazon SES) avec SPF/DKIM/DMARC
+Stockage de sauvegarde
+Stockage objet chiffré distinct du serveur (50 Go)
+Supervision
+UptimeRobot / Netdata, alertes email et SMS
+Réseau et sécurité
+Pare-feu UFW, Fail2ban, accès SSH par clé, mises à jour automatiques de sécurité
+24. Déploiement et mise en production
+Préparation des environnements (développement, recette, production).
+Configuration du serveur : utilisateurs, pare-feu, Nginx, PHP-FPM, PostgreSQL, Redis.
+Configuration du nom de domaine (DNS) et installation du certificat SSL.
+Déploiement automatisé via CI/CD : tests, build, migration de base, bascule sans coupure.
+Paramétrage des rôles, comptes initiaux et modèles de rapports.
+Migration des données existantes et contrôle de cohérence.
+Tests en production (smoke tests), validation par le REPES et procès-verbal de mise en service.
+Surveillance renforcée pendant 30 jours après le lancement.
+25. Sauvegardes, continuité et reprise d’activité
+Élément
+Disposition
+Sauvegardes
+Base de données : quotidienne ; fichiers : quotidienne incrémentale ; copie distante chiffrée ; rétention 30 jours + 12 mensuelles
+RPO (perte maximale acceptable)
+24 heures (passage à 4 h possible en option)
+RTO (délai de rétablissement)
+8 heures ouvrées
+PCA – continuité
+Page de maintenance, communication par email, documents critiques exportables hors ligne
+PRA – reprise
+Restauration de la dernière sauvegarde sur un nouveau serveur à partir des scripts d’infrastructure documentés ; vérification d’intégrité ; reprise
+Test
+Test de restauration trimestriel, rapport transmis au REPES
+26. Formation et accompagnement
+Session
+Public
+Durée
+Administrateurs et super-utilisateurs
+Équipe de coordination, communication
+1 jour
+Suivi-évaluation et rapports
+S&amp;E, coordonnateur, agents
+1 jour
+Parlementaires et assistants
+Députés du REPES
+2 h (présentiel ou visio)
+Support continu
+Tous
+Guide PDF, vidéos courtes, assistance par email et téléphone
+27. Documentation et livrables
+N°
+Livrable
+Phase
+1
+Rapport de cadrage et cahier des charges validé
+1
+2
+Dossier de conception (UML, MCD, architecture)
+2
+3
+Maquettes et prototype
+2
+4
+Portail public en production
+3
+5
+Application interne (PTBA, S&amp;E, rapports)
+4
+6
+Espace parlementaire et GED
+5
+7
+Code source complet et scripts de base de données
+Toutes
+8
+Documentation de l’API (OpenAPI)
+4
+9
+Rapport de tests et de sécurité
+6
+10
+Documentation d’installation et d’exploitation
+7
+11
+Guide d’administration et manuel utilisateur
+7
+12
+Supports de formation
+7
+13
+Procès-verbal de recette et de mise en production
+7
+14
+Contrat de maintenance et plan de sauvegarde
+7
+28. Maintenance et support
+Type
+Contenu
+Corrective
+Correction des anomalies, délais selon gravité
+Préventive
+Mises à jour de sécurité, surveillance, tests de restauration
+Évolutive
+Petites évolutions incluses (forfait de jours annuel) ; grosses évolutions sur devis
+Support
+Assistance par email et téléphone, jours ouvrés 8 h-18 h
+Gravité
+Exemple
+Prise en charge
+Résolution
+Critique
+Site indisponible, perte de données
+≤ 4 h
+≤ 1 jour ouvré
+Majeure
+Fonction principale bloquée
+≤ 1 jour ouvré
+≤ 3 jours
+Mineure
+Défaut d’affichage, question
+≤ 2 jours
+≤ 10 jours
+PARTIE E – PILOTAGE, BUDGET ET RÉCEPTION
+29. Gouvernance du projet numérique
+Instance
+Composition
+Rôle
+Comité de pilotage
+Président ou délégué du REPES, M. Mohamed DIEDHIOU, représentant EJF, chef de projet
+Valide orientations, livrables, budget ; arbitre ; se réunit tous les mois
+Comité technique
+Chef de projet, développeurs, S&amp;E, référent REPES
+Suivi des sprints, anomalies, priorités ; toutes les 2 semaines
+Référent métier REPES
+Désigné par le bureau
+Répond aux questions, valide les écrans
+Utilisateurs pilotes
+3 à 5 personnes
+Testent chaque version
+30. Gestion des risques
+Risque
+Prob.
+Impact
+Mesure de prévention / mitigation
+Financement non approuvé par EJF/bailleurs
+Moyenne
+Fort
+Validation précoce du budget ; offre « Essentielle » disponible
+Retard de validation par le REPES
+Moyenne
+Moyen
+Référent désigné ; délais de validation inscrits dans la convention
+Calendrier parlementaire chargé
+Forte
+Moyen
+Sessions courtes, visio, formation à la demande
+Faible adoption par les parlementaires
+Moyenne
+Fort
+Interface très simple, formation, assistants parlementaires comme relais
+Perte de données
+Faible
+Fort
+Sauvegardes quotidiennes, test de restauration
+Cyberattaque
+Moyenne
+Fort
+2FA, mises à jour, audit sécurité, supervision
+Fuite de documents internes
+Faible
+Fort
+Niveaux d’accès, journal d’audit, liens signés
+Dérive du périmètre
+Forte
+Moyen
+Procédure de changement, backlog priorisé
+Départ d’un membre de l’équipe
+Moyenne
+Moyen
+Documentation, revue de code, binômes
+Connexion internet limitée
+Moyenne
+Moyen
+Pages légères, PWA hors ligne (option surveillance)
+31. Gestion des changements
+Demande de changement écrite (formulaire).
+Description et justification.
+Analyse d’impact : technique, budget, planning (sous 5 jours ouvrés).
+Décision du comité de pilotage.
+Mise à jour du cahier des charges et du backlog.
+Suivi de la réalisation.
+32. Indicateurs de performance (KPI)
+Indicateur
+Calcul
+Fréquence
+Cible
+Disponibilité
+Temps en ligne / temps total
+Mensuelle
+≥ 99 %
+Utilisateurs actifs
+Comptes connectés dans le mois
+Mensuelle
+≥ 70 % des comptes
+Activités suivies
+Activités saisies / activités du PTBA
+Trimestrielle
+100 %
+Mise à jour des indicateurs
+Indicateurs actualisés à temps
+Trimestrielle
+≥ 90 %
+Rapports générés
+Nombre de rapports produits
+Semestrielle
+2 par an minimum
+Documents publiés
+Documents ajoutés à la GED
+Mensuelle
+≥ 10 / mois
+Temps de réponse
+Temps moyen de chargement
+Mensuelle
+&lt; 3 s
+Satisfaction
+Enquête auprès des utilisateurs
+Annuelle
+≥ 80 %
+Réussite des sauvegardes
+Sauvegardes réussies / prévues
+Mensuelle
+100 %
+33. Propriété intellectuelle et réversibilité
+Code source : à définir dans la convention (cession au REPES à la livraison ou licence d’utilisation perpétuelle avec accès au code).
+Nom de domaine, comptes d’hébergement, base de données et contenus : propriété du REPES, administrateur principal désigné par le REPES.
+Composants open source : licences listées et respectées (Laravel MIT, Leaflet BSD, PostgreSQL).
+Réversibilité : remise du code, des scripts, de la documentation, export complet des données, transfert de compétences et assistance au changement de prestataire (3 mois).
+Confidentialité : engagement des prestataires sur les documents internes et les données personnelles.
+34. Critères de réception
+Fonctionnalités prévues opérationnelles et conformes aux exigences EF validées.
+Rôles et permissions conformes à la matrice.
+Rapports générés correctement ; tests satisfaisants ; aucune anomalie critique ou majeure ouverte.
+Exigences de sécurité respectées ; sauvegarde testée.
+Documentation remise ; utilisateurs formés.
+Procédure : recette provisoire → liste des réserves → corrections → recette définitive → procès-verbal de réception signé.
+35. Budget prévisionnel
+Important : les montants ci-dessous sont des estimations de travail en FCFA (taux indicatif utilisé pour convertir le budget du programme : 1 USD ≈ 600 FCFA), sujettes à ajustement après validation du périmètre.
+35.1. Les trois offres de la convention 2027-2029
+La convention de partenariat porte sur trois ans (2027, 2028 et 2029). Trois offres sont proposées au REPES et à EJF. Chaque offre couvre les trois années et se paie par tranche annuelle. L’offre Intermédiaire est recommandée : bon équilibre entre utilité et coût.
+Fonction
+Essentielle
+Intermédiaire (recommandée)
+Complète
+Site public, bibliothèque de documents, rapport semestriel
+Oui
+Oui
+Oui
+Suivi des activités du programme
+Simple
+Complet
+Complet
+Tableaux de bord, validations, alertes
+–
+Oui
+Oui
+Espace parlementaire, réunions, comptes rendus
+–
+Oui
+Oui
+Résumés automatiques par IA (EF-27, EF-28)
+–
+Oui
+Oui
+Assistant IA : questions, aide au rapport, traduction (EF-29 à EF-31)
+–
+–
+Oui
+Site en français et en anglais
+–
+–
+Oui
+Suivi du budget, import et export avancés
+–
+–
+Oui
+Sécurité renforcée, serveur d’essai séparé
+–
+–
+Oui
+Assistance
+Réduite
+Standard
+Prioritaire
+35.2. Principe de paiement : trois phases, une tranche par année
+Le développement est découpé en trois phases, une par année. Chaque année, le REPES règle une tranche qui comprend la phase de développement de l’année, l’hébergement, la maintenance et l’assistance.
+Phase
+Année
+Contenu
+Phase 1 – Construire
+2027
+Cadrage, conception, développement, tests, mise en production et formation (6 mois) ; début de l’hébergement et de la maintenance.
+Phase 2 – Faire vivre
+2028
+Utilisation au quotidien ; corrections, assistance, évolutions mineures et enrichissement des contenus ; hébergement et maintenance.
+Phase 3 – Consolider et transmettre
+2029
+Mêmes services ; bilan final du programme, transfert de compétences au REPES et réversibilité ; hébergement et maintenance.
+35.3. Budget par offre et par année
+Offre (FCFA)
+2027
+2028
+2029
+Total sur 3 ans
+Essentielle
+6 380 000
+6 380 000
+6 380 000
+19 140 000
+Intermédiaire (recommandée)
+10 125 000
+10 125 000
+10 125 000
+30 375 000
+Complète
+15 570 000
+15 570 000
+15 570 000
+46 710 000
+Le programme dispose d’environ 36 990 000 FCFA au total (61 650 USD). Comparaison avec le budget du programme :
+Scénario
+Total sur 3 ans (FCFA)
+Part du budget
+Offre Essentielle
+19 140 000
+51,7 %
+Offre Intermédiaire
+30 375 000
+82,1 %
+Offre Complète
+46 710 000
+126,3 %
+Intermédiaire + option surveillance (6 270 000)
+36 645 000
+99,1 %
+Le total de l’offre Complète dépasse le budget actuel du programme : elle suppose un financement complémentaire.
+35.4. Composition de la tranche annuelle
+Offre (FCFA par an)
+Hébergement
+Maintenance
+Développement et évolutions de la phase (solde)
+Tranche annuelle
+Essentielle
+260 000
+600 000
+5 520 000
+6 380 000
+Intermédiaire (recommandée)
+260 000
+1 080 000
+8 785 000
+10 125 000
+Complète
+450 000
+1 440 000
+13 680 000
+15 570 000
+L’hébergement et la maintenance reprennent les tarifs de l’étude initiale (maintenance : 50 000, 90 000 et 120 000 FCFA par mois selon l’offre). Le solde finance la phase de développement de l’année, y compris les fonctions d’IA des offres Intermédiaire et Complète. L’offre Intermédiaire inclut un forfait de 3 jours par an d’évolutions mineures. Le solde est calculé par différence avec la tranche annuelle : à confirmer par un chiffrage détaillé.
+35.5. Détail de l’hébergement et de l’infrastructure (offres Essentielle et Intermédiaire, par an)
+Poste
+Montant annuel (FCFA)
+Serveur de production VPS (≈ 12 500 FCFA/mois)
+150 000
+Serveur de recette (même serveur, environnement Docker)
+Gratuit
+Nom de domaine .sn ou .org
+30 000
+Email transactionnel (offre de base)
+40 000
+Stockage de sauvegarde chiffré
+40 000
+Supervision et alertes
+Gratuit
+Certificat SSL (Let’s Encrypt)
+Gratuit
+Total par an
+260 000
+Total sur 3 ans (2027-2029)
+780 000
+L’offre Complète prévoit 450 000 FCFA par an d’hébergement (serveur d’essai séparé, sécurité renforcée, usage de l’IA), soit 1 350 000 FCFA sur 3 ans.
+35.6. Option – Surveillance participative (à financer séparément)
+Poste
+Montant (FCFA)
+Cadrage, conception UX, protocole de données sensibles
+1 000 000
+Développement PWA, API et carte (Leaflet/PostGIS)
+3 200 000
+Tests terrain avec communautés et corrections
+900 000
+Formation des relais locaux et documentation
+600 000
+Imprévus (10 %)
+570 000
+TOTAL OPTION SURVEILLANCE
+6 270 000
+Calendrier proposé : conception et prototype en 2028, déploiement en 2029. Cette option se finance à part, quelle que soit l’offre choisie.
+35.7. Échéancier de paiement proposé
+Proposition à valider dans la convention. La tranche 2027 est liée aux livrables de la phase 1 ; les modalités des tranches 2028 et 2029 sont à fixer dans la convention.
+Échéance (tranche 2027)
+Part
+Essentielle
+Intermédiaire
+Complète
+À la signature de la convention
+30 %
+1 914 000
+3 037 500
+4 671 000
+Validation des maquettes et du socle technique
+30 %
+1 914 000
+3 037 500
+4 671 000
+Recette provisoire
+30 %
+1 914 000
+3 037 500
+4 671 000
+Mise en production et recette définitive
+10 %
+638 000
+1 012 500
+1 557 000
+TOTAL de la tranche 2027
+100 %
+6 380 000
+10 125 000
+15 570 000
+36. Convention de partenariat (2027-2029)
+La convention de partenariat porte sur trois ans et couvre les trois phases annuelles de l’offre choisie. Plan proposé :
+Période
+Phase
+Contenu des activités
+Janvier – décembre 2027
+Phase 1 – Construire
+Cadrage, conception, développement et mise en production ; formation ; début de l’hébergement et de la maintenance.
+Janvier – décembre 2028
+Phase 2 – Faire vivre
+Maintenance, évolutions, enrichissement des contenus ; conception et prototype de l’option surveillance participative (si financée).
+Janvier – décembre 2029
+Phase 3 – Consolider et transmettre
+Maintenance, déploiement de l’option surveillance participative (si financée), bilan final, transfert de compétences et réversibilité.
+Le choix de l’offre (Essentielle, Intermédiaire ou Complète) est inscrit dans la convention et vaut pour les trois années. Un changement d’offre suit la procédure de gestion des changements (chapitre 31).
+Clauses à inclure : parties et rôles ; objet et périmètre ; durée et renouvellement ; budget, échéancier et conditions de paiement ; propriété du code, du domaine et des données ; confidentialité ; protection des données personnelles ; niveaux de service (SLA) ; gouvernance (comité de pilotage) ; gestion des changements ; résiliation ; réversibilité ; règlement des différends ; clause de conformité aux règles des bailleurs (EJF, Oceans 5, Bloomberg).
+ANNEXES ET VALIDATION
+Annexe – Glossaire
+Terme
+Définition
+REPES
+Réseau des Parlementaires pour la Protection de l’Environnement au Sénégal
+EJF
+Environmental Justice Foundation, ONG partenaire
+PRCM
+Partenariat Régional pour la Conservation de la zone Côtière et Marine
+INN
+Pêche illicite, non déclarée et non réglementée
+PTBA / PTA
+Plan de travail (et budget) annuel
+S&amp;E
+Suivi-évaluation
+GED
+Gestion électronique des documents
+UML
+Langage de modélisation de systèmes (cas d’utilisation, classes, séquences…)
+PWA
+Application web installable sur téléphone, utilisable hors ligne
+2FA
+Double authentification
+RPO / RTO
+Perte de données maximale acceptable / délai maximal de rétablissement
+PCA / PRA
+Plan de continuité / de reprise d’activité
+CDP
+Commission de Protection des Données Personnelles (Sénégal)
+CI/CD
+Intégration et déploiement continus
+SLA
+Engagement de niveau de service

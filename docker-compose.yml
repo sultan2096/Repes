@@ -2,11 +2,12 @@ services:
   app:
     build: .
     ports:
-      - "8080:80"
+      - "${HTTP_PORT:-8080}:80"
     environment:
       APP_ENV: production
+      APP_LOCALE: fr
       APP_DEBUG: "false"
-      APP_URL: http://localhost:8080
+      APP_URL: http://localhost:${HTTP_PORT:-8080}
       APP_KEY: ${APP_KEY:-}
       DB_CONNECTION: pgsql
       DB_HOST: postgres
@@ -15,6 +16,7 @@ services:
       DB_USERNAME: repes
       DB_PASSWORD: repes-secret
       REDIS_HOST: redis
+      REDIS_CLIENT: predis
       CACHE_STORE: redis
       SESSION_DRIVER: redis
       QUEUE_CONNECTION: redis

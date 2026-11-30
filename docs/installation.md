@@ -6,6 +6,8 @@ Prérequis : Docker Desktop avec Compose.
 
 ```bash
 docker compose up --build
+# si le port 8080 est occup� :
+# HTTP_PORT=8090 docker compose up --build
 ```
 
 La plateforme est ensuite disponible sur `http://localhost:8080`. L’entrypoint applique les migrations, charge les rôles/permissions et crée le premier administrateur si `REPES_ADMIN_EMAIL` et `REPES_ADMIN_PASSWORD` sont fournis.
@@ -38,6 +40,8 @@ Pour le développement : `npm run dev` dans un terminal séparé.
 
 ```bash
 php artisan test
+# couverture mesur�e dans un conteneur PHP 8.3 :
+# docker build -f Dockerfile.ci -t repes-ci . && docker run --rm repes-ci
 ```
 
 Les tests couvrent le socle de sécurité, le PTBA, la validation des avancements, les rapports, la GED, les comptes rendus, l’IA et la surveillance participative.
