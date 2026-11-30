@@ -10,6 +10,8 @@ use App\Http\Controllers\ParliamentController;
 use App\Http\Controllers\Ged\DocumentController;
 use App\Http\Controllers\ImportExport\ImportExportController;
 use App\Http\Controllers\Portal\PublicPortalController;
+use App\Http\Controllers\Portal\RepeAiController;
+use App\Http\Controllers\Admin\AiAdminController;
 use App\Http\Controllers\Ged\MeetingController;
 use App\Http\Controllers\Suivi\ActiviteController;
 use App\Http\Controllers\Surveillance\SurveillanceReportController;
@@ -29,6 +31,12 @@ Route::middleware('feature:portal.public')->group(function () {
     Route::get('partenaires', [PublicPortalController::class, 'partners'])->name('portal.partners');
     Route::get('contact', [PublicPortalController::class, 'contact'])->name('portal.contact');
     Route::post('contact', [PublicPortalController::class, 'sendContact'])->name('portal.contact.send');
+
+Route::middleware(['throttle:60,1'])->group(function () {
+    Route::get('repes-ai/status', [RepeAiController::class, 'status'])->name('ai.status');
+});
+Route::post('repes-ai/chat', [RepeAiController::class, 'chat'])->middleware('throttle:10,1')->name('ai.chat');
+Route::post('repes-ai/transcribe', [RepeAiController::class, 'transcribe'])->middleware('throttle:20,1')->name('ai.transcribe');
     Route::get('recherche', [PublicPortalController::class, 'search'])->name('portal.search');
     Route::get('pages/{slug}', [PublicPortalController::class, 'page'])->name('portal.page');
     Route::get('publications/{document}/telecharger', [PublicPortalController::class, 'downloadPublication'])->name('portal.publications.download');
@@ -163,6 +171,9 @@ Route::middleware([
             Route::post('contenus/reseaux-sociaux', [ContentController::class, 'storeSocialLink'])->name('content.social.store');
             Route::patch('contenus/reseaux-sociaux/{link}', [ContentController::class, 'updateSocialLink'])->name('content.social.update');
             Route::delete('contenus/reseaux-sociaux/{link}', [ContentController::class, 'destroySocialLink'])->name('content.social.destroy');
+            Route::get('repes-ai', [AiAdminController::class, 'index'])->name('ai.index');
+            Route::patch('repes-ai', [AiAdminController::class, 'update'])->name('ai.update');
+            Route::post('repes-ai/reindex', [AiAdminController::class, 'reindex'])->name('ai.reindex');
             Route::patch('contenus/messages/{message}/read', [ContentController::class, 'markMessageRead'])->name('content.messages.read');
         });
         Route::get('audit-logs', [AuditLogController::class, 'index'])

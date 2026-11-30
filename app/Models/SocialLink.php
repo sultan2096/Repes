@@ -17,4 +17,9 @@ class SocialLink extends Model
     {
         return ['facebook', 'instagram', 'linkedin', 'youtube', 'tiktok', 'x'];
     }
+
+    public function networkLabel(): string
+    {
+        return ucfirst($this->network);
+    }
 }

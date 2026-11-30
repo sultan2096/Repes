@@ -187,6 +187,7 @@ return [
         'ai_listen' => 'Écouter la réponse',
         'ai_stop' => 'Arrêter la lecture',
         'ai_mic' => 'Parler au micro',
+        'ai_throttled' => 'Vous avez atteint la limite de requêtes. Réessayez dans une minute.',
         'ai_mic_denied' => 'Accès au micro refusé. Vérifiez les autorisations de votre navigateur.',
 
         'home' => 'Accueil',
@@ -327,6 +328,10 @@ return [
         'budget_by_activity' => 'Budget par activité (prévu vs consommé)',
         'deadlines' => 'Échéances à 30 jours',
         'no_deadline' => 'Aucune échéance proche.',
+    ],
+    'ai_admin' => [
+        'reindex_done' => 'Indexation terminée : :count passages indexés.',
+        'reindex_exported_offline' => 'Corpus exporté (:count passages) — service IA hors ligne, indexation à reprendre.',
     ],
     'partners' => [
         'title' => 'Partenaires',

@@ -187,6 +187,7 @@ return [
         'ai_listen' => 'Listen to the answer',
         'ai_stop' => 'Stop playback',
         'ai_mic' => 'Speak into the mic',
+        'ai_throttled' => 'You have reached the request limit. Please try again in a minute.',
         'ai_mic_denied' => 'Microphone access denied. Check your browser permissions.',
 
         'home' => 'Home',
@@ -327,6 +328,10 @@ return [
         'budget_by_activity' => 'Budget by activity (planned vs spent)',
         'deadlines' => 'Deadlines within 30 days',
         'no_deadline' => 'No upcoming deadline.',
+    ],
+    'ai_admin' => [
+        'reindex_done' => 'Indexing complete: :count passages indexed.',
+        'reindex_exported_offline' => 'Corpus exported (:count passages) — AI service offline, reindex pending.',
     ],
     'partners' => [
         'title' => 'Partners',

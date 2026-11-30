@@ -155,5 +155,6 @@
         REPES DIGITAL — {{ __('repes.portal.footer_rights') }} © {{ date('Y') }}
     </div>
 </footer>
+<x-repes-ai-chatbot />
 </body>
 </html>

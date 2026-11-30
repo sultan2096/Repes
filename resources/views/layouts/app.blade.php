@@ -123,6 +123,7 @@
             @endif
             @if($user->hasPermission('content.manage'))
                 {!! $item('admin.content.index', 'admin.content.*', __('repes.nav.content'), $icons['content']) !!}
+                {!! $item('admin.ai.index', 'admin.ai.*', 'REPES AI', $icons['ai'] ?? $icons['content']) !!}
             @endif
             @if($user->hasPermission('users.manage'))
                 {!! $item('admin.users.index', 'admin.users.*', __('repes.nav.users'), $icons['users']) !!}
