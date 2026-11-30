@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Middleware\AuthorizePermission;
+use App\Http\Middleware\FeatureEnabled;
+use App\Http\Middleware\RequireTwoFactor;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -12,7 +15,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->alias([
+            'permission' => AuthorizePermission::class,
+            'feature' => FeatureEnabled::class,
+            '2fa.configured' => RequireTwoFactor::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

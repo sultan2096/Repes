@@ -13,8 +13,18 @@
                 <!-- Navigation Links -->
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
+                        Tableau de bord
                     </x-nav-link>
+                    @if (auth()->user()->hasPermission('users.manage'))
+                        <x-nav-link href="{{ route('admin.users.index') }}" :active="request()->routeIs('admin.users.*')">
+                            Utilisateurs
+                        </x-nav-link>
+                    @endif
+                    @if (auth()->user()->hasPermission('audit.view'))
+                        <x-nav-link href="{{ route('admin.audit-logs.index') }}" :active="request()->routeIs('admin.audit-logs.*')">
+                            Audit
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 
