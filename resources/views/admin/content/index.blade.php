@@ -1,73 +1,202 @@
-<x-app-layout><x-slot name="header"><h2 class="font-semibold text-xl">{{ __('repes.content.title') }}</h2></x-slot>
-<div class="py-8 max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-8">@if(session('status'))<div class="p-3 bg-green-100 rounded">{{ session('status') }}</div>@endif
-@if($errors->any())<div class="p-3 bg-red-100 rounded">{{ $errors->first() }}</div>@endif
+<x-app-layout>
+<x-slot name="header">{{ __('repes.content.title') }}</x-slot>
 
-<section class="bg-white p-4 rounded shadow"><h3 class="font-bold text-lg">{{ __('repes.content.news') }}</h3>
-<form method="post" action="{{ route('admin.content.posts.store') }}" enctype="multipart/form-data" class="space-y-2 border-b pb-4 mb-4">@csrf
-<input name="title_fr" placeholder="Titre (FR)" class="border rounded p-2 w-full" required>
-<input name="title_en" placeholder="Title (EN)" class="border rounded p-2 w-full">
-<textarea name="body_fr" rows="4" placeholder="Texte (FR) — mise en forme simple, un paragraphe par ligne" class="border rounded p-2 w-full" required></textarea>
-<textarea name="body_en" rows="4" placeholder="Text (EN)" class="border rounded p-2 w-full"></textarea>
-<button name="action" value="draft" class="px-3 py-2 border rounded">{{ __('repes.content.save_draft') }}</button>
-<button name="action" value="publish" class="px-3 py-2 bg-[#128C8A] text-white rounded">{{ __('repes.content.publish') }}</button></form>
-@foreach($posts as $post)<details class="border-b py-2"><summary><strong>{{ $post->title_fr }}</strong> — <span class="text-sm">{{ $post->status }} · {{ $post->published_at?->format('d/m/Y') }}</span></summary>
-<form method="post" action="{{ route('admin.content.posts.update',$post) }}" class="space-y-2 mt-2">@csrf @method('patch')
-<input name="title_fr" value="{{ $post->title_fr }}" class="border rounded p-2 w-full" required>
-<input name="title_en" value="{{ $post->title_en }}" class="border rounded p-2 w-full">
-<textarea name="body_fr" rows="4" class="border rounded p-2 w-full" required>{{ $post->body_fr }}</textarea>
-<textarea name="body_en" rows="4" class="border rounded p-2 w-full">{{ $post->body_en }}</textarea>
-<button name="action" value="draft" class="px-3 py-1 border rounded text-sm">{{ __('repes.common.save') }}</button>
-<button name="action" value="publish" class="px-3 py-1 bg-[#128C8A] text-white rounded text-sm">{{ __('repes.content.publish') }}</button>
-@if($post->status==='published')<button name="action" value="unpublish" class="px-3 py-1 border rounded text-sm">{{ __('repes.content.unpublish') }}</button>@endif</form></details>@endforeach
-{{ $posts->appends(request()->except('posts'))->links() }}</section>
+<div class="space-y-8">
+    @if(session('status'))<div class="r-flash" role="status">{{ session('status') }}</div>@endif
+    @if($errors->any())<div class="r-error" role="alert">{{ $errors->first() }}</div>@endif
 
-<section class="bg-white p-4 rounded shadow"><h3 class="font-bold text-lg">{{ __('repes.content.pages') }}</h3>
-@foreach($pages as $page)<details class="border-b py-2"><summary><strong>{{ $page->slug }}</strong> — {{ $page->is_published ? __('repes.content.published') : __('repes.content.draft') }}</summary>
-<form method="post" action="{{ route('admin.content.pages.update',$page) }}" class="space-y-2 mt-2">@csrf @method('patch')
-<input name="title_fr" value="{{ $page->title_fr }}" class="border rounded p-2 w-full" required>
-<input name="title_en" value="{{ $page->title_en }}" class="border rounded p-2 w-full">
-<textarea name="body_fr" rows="6" class="border rounded p-2 w-full">{{ $page->body_fr }}</textarea>
-<textarea name="body_en" rows="6" class="border rounded p-2 w-full">{{ $page->body_en }}</textarea>
-<label class="text-sm"><input type="checkbox" name="is_published" value="1" @checked($page->is_published)> {{ __('repes.content.published') }}</label>
-<button class="px-3 py-1 bg-[#128C8A] text-white rounded text-sm">{{ __('repes.common.save') }}</button></form></details>@endforeach</section>
+    {{-- Actualités --}}
+    <section class="r-card">
+        <h3 class="font-display text-lg font-bold text-[#0B2D4A]">{{ __('repes.content.news') }}</h3>
+        <form method="post" action="{{ route('admin.content.posts.store') }}" enctype="multipart/form-data" class="mt-5 grid gap-4 border-b border-slate-100 pb-6">
+            @csrf
+            <div class="grid gap-4 md:grid-cols-2">
+                <input name="title_fr" placeholder="Titre (FR)" class="r-input" required aria-label="Titre (FR)">
+                <input name="title_en" placeholder="Title (EN)" class="r-input" aria-label="Title (EN)">
+            </div>
+            <textarea name="body_fr" rows="4" placeholder="Texte (FR) — mise en forme simple, un paragraphe par ligne" class="r-input" required aria-label="Texte (FR)"></textarea>
+            <textarea name="body_en" rows="4" placeholder="Text (EN)" class="r-input" aria-label="Text (EN)"></textarea>
+            <div class="r-field max-w-sm">
+                <label for="post-image" class="r-label">Image</label>
+                <input id="post-image" type="file" name="image" accept="image/*" class="r-input file:mr-4 file:rounded-full file:border-0 file:bg-[#0B2D4A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white">
+            </div>
+            <div class="flex gap-3">
+                <button name="action" value="draft" class="r-btn-ghost">{{ __('repes.content.save_draft') }}</button>
+                <button name="action" value="publish" class="r-btn-accent">{{ __('repes.content.publish') }}</button>
+            </div>
+        </form>
 
-<section class="bg-white p-4 rounded shadow"><h3 class="font-bold text-lg">{{ __('repes.content.events') }}</h3>
-<form method="post" action="{{ route('admin.content.events.store') }}" class="space-y-2 border-b pb-4 mb-4">@csrf
-<input name="title_fr" placeholder="Titre (FR)" class="border rounded p-2 w-full" required>
-<input name="title_en" placeholder="Title (EN)" class="border rounded p-2 w-full">
-<input type="datetime-local" name="starts_at" class="border rounded p-2" required>
-<input type="datetime-local" name="ends_at" class="border rounded p-2">
-<input name="location" placeholder="{{ __('repes.content.location') }}" class="border rounded p-2 w-full">
-<textarea name="description_fr" rows="3" placeholder="Description (FR)" class="border rounded p-2 w-full"></textarea>
-<textarea name="description_en" rows="3" placeholder="Description (EN)" class="border rounded p-2 w-full"></textarea>
-<label class="text-sm"><input type="checkbox" name="is_published" value="1" checked> {{ __('repes.content.published') }}</label>
-<button class="px-3 py-2 bg-[#128C8A] text-white rounded">{{ __('repes.common.create') }}</button></form>
-@foreach($events as $event)<p class="border-b py-1">{{ $event->starts_at->format('d/m/Y H:i') }} — <strong>{{ $event->title_fr }}</strong>@if($event->location) · {{ $event->location }}@endif</p>@endforeach
-{{ $events->appends(request()->except('events'))->links() }}</section>
+        <div class="mt-4 divide-y divide-slate-100">
+            @foreach($posts as $post)
+            <details class="group py-3">
+                <summary class="flex cursor-pointer flex-wrap items-center gap-3 text-sm">
+                    @if($post->image)<img src="{{ asset('storage/'.$post->image) }}" alt="" class="h-10 w-14 rounded-lg object-cover">@endif
+                    <span class="font-semibold text-slate-700">{{ $post->title_fr }}</span>
+                    <x-status-badge :status="$post->status" />
+                    <span class="text-xs text-slate-400">{{ $post->published_at?->format('d/m/Y') }}</span>
+                </summary>
+                <form method="post" action="{{ route('admin.content.posts.update',$post) }}" enctype="multipart/form-data" class="mt-3 grid gap-3">
+                    @csrf @method('patch')
+                    <div class="grid gap-3 md:grid-cols-2">
+                        <input name="title_fr" value="{{ $post->title_fr }}" class="r-input" required aria-label="Titre (FR)">
+                        <input name="title_en" value="{{ $post->title_en }}" class="r-input" aria-label="Title (EN)">
+                    </div>
+                    <textarea name="body_fr" rows="4" class="r-input" required aria-label="Texte (FR)">{{ $post->body_fr }}</textarea>
+                    <textarea name="body_en" rows="4" class="r-input" aria-label="Text (EN)">{{ $post->body_en }}</textarea>
+                    <input type="file" name="image" accept="image/*" class="r-input max-w-sm file:mr-4 file:rounded-full file:border-0 file:bg-[#0B2D4A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white" aria-label="Image">
+                    <div class="flex flex-wrap gap-3">
+                        <button name="action" value="draft" class="r-btn-ghost !px-4 !py-2 text-xs">{{ __('repes.common.save') }}</button>
+                        <button name="action" value="publish" class="r-btn-accent !px-4 !py-2 text-xs">{{ __('repes.content.publish') }}</button>
+                        @if($post->status==='published')<button name="action" value="unpublish" class="r-btn-ghost !px-4 !py-2 text-xs">{{ __('repes.content.unpublish') }}</button>@endif
+                    </div>
+                </form>
+            </details>
+            @endforeach
+        </div>
+        <div class="mt-4">{{ $posts->appends(request()->except('posts'))->links() }}</div>
+    </section>
 
-<section class="bg-white p-4 rounded shadow"><h3 class="font-bold text-lg">{{ __('repes.content.gallery') }}</h3>
-<form method="post" action="{{ route('admin.content.gallery.store') }}" enctype="multipart/form-data" class="space-y-2 border-b pb-4 mb-4">@csrf
-<input type="file" name="image" accept="image/*" required>
-<input name="title_fr" placeholder="Titre (FR)" class="border rounded p-2 w-full">
-<input name="title_en" placeholder="Title (EN)" class="border rounded p-2 w-full">
-<button class="px-3 py-2 bg-[#128C8A] text-white rounded">{{ __('repes.common.create') }}</button></form>
-<div class="flex flex-wrap gap-3">@foreach($gallery as $item)<div class="w-32"><img src="{{ asset('storage/'.$item->image_path) }}" class="rounded w-full"><p class="text-xs">{{ $item->title_fr }}</p></div>@endforeach</div></section>
+    {{-- Pages --}}
+    <section class="r-card">
+        <h3 class="font-display text-lg font-bold text-[#0B2D4A]">{{ __('repes.content.pages') }}</h3>
+        <div class="mt-4 divide-y divide-slate-100">
+            @foreach($pages as $page)
+            <details class="py-3">
+                <summary class="flex cursor-pointer flex-wrap items-center gap-3 text-sm">
+                    <span class="font-semibold text-slate-700">{{ $page->slug }}</span>
+                    @if($page->is_published)<span class="r-badge bg-emerald-100 text-emerald-700">{{ __('repes.content.published') }}</span>
+                    @else<span class="r-badge bg-slate-100 text-slate-500">{{ __('repes.content.draft') }}</span>@endif
+                </summary>
+                <form method="post" action="{{ route('admin.content.pages.update',$page) }}" class="mt-3 grid gap-3">
+                    @csrf @method('patch')
+                    <div class="grid gap-3 md:grid-cols-2">
+                        <input name="title_fr" value="{{ $page->title_fr }}" class="r-input" required aria-label="Titre (FR)">
+                        <input name="title_en" value="{{ $page->title_en }}" class="r-input" aria-label="Title (EN)">
+                    </div>
+                    <textarea name="body_fr" rows="6" class="r-input" aria-label="Texte (FR)">{{ $page->body_fr }}</textarea>
+                    <textarea name="body_en" rows="6" class="r-input" aria-label="Text (EN)">{{ $page->body_en }}</textarea>
+                    <label class="flex items-center gap-2 text-sm font-semibold text-slate-600">
+                        <input type="checkbox" name="is_published" value="1" class="rounded border-slate-300 text-[#128C8A] focus:ring-[#128C8A]" @checked($page->is_published)>
+                        {{ __('repes.content.published') }}
+                    </label>
+                    <div><button class="r-btn-accent !px-4 !py-2 text-xs">{{ __('repes.common.save') }}</button></div>
+                </form>
+            </details>
+            @endforeach
+        </div>
+    </section>
 
-<section class="bg-white p-4 rounded shadow"><h3 class="font-bold text-lg">{{ __('repes.portal.charter_title') }}</h3>
-<p class="text-sm text-gray-500 mb-3">{{ __('repes.portal.provisional_notice') }}</p>
-@foreach($principles as $principle)
-<form method="post" action="{{ route('admin.content.principles.update',$principle) }}" class="space-y-2 border-b py-3">@csrf @method('patch')
-<div class="flex gap-2 items-center"><span class="font-bold text-[#128C8A] w-8">{{ str_pad($principle->position,2,'0',STR_PAD_LEFT) }}</span>
-<input name="title_fr" value="{{ $principle->title_fr }}" class="border rounded px-2 py-1 flex-1" placeholder="Titre FR">
-<input name="title_en" value="{{ $principle->title_en }}" class="border rounded px-2 py-1 flex-1" placeholder="Title EN">
-<button class="bg-[#0B2D4A] text-white px-3 py-1 rounded">{{ __('repes.common.save') }}</button></div>
-<input name="description_fr" value="{{ $principle->description_fr }}" class="border rounded px-2 py-1 w-full" placeholder="Description FR (optionnelle)">
-<input name="description_en" value="{{ $principle->description_en }}" class="border rounded px-2 py-1 w-full" placeholder="Description EN (optional)">
-</form>
-@endforeach
-</section>
+    {{-- Événements --}}
+    <section class="r-card">
+        <h3 class="font-display text-lg font-bold text-[#0B2D4A]">{{ __('repes.content.events') }}</h3>
+        <form method="post" action="{{ route('admin.content.events.store') }}" class="mt-5 grid gap-4 border-b border-slate-100 pb-6">
+            @csrf
+            <div class="grid gap-4 md:grid-cols-2">
+                <input name="title_fr" placeholder="Titre (FR)" class="r-input" required aria-label="Titre (FR)">
+                <input name="title_en" placeholder="Title (EN)" class="r-input" aria-label="Title (EN)">
+            </div>
+            <div class="grid gap-4 md:grid-cols-3">
+                <div class="r-field">
+                    <label for="ev-start" class="r-label">{{ __('repes.ui.start') }}</label>
+                    <input id="ev-start" type="datetime-local" name="starts_at" class="r-input" required>
+                </div>
+                <div class="r-field">
+                    <label for="ev-end" class="r-label">{{ __('repes.ui.end') }}</label>
+                    <input id="ev-end" type="datetime-local" name="ends_at" class="r-input">
+                </div>
+                <div class="r-field">
+                    <label for="ev-loc" class="r-label">{{ __('repes.content.location') }}</label>
+                    <input id="ev-loc" name="location" class="r-input">
+                </div>
+            </div>
+            <textarea name="description_fr" rows="3" placeholder="Description (FR)" class="r-input" aria-label="Description (FR)"></textarea>
+            <textarea name="description_en" rows="3" placeholder="Description (EN)" class="r-input" aria-label="Description (EN)"></textarea>
+            <label class="flex items-center gap-2 text-sm font-semibold text-slate-600">
+                <input type="checkbox" name="is_published" value="1" checked class="rounded border-slate-300 text-[#128C8A] focus:ring-[#128C8A]">
+                {{ __('repes.content.published') }}
+            </label>
+            <div><button class="r-btn-accent">{{ __('repes.common.create') }}</button></div>
+        </form>
+        <ul class="divide-y divide-slate-100 text-sm">
+            @foreach($events as $event)
+            <li class="flex flex-wrap items-center gap-3 py-3">
+                <span class="r-badge bg-[#0B2D4A]/5 font-mono text-[#0B2D4A]">{{ $event->starts_at->format('d/m/Y H:i') }}</span>
+                <span class="font-semibold text-slate-700">{{ $event->title_fr }}</span>
+                @if($event->location)<span class="text-xs text-slate-400">{{ $event->location }}</span>@endif
+            </li>
+            @endforeach
+        </ul>
+        <div class="mt-4">{{ $events->appends(request()->except('events'))->links() }}</div>
+    </section>
 
-<section class="bg-white p-4 rounded shadow"><h3 class="font-bold text-lg">{{ __('repes.content.messages') }}</h3>
-@forelse($messages as $message)<div class="border-b py-2 {{ $message->read_at ? 'opacity-60' : '' }}"><p><strong>{{ $message->subject }}</strong> — {{ $message->name }} ({{ $message->email }}) · {{ $message->created_at->format('d/m/Y H:i') }}</p><p class="text-sm">{{ $message->message }}</p>@unless($message->read_at)<form method="post" action="{{ route('admin.content.messages.read',$message) }}">@csrf @method('patch')<button class="text-sm text-[#128C8A]">{{ __('repes.content.mark_read') }}</button></form>@endunless</div>@empty<p>{{ __('repes.content.no_messages') }}</p>@endforelse
-{{ $messages->appends(request()->except('messages'))->links() }}</section>
-</div></x-app-layout>
+    {{-- Galerie --}}
+    <section class="r-card">
+        <h3 class="font-display text-lg font-bold text-[#0B2D4A]">{{ __('repes.content.gallery') }}</h3>
+        <form method="post" action="{{ route('admin.content.gallery.store') }}" enctype="multipart/form-data" class="mt-5 grid gap-4 border-b border-slate-100 pb-6">
+            @csrf
+            <input type="file" name="image" accept="image/*" required class="r-input max-w-sm file:mr-4 file:rounded-full file:border-0 file:bg-[#0B2D4A] file:px-4 file:py-2 file:text-sm file:font-semibold file:text-white" aria-label="Image">
+            <div class="grid gap-4 md:grid-cols-2">
+                <input name="title_fr" placeholder="Titre (FR)" class="r-input" aria-label="Titre (FR)">
+                <input name="title_en" placeholder="Title (EN)" class="r-input" aria-label="Title (EN)">
+            </div>
+            <div><button class="r-btn-accent">{{ __('repes.common.create') }}</button></div>
+        </form>
+        <div class="mt-5 flex flex-wrap gap-4">
+            @foreach($gallery as $item)
+            <figure class="w-36">
+                <img src="{{ asset('storage/'.$item->image_path) }}" alt="{{ $item->title_fr }}" class="w-full rounded-2xl object-cover shadow-sm">
+                <figcaption class="mt-1 truncate text-xs text-slate-500">{{ $item->title_fr }}</figcaption>
+            </figure>
+            @endforeach
+        </div>
+    </section>
+
+    {{-- Principes de la Charte --}}
+    <section class="r-card">
+        <h3 class="font-display text-lg font-bold text-[#0B2D4A]">{{ __('repes.portal.charter_title') }}</h3>
+        <p class="mt-1 text-sm text-slate-400">{{ __('repes.portal.provisional_notice') }}</p>
+        <div class="mt-4 divide-y divide-slate-100">
+            @foreach($principles as $principle)
+            <form method="post" action="{{ route('admin.content.principles.update',$principle) }}" class="grid gap-3 py-4">
+                @csrf @method('patch')
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2C300]/20 font-display text-sm font-bold text-[#0B2D4A]" aria-hidden="true">{{ str_pad($principle->position,2,'0',STR_PAD_LEFT) }}</span>
+                    <input name="title_fr" value="{{ $principle->title_fr }}" class="r-input flex-1" placeholder="Titre FR" aria-label="Titre FR">
+                    <input name="title_en" value="{{ $principle->title_en }}" class="r-input flex-1" placeholder="Title EN" aria-label="Title EN">
+                    <button class="r-btn-primary !px-4 !py-2 text-xs">{{ __('repes.common.save') }}</button>
+                </div>
+                <div class="grid gap-3 md:grid-cols-2">
+                    <input name="description_fr" value="{{ $principle->description_fr }}" class="r-input" placeholder="Description FR (optionnelle)" aria-label="Description FR">
+                    <input name="description_en" value="{{ $principle->description_en }}" class="r-input" placeholder="Description EN (optional)" aria-label="Description EN">
+                </div>
+            </form>
+            @endforeach
+        </div>
+    </section>
+
+    {{-- Messages de contact --}}
+    <section class="r-card">
+        <h3 class="font-display text-lg font-bold text-[#0B2D4A]">{{ __('repes.content.messages') }}</h3>
+        <div class="mt-4 divide-y divide-slate-100">
+            @forelse($messages as $message)
+            <div class="py-4 {{ $message->read_at ? 'opacity-60' : '' }}">
+                <div class="flex flex-wrap items-center gap-3">
+                    <span class="font-semibold text-[#0B2D4A]">{{ $message->subject }}</span>
+                    <span class="text-xs text-slate-400">{{ $message->name }} ({{ $message->email }}) · {{ $message->created_at->format('d/m/Y H:i') }}</span>
+                </div>
+                <p class="mt-2 text-sm text-slate-600">{{ $message->message }}</p>
+                @unless($message->read_at)
+                <form method="post" action="{{ route('admin.content.messages.read',$message) }}" class="mt-2">
+                    @csrf @method('patch')
+                    <button class="r-link text-xs">{{ __('repes.content.mark_read') }}</button>
+                </form>
+                @endunless
+            </div>
+            @empty
+            <div class="r-empty">{{ __('repes.content.no_messages') }}</div>
+            @endforelse
+        </div>
+        <div class="mt-4">{{ $messages->appends(request()->except('messages'))->links() }}</div>
+    </section>
+</div>
+</x-app-layout>

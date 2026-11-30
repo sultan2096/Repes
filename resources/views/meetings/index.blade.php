@@ -1,4 +1,31 @@
-<x-app-layout><x-slot name="header"><h2 class="font-semibold text-xl">{{ __('repes.ui.meetings') }}</h2></x-slot>
-<div class="py-8 max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">@if(session('status'))<div class="p-3 bg-green-100 rounded">{{ session('status') }}</div>@endif
-@if(auth()->user()->hasPermission('meetings.manage'))<a href="{{ route('meetings.create') }}" class="inline-block px-4 py-2 bg-[#0B2D4A] text-white rounded">{{ __('repes.ui.new_meeting') }}</a>@endif
-<div class="bg-white rounded shadow divide-y">@foreach($meetings as $meeting)<a class="block p-4 hover:bg-gray-50" href="{{ route('meetings.show',$meeting) }}"><strong>{{ $meeting->title }}</strong><br><span class="text-sm text-gray-500">{{ $meeting->starts_at->format('d/m/Y H:i') }} — {{ $meeting->status }} — compte rendu {{ $meeting->minutes?->status ?? 'absent' }}</span></a>@endforeach</div>{{ $meetings->links() }}</div></x-app-layout>
+<x-app-layout>
+<x-slot name="header">{{ __('repes.ui.meetings') }}</x-slot>
+
+<div class="space-y-6">
+    @if(session('status'))<div class="r-flash" role="status">{{ session('status') }}</div>@endif
+
+    @if(auth()->user()->hasPermission('meetings.manage'))
+    <div class="flex justify-end">
+        <a href="{{ route('meetings.create') }}" class="r-btn-primary">{{ __('repes.ui.new_meeting') }}</a>
+    </div>
+    @endif
+
+    <div class="r-card divide-y divide-slate-100 !p-0 overflow-hidden">
+        @forelse($meetings as $meeting)
+        <a class="flex flex-wrap items-center justify-between gap-4 px-6 py-4 transition hover:bg-slate-50" href="{{ route('meetings.show',$meeting) }}">
+            <div class="min-w-0">
+                <p class="truncate font-semibold text-[#0B2D4A]">{{ $meeting->title }}</p>
+                <p class="mt-1 text-xs text-slate-400">{{ $meeting->starts_at->format('d/m/Y H:i') }} — {{ $meeting->location }}</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <x-status-badge :status="$meeting->status" />
+                @if($meeting->minutes)<x-status-badge :status="$meeting->minutes->status" />@endif
+            </div>
+        </a>
+        @empty
+        <div class="r-empty m-6">{{ __('repes.ui.no_data') }}</div>
+        @endforelse
+    </div>
+    {{ $meetings->links() }}
+</div>
+</x-app-layout>

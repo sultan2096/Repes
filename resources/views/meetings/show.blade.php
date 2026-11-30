@@ -1,14 +1,93 @@
-<x-app-layout><x-slot name="header"><h2 class="font-semibold text-xl">{{ $meeting->title }}</h2></x-slot>
-<div class="py-8 max-w-6xl mx-auto sm:px-6 lg:px-8 space-y-6">@if(session('status'))<div class="p-3 bg-green-100 rounded">{{ session('status') }}</div>@endif
-<div class="bg-white p-4 rounded shadow"><p>{{ $meeting->starts_at->format('d/m/Y H:i') }} — {{ $meeting->location }}</p><p class="mt-2">{{ $meeting->agenda }}</p><h3 class="font-semibold mt-4">{{ __('repes.ui.participants') }}</h3>@foreach($meeting->participants as $participant)<div class="text-sm">{{ $participant->user?->name ?? $participant->partner?->name ?? $participant->email }}</div>@endforeach</div>
-<div class="bg-white p-4 rounded shadow"><h3 class="font-semibold">{{ __('repes.ui.minutes') }}</h3>@if($meeting->minutes)<div class="my-3 whitespace-pre-line">{{ $meeting->minutes->content }}</div><p class="text-sm text-gray-500">Statut : {{ $meeting->minutes->status }}</p>@if($meeting->minutes->status !== 'approved' && auth()->user()->hasPermission('meetings.manage'))<form method="post" action="{{ route('minutes.approve',$meeting->minutes) }}">@csrf @method('patch')<button class="px-3 py-1 bg-green-700 text-white rounded">{{ __('repes.ui.approve_lock') }}</button></form>@endif @endif
-@if(auth()->user()->hasPermission('meetings.manage') && (!$meeting->minutes || $meeting->minutes->status !== 'approved'))<form method="post" action="{{ route('meetings.minutes.save',$meeting) }}" class="mt-4">@csrf<textarea name="content" rows="8" class="w-full border rounded p-2" placeholder="Compte rendu">{{ old('content',$meeting->minutes?->content) }}</textarea><button class="mt-2 px-3 py-2 bg-[#0B2D4A] text-white rounded">{{ __('repes.ui.save') }}</button></form>@endif</div><div class="bg-white p-4 rounded shadow"><h3 class="font-semibold">{{ __('repes.ui.decisions_actions') }}</h3>
-<table class="w-full text-sm my-2"><thead><tr class="text-left"><th>{{ __('repes.ui.action') }}</th><th>{{ __('repes.ui.owner') }}</th><th>{{ __('repes.ui.deadline') }}</th><th>{{ __('repes.ui.status') }}</th><th></th></tr></thead><tbody>
-@foreach($meeting->actions as $action)<tr class="border-t"><td class="py-1">{{ $action->title }}</td><td>{{ $action->owner?->name ?? '—' }}</td><td class="{{ $action->isOverdue() ? 'text-red-600 font-semibold' : '' }}">{{ $action->due_date->format('d/m/Y') }}</td><td>{{ $action->status === 'done' ? 'Clôturée' : ($action->isOverdue() ? 'En retard' : 'En cours') }}</td><td>@if($action->status !== 'done' && (auth()->user()->hasPermission('meetings.manage') || auth()->id() === $action->owner_id))<form method="post" action="{{ route('meeting-actions.complete',$action) }}">@csrf @method('patch')<button class="text-[#128C8A]">{{ __('repes.ui.close_action') }}</button></form>@endif</td></tr>@endforeach
-</tbody></table>
-@if(auth()->user()->hasPermission('meetings.manage'))<form method="post" action="{{ route('meetings.actions.store',$meeting) }}" class="flex flex-wrap gap-2 items-end mt-2">@csrf
-<input name="title" placeholder="Nouvelle action" class="border rounded p-2 flex-1" required>
-<select name="owner_id" class="border rounded p-2"><option value="">—</option>@foreach($users as $u)<option value="{{ $u->id }}">{{ $u->name }}</option>@endforeach</select>
-<input type="date" name="due_date" class="border rounded p-2" required>
-<button class="px-3 py-2 bg-[#0B2D4A] text-white rounded">{{ __('repes.ui.add') }}</button></form>@endif</div>
-</div></x-app-layout>
+<x-app-layout>
+<x-slot name="header">{{ $meeting->title }}</x-slot>
+
+<div class="space-y-6">
+    @if(session('status'))<div class="r-flash" role="status">{{ session('status') }}</div>@endif
+
+    <div class="r-card">
+        <div class="flex flex-wrap items-center gap-3">
+            <x-status-badge :status="$meeting->status" />
+            <span class="text-sm text-slate-500">{{ $meeting->starts_at->format('d/m/Y H:i') }} — {{ $meeting->location }}</span>
+        </div>
+        <p class="mt-4 text-slate-600">{{ $meeting->agenda }}</p>
+        <h3 class="mt-6 font-display text-sm font-bold text-[#0B2D4A]">{{ __('repes.ui.participants') }}</h3>
+        <ul class="mt-2 flex flex-wrap gap-2">
+            @foreach($meeting->participants as $participant)
+            <li class="r-badge bg-slate-100 text-slate-600">{{ $participant->user?->name ?? $participant->partner?->name ?? $participant->email }}</li>
+            @endforeach
+        </ul>
+    </div>
+
+    <div class="r-card">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-display text-base font-bold text-[#0B2D4A]">{{ __('repes.ui.minutes') }}</h3>
+            @if($meeting->minutes)
+                <x-status-badge :status="$meeting->minutes->status" />
+            @endif
+        </div>
+        @if($meeting->minutes)
+        <div class="mt-4 whitespace-pre-line rounded-2xl bg-slate-50 p-5 text-sm text-slate-700">{{ $meeting->minutes->content }}</div>
+        @if($meeting->minutes->status !== 'approved' && auth()->user()->hasPermission('meetings.manage'))
+        <form method="post" action="{{ route('minutes.approve',$meeting->minutes) }}" class="mt-4">
+            @csrf @method('patch')
+            <button class="r-btn-accent !px-4 !py-2 text-xs">{{ __('repes.ui.approve_lock') }}</button>
+        </form>
+        @endif
+        @endif
+        @if(auth()->user()->hasPermission('meetings.manage') && (!$meeting->minutes || $meeting->minutes->status !== 'approved'))
+        <form method="post" action="{{ route('meetings.minutes.save',$meeting) }}" class="mt-4 grid gap-3">
+            @csrf
+            <textarea name="content" rows="8" class="r-input" placeholder="{{ __('repes.ui.minutes') }}" aria-label="{{ __('repes.ui.minutes') }}">{{ old('content',$meeting->minutes?->content) }}</textarea>
+            <div><button class="r-btn-primary">{{ __('repes.ui.save') }}</button></div>
+        </form>
+        @endif
+    </div>
+
+    <div class="r-card !p-0 overflow-x-auto">
+        <div class="px-6 pt-5">
+            <h3 class="font-display text-base font-bold text-[#0B2D4A]">{{ __('repes.ui.decisions_actions') }}</h3>
+        </div>
+        <table class="r-table mt-4">
+            <thead><tr><th>{{ __('repes.ui.action') }}</th><th>{{ __('repes.ui.owner') }}</th><th>{{ __('repes.ui.deadline') }}</th><th>{{ __('repes.ui.status') }}</th><th></th></tr></thead>
+            <tbody>
+            @foreach($meeting->actions as $action)
+                <tr>
+                    <td class="font-semibold text-slate-700">{{ $action->title }}</td>
+                    <td>{{ $action->owner?->name ?? '—' }}</td>
+                    <td class="{{ $action->isOverdue() ? 'font-bold text-[#E31B23]' : '' }}">{{ $action->due_date->format('d/m/Y') }}</td>
+                    <td>
+                        @if($action->status === 'done')
+                            <span class="r-badge bg-emerald-100 text-emerald-700">{{ __('repes.ui.close_action') }}</span>
+                        @elseif($action->isOverdue())
+                            <x-status-badge status="late" />
+                        @else
+                            <x-status-badge status="in_progress" />
+                        @endif
+                    </td>
+                    <td>
+                        @if($action->status !== 'done' && (auth()->user()->hasPermission('meetings.manage') || auth()->id() === $action->owner_id))
+                        <form method="post" action="{{ route('meeting-actions.complete',$action) }}">
+                            @csrf @method('patch')
+                            <button class="r-link text-xs">{{ __('repes.ui.close_action') }}</button>
+                        </form>
+                        @endif
+                    </td>
+                </tr>
+            @endforeach
+            </tbody>
+        </table>
+        @if(auth()->user()->hasPermission('meetings.manage'))
+        <form method="post" action="{{ route('meetings.actions.store',$meeting) }}" class="flex flex-wrap items-end gap-3 px-6 pb-6 pt-4">
+            @csrf
+            <input name="title" placeholder="{{ __('repes.ui.action') }}" class="r-input flex-1" required aria-label="{{ __('repes.ui.action') }}">
+            <select name="owner_id" class="r-input w-44" aria-label="{{ __('repes.ui.owner') }}">
+                <option value="">—</option>
+                @foreach($users as $u)<option value="{{ $u->id }}">{{ $u->name }}</option>@endforeach
+            </select>
+            <input type="date" name="due_date" class="r-input w-40" required aria-label="{{ __('repes.ui.deadline') }}">
+            <button class="r-btn-primary">{{ __('repes.ui.add') }}</button>
+        </form>
+        @endif
+    </div>
+</div>
+</x-app-layout>

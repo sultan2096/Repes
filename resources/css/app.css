@@ -27,6 +27,70 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+    .r-card {
+        @apply rounded-[18px] bg-white p-6 shadow-md;
+    }
+    .r-btn {
+        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50;
+    }
+    .r-btn-primary {
+        @apply r-btn bg-[#0B2D4A] text-white hover:bg-[#10406b] focus-visible:ring-[#0B2D4A];
+    }
+    .r-btn-accent {
+        @apply r-btn bg-[#128C8A] text-white hover:bg-[#0e7371] focus-visible:ring-[#128C8A];
+    }
+    .r-btn-yellow {
+        @apply r-btn bg-[#F2C300] text-[#0B2D4A] hover:bg-[#d9ae00] focus-visible:ring-[#F2C300];
+    }
+    .r-btn-ghost {
+        @apply r-btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus-visible:ring-slate-400;
+    }
+    .r-btn-danger {
+        @apply r-btn bg-[#E31B23] text-white hover:bg-[#b91419] focus-visible:ring-[#E31B23];
+    }
+    .r-input {
+        @apply w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-[#128C8A] focus:ring-[#128C8A];
+    }
+    .r-label {
+        @apply block text-sm font-semibold text-slate-700;
+    }
+    .r-field {
+        @apply grid gap-1.5;
+    }
+    .r-badge {
+        @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold;
+    }
+    .r-flash {
+        @apply rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-3 text-sm font-semibold text-emerald-800;
+    }
+    .r-error {
+        @apply rounded-2xl border border-red-200 bg-red-50 px-5 py-3 text-sm font-semibold text-red-800;
+    }
+    .r-table {
+        @apply min-w-full divide-y divide-slate-100 text-sm;
+    }
+    .r-table thead {
+        @apply bg-[#0B2D4A]/[0.04] text-left text-xs font-bold uppercase tracking-wider text-slate-500;
+    }
+    .r-table th {
+        @apply px-4 py-3;
+    }
+    .r-table td {
+        @apply px-4 py-3 align-middle;
+    }
+    .r-table tbody tr {
+        @apply border-t border-slate-100 transition hover:bg-slate-50/70;
+    }
+    .r-link {
+        @apply font-semibold text-[#128C8A] hover:text-[#0e7371] hover:underline;
+    }
+    .r-empty {
+        @apply rounded-[18px] border-2 border-dashed border-slate-200 bg-white p-10 text-center text-sm text-slate-400;
+    }
+}
+
+
 [x-cloak] {
     display: none;
 }

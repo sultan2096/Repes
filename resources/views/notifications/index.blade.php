@@ -1,3 +1,27 @@
-<x-app-layout><x-slot name="header"><h2 class="font-semibold text-xl">{{ __('repes.ui.notifications') }}</h2></x-slot>
-<div class="py-8 max-w-4xl mx-auto sm:px-6 lg:px-8 space-y-4"><form method="post" action="{{ route('notifications.read-all') }}">@csrf<button class="px-3 py-1 border rounded">{{ __('repes.ui.mark_all_read') }}</button></form>
-<div class="bg-white rounded shadow divide-y">@forelse($notifications as $n)<div class="p-3 @if(!$n->read_at) font-semibold @endif"><a href="{{ $n->data['url'] ?? '#' }}">{{ $n->data['message'] }}</a><div class="text-xs text-gray-500">{{ $n->created_at->diffForHumans() }}</div></div>@empty<p class="p-4 text-gray-500">{{ __('repes.ui.no_notifications') }}</p>@endforelse</div>{{ $notifications->links() }}</div></x-app-layout>
+<x-app-layout>
+<x-slot name="header">{{ __('repes.ui.notifications') }}</x-slot>
+
+<div class="mx-auto max-w-3xl space-y-4">
+    <div class="flex justify-end">
+        <form method="post" action="{{ route('notifications.read-all') }}">
+            @csrf
+            <button class="r-btn-ghost !px-4 !py-2 text-xs">{{ __('repes.ui.mark_all_read') }}</button>
+        </form>
+    </div>
+
+    <div class="r-card divide-y divide-slate-100 !p-0 overflow-hidden">
+        @forelse($notifications as $n)
+        <a href="{{ $n->data['url'] ?? '#' }}" class="flex items-start gap-4 px-6 py-4 transition hover:bg-slate-50">
+            <span class="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full {{ $n->read_at ? 'bg-slate-200' : 'bg-[#F2C300]' }}" aria-hidden="true"></span>
+            <span class="min-w-0">
+                <span class="block text-sm {{ $n->read_at ? 'text-slate-600' : 'font-bold text-[#0B2D4A]' }}">{{ $n->data['message'] }}</span>
+                <span class="mt-1 block text-xs text-slate-400">{{ $n->created_at->diffForHumans() }}</span>
+            </span>
+        </a>
+        @empty
+        <div class="r-empty m-6">{{ __('repes.ui.no_notifications') }}</div>
+        @endforelse
+    </div>
+    {{ $notifications->links() }}
+</div>
+</x-app-layout>

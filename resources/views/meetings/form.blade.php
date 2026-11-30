@@ -1,5 +1,45 @@
-<x-app-layout><x-slot name="header"><h2 class="font-semibold text-xl">{{ __('repes.ui.new_meeting') }}</h2></x-slot>
-<div class="py-8 max-w-3xl mx-auto sm:px-6 lg:px-8"><form method="post" action="{{ route('meetings.store') }}" class="bg-white p-6 rounded shadow grid gap-4">@csrf
-@if($errors->any())<div class="p-3 bg-red-100 rounded">{{ $errors->first() }}</div>@endif
-<label>{{ __('repes.ui.title') }}<input name="title" class="w-full border rounded p-2" required></label><label>{{ __('repes.ui.type') }}<input name="type" value="comite" class="w-full border rounded p-2"></label><label>{{ __('repes.ui.date_time') }}<input type="datetime-local" name="starts_at" class="w-full border rounded p-2"></label><label>{{ __('repes.ui.location') }}<input name="location" class="w-full border rounded p-2"></label><label>{{ __('repes.ui.agenda') }}<textarea name="agenda" class="w-full border rounded p-2"></textarea></label>
-<label>{{ __('repes.ui.participants') }}<select multiple name="participants[]" class="w-full border rounded p-2">@foreach($users as $user)<option value="user:{{ $user->id }}">{{ $user->name }}</option>@endforeach @foreach($partners as $partner)<option value="partner:{{ $partner->id }}">{{ $partner->name }} (partenaire)</option>@endforeach</select></label><button class="px-4 py-2 bg-[#0B2D4A] text-white rounded">{{ __('repes.ui.create') }}</button></form></div></x-app-layout>
+<x-app-layout>
+<x-slot name="header">{{ __('repes.ui.new_meeting') }}</x-slot>
+
+<div class="mx-auto max-w-3xl">
+    @if($errors->any())<div class="r-error mb-6" role="alert">{{ $errors->first() }}</div>@endif
+
+    <form method="post" action="{{ route('meetings.store') }}" class="r-card grid gap-5">
+        @csrf
+        <div class="grid gap-5 md:grid-cols-2">
+            <div class="r-field">
+                <label for="title" class="r-label">{{ __('repes.ui.title') }}</label>
+                <input id="title" name="title" class="r-input" required>
+            </div>
+            <div class="r-field">
+                <label for="type" class="r-label">{{ __('repes.ui.type') }}</label>
+                <input id="type" name="type" value="comite" class="r-input">
+            </div>
+        </div>
+        <div class="grid gap-5 md:grid-cols-2">
+            <div class="r-field">
+                <label for="starts_at" class="r-label">{{ __('repes.ui.date_time') }}</label>
+                <input id="starts_at" type="datetime-local" name="starts_at" class="r-input">
+            </div>
+            <div class="r-field">
+                <label for="location" class="r-label">{{ __('repes.ui.location') }}</label>
+                <input id="location" name="location" class="r-input">
+            </div>
+        </div>
+        <div class="r-field">
+            <label for="agenda" class="r-label">{{ __('repes.ui.agenda') }}</label>
+            <textarea id="agenda" name="agenda" rows="4" class="r-input"></textarea>
+        </div>
+        <div class="r-field">
+            <label for="participants" class="r-label">{{ __('repes.ui.participants') }}</label>
+            <select id="participants" multiple name="participants[]" class="r-input" size="6">
+                @foreach($users as $user)<option value="user:{{ $user->id }}">{{ $user->name }}</option>@endforeach
+                @foreach($partners as $partner)<option value="partner:{{ $partner->id }}">{{ $partner->name }} ({{ __('repes.nav.partners') }})</option>@endforeach
+            </select>
+        </div>
+        <div class="flex justify-end pt-2">
+            <button class="r-btn-primary">{{ __('repes.ui.create') }}</button>
+        </div>
+    </form>
+</div>
+</x-app-layout>

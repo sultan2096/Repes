@@ -1,65 +1,67 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div class="flex items-center justify-between">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('repes.ui.users_invitations') }}</h2>
-            <a href="{{ route('admin.users.create') }}" class="inline-flex items-center px-4 py-2 bg-teal-700 rounded-md text-white text-sm">{{ __('repes.ui.invite_user') }}</a>
-        </div>
-    </x-slot>
+<x-slot name="header">{{ __('repes.ui.users_invitations') }}</x-slot>
 
-    <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-8">
-            @if (session('status'))
-                <div class="rounded-md bg-teal-50 p-4 text-sm text-teal-800">{{ session('status') }}</div>
-            @endif
+<div class="space-y-6">
+    @if(session('status'))<div class="r-flash" role="status">{{ session('status') }}</div>@endif
 
-            <section class="bg-white shadow sm:rounded-lg p-6">
-                <h3 class="text-lg font-medium mb-4">{{ __('repes.ui.accounts') }}</h3>
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-gray-200 text-sm">
-                        <thead>
-                            <tr class="text-left text-gray-500">
-                                <th class="py-2 pe-4">{{ __('repes.ui.name') }}</th><th class="py-2 pe-4">{{ __('repes.ui.email') }}</th><th class="py-2 pe-4">{{ __('repes.ui.role') }}</th><th class="py-2 pe-4">{{ __('repes.ui.two_factor') }}</th><th class="py-2 pe-4">{{ __('repes.ui.status') }}</th><th class="py-2">{{ __('repes.ui.actions') }}</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-gray-100">
-                            @foreach ($users as $user)
-                                <tr>
-                                    <td class="py-2 pe-4">{{ $user->name }}</td>
-                                    <td class="py-2 pe-4">{{ $user->email }}</td>
-                                    <td class="py-2 pe-4">{{ $user->role?->label ?? '—' }}</td>
-                                    <td class="py-2 pe-4">{{ $user->hasConfirmedTwoFactor() ? 'Activée' : 'Non configurée' }}</td>
-                                    <td class="py-2 pe-4">{{ $user->active ? 'Actif' : 'Désactivé' }}</td>
-                                    <td class="py-2 flex gap-3">
-                                        <a class="text-teal-700 underline" href="{{ route('admin.users.edit', $user) }}">{{ __('repes.ui.edit') }}</a>
-                                        @if ($user->hasConfirmedTwoFactor())
-                                            <form method="POST" action="{{ route('admin.users.reset-2fa', $user) }}" onsubmit="return confirm('Réinitialiser la 2FA ?')">
-                                                @csrf @method('PATCH')
-                                                <button class="text-amber-700 underline">{{ __('repes.ui.reset_2fa') }}</button>
-                                            </form>
-                                        @endif
-                                        <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Désactiver ce compte ?')">
-                                            @csrf @method('DELETE')
-                                            <button class="text-red-700 underline">{{ __('repes.ui.deactivate') }}</button>
-                                        </form>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-                {{ $users->links() }}
-            </section>
-
-            <section class="bg-white shadow sm:rounded-lg p-6">
-                <h3 class="text-lg font-medium mb-4">{{ __('repes.ui.pending_invitations') }}</h3>
-                <ul class="space-y-2 text-sm">
-                    @forelse ($invitations as $invitation)
-                        <li>{{ $invitation->email }} — {{ $invitation->role->label }} — expire le {{ $invitation->expires_at->format('d/m/Y H:i') }}</li>
-                    @empty
-                        <li class="text-gray-500">{{ __('repes.ui.no_pending_invitations') }}</li>
-                    @endforelse
-                </ul>
-            </section>
-        </div>
+    <div class="flex justify-end">
+        <a href="{{ route('admin.users.create') }}" class="r-btn-primary">{{ __('repes.ui.invite_user') }}</a>
     </div>
+
+    <div class="r-card !p-0 overflow-x-auto">
+        <div class="px-6 pt-5">
+            <h3 class="font-display text-base font-bold text-[#0B2D4A]">{{ __('repes.ui.accounts') }}</h3>
+        </div>
+        <table class="r-table mt-4">
+            <thead><tr>
+                <th>{{ __('repes.ui.name') }}</th><th>{{ __('repes.ui.email') }}</th><th>{{ __('repes.ui.role') }}</th><th>{{ __('repes.ui.two_factor') }}</th><th>{{ __('repes.ui.status') }}</th><th>{{ __('repes.ui.actions') }}</th>
+            </tr></thead>
+            <tbody>
+                @foreach($users as $user)
+                <tr>
+                    <td class="font-semibold text-slate-700">{{ $user->name }}</td>
+                    <td>{{ $user->email }}</td>
+                    <td><span class="r-badge bg-[#0B2D4A]/5 text-[#0B2D4A]">{{ $user->role?->label ?? '—' }}</span></td>
+                    <td>{{ $user->hasConfirmedTwoFactor() ? '✓' : '—' }}</td>
+                    <td>
+                        @if($user->active)<span class="r-badge bg-emerald-100 text-emerald-700">{{ __('repes.partners.active') }}</span>
+                        @else<span class="r-badge bg-[#E31B23]/10 text-[#E31B23]">{{ __('repes.partners.inactive') }}</span>@endif
+                    </td>
+                    <td>
+                        <div class="flex flex-wrap gap-3 text-xs font-semibold">
+                            <a class="r-link" href="{{ route('admin.users.edit', $user) }}">{{ __('repes.ui.edit') }}</a>
+                            @if($user->hasConfirmedTwoFactor())
+                            <form method="POST" action="{{ route('admin.users.reset-2fa', $user) }}" onsubmit="return confirm('Réinitialiser la 2FA ?')">
+                                @csrf @method('PATCH')
+                                <button class="text-amber-600 hover:underline">{{ __('repes.ui.reset_2fa') }}</button>
+                            </form>
+                            @endif
+                            <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Désactiver ce compte ?')">
+                                @csrf @method('DELETE')
+                                <button class="text-[#E31B23] hover:underline">{{ __('repes.ui.deactivate') }}</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+        <div class="px-6 py-4">{{ $users->links() }}</div>
+    </div>
+
+    <div class="r-card">
+        <h3 class="font-display text-base font-bold text-[#0B2D4A]">{{ __('repes.ui.pending_invitations') }}</h3>
+        <ul class="mt-4 divide-y divide-slate-100 text-sm">
+            @forelse($invitations as $invitation)
+            <li class="flex flex-wrap items-center gap-3 py-3">
+                <span class="font-semibold text-slate-700">{{ $invitation->email }}</span>
+                <span class="r-badge bg-[#0B2D4A]/5 text-[#0B2D4A]">{{ $invitation->role->label }}</span>
+                <span class="text-xs text-slate-400">expire le {{ $invitation->expires_at->format('d/m/Y H:i') }}</span>
+            </li>
+            @empty
+            <li class="r-empty mt-4">{{ __('repes.ui.no_pending_invitations') }}</li>
+            @endforelse
+        </ul>
+    </div>
+</div>
 </x-app-layout>

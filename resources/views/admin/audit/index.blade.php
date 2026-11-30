@@ -1,48 +1,42 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">{{ __('repes.ui.audit_log') }}</h2>
-    </x-slot>
+<x-slot name="header">{{ __('repes.ui.audit_log') }}</x-slot>
 
-    <div class="py-8">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <form method="GET" class="bg-white shadow sm:rounded-lg p-4 mb-6 flex flex-wrap gap-3 items-end">
-                <div>
-                    <x-label for="action" value="Action" />
-                    <x-input id="action" name="action" value="{{ request('action') }}" class="mt-1" />
-                </div>
-                <div>
-                    <x-label for="from" value="Du" />
-                    <x-input id="from" name="from" type="date" value="{{ request('from') }}" class="mt-1" />
-                </div>
-                <div>
-                    <x-label for="to" value="Au" />
-                    <x-input id="to" name="to" type="date" value="{{ request('to') }}" class="mt-1" />
-                </div>
-                <x-button>{{ __('repes.ui.filter') }}</x-button>
-            </form>
-
-            <div class="bg-white shadow sm:rounded-lg p-6 overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200 text-sm">
-                    <thead>
-                        <tr class="text-left text-gray-500">
-                            <th class="py-2 pe-4">{{ __('repes.ui.date') }}</th><th class="py-2 pe-4">{{ __('repes.ui.user') }}</th><th class="py-2 pe-4">{{ __('repes.ui.action') }}</th><th class="py-2 pe-4">{{ __('repes.ui.subject') }}</th><th class="py-2 pe-4">{{ __('repes.ui.ip') }}</th><th class="py-2">{{ __('repes.ui.details') }}</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y divide-gray-100">
-                        @foreach ($logs as $log)
-                            <tr>
-                                <td class="py-2 pe-4 whitespace-nowrap">{{ $log->created_at->format('d/m/Y H:i:s') }}</td>
-                                <td class="py-2 pe-4">{{ $log->user?->email ?? 'Système/anonyme' }}</td>
-                                <td class="py-2 pe-4 font-mono">{{ $log->action }}</td>
-                                <td class="py-2 pe-4">{{ class_basename($log->object_type) }} {{ $log->object_id }}</td>
-                                <td class="py-2 pe-4">{{ $log->ip }}</td>
-                                <td class="py-2"><code class="text-xs">{{ json_encode($log->metadata, JSON_UNESCAPED_UNICODE) }}</code></td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-                {{ $logs->links() }}
-            </div>
+<div class="space-y-6">
+    <form method="GET" class="r-card flex flex-wrap items-end gap-4">
+        <div class="r-field flex-1 min-w-40">
+            <label for="action" class="r-label">{{ __('repes.ui.action') }}</label>
+            <input id="action" name="action" value="{{ request('action') }}" class="r-input">
         </div>
+        <div class="r-field w-40">
+            <label for="from" class="r-label">{{ __('repes.ui.start') }}</label>
+            <input id="from" name="from" type="date" value="{{ request('from') }}" class="r-input">
+        </div>
+        <div class="r-field w-40">
+            <label for="to" class="r-label">{{ __('repes.ui.end') }}</label>
+            <input id="to" name="to" type="date" value="{{ request('to') }}" class="r-input">
+        </div>
+        <button class="r-btn-primary">{{ __('repes.ui.filter') }}</button>
+    </form>
+
+    <div class="r-card !p-0 overflow-x-auto">
+        <table class="r-table">
+            <thead><tr>
+                <th>{{ __('repes.ui.date') }}</th><th>{{ __('repes.ui.user') }}</th><th>{{ __('repes.ui.action') }}</th><th>{{ __('repes.ui.subject') }}</th><th>{{ __('repes.ui.ip') }}</th><th>{{ __('repes.ui.details') }}</th>
+            </tr></thead>
+            <tbody>
+                @foreach($logs as $log)
+                <tr>
+                    <td class="whitespace-nowrap">{{ $log->created_at->format('d/m/Y H:i:s') }}</td>
+                    <td>{{ $log->user?->email ?? __('repes.ui.system_anonymous') }}</td>
+                    <td><span class="r-badge bg-[#0B2D4A]/5 font-mono text-[#0B2D4A]">{{ $log->action }}</span></td>
+                    <td>{{ class_basename($log->object_type) }} {{ $log->object_id }}</td>
+                    <td>{{ $log->ip }}</td>
+                    <td><code class="text-xs text-slate-500">{{ json_encode($log->metadata, JSON_UNESCAPED_UNICODE) }}</code></td>
+                </tr>
+                @endforeach
+            </tbody>
+        </table>
+        <div class="px-6 py-4">{{ $logs->links() }}</div>
     </div>
+</div>
 </x-app-layout>
