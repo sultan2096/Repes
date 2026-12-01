@@ -1,0 +1,162 @@
+[
+  {
+    "check": "accueil charge",
+    "ok": true,
+    "detail": "3271 ms"
+  },
+  {
+    "check": "hero : 4+ diapositives",
+    "ok": true,
+    "detail": "4 slides"
+  },
+  {
+    "check": "hero : défilement automatique réel",
+    "ok": true,
+    "detail": "0 -> 1"
+  },
+  {
+    "check": "hero : flèche suivant",
+    "ok": true,
+    "detail": "1 -> 2"
+  },
+  {
+    "check": "hero : pause au survol",
+    "ok": true,
+    "detail": "2 == 2"
+  },
+  {
+    "check": "hero : titre visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "chiffres clés : 3 compteurs",
+    "ok": true,
+    "detail": "3"
+  },
+  {
+    "check": "chiffres clés : compteur animé (valeur non nulle)",
+    "ok": true,
+    "detail": "valeur=3"
+  },
+  {
+    "check": "section nos actions sur le terrain",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "section résultats attendus",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "section charte 10 principes",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "section actualités",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "section galerie",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "section agenda",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "section publications",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "section météo marine",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "aucun contenu VERIF/V067",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "aucune clé de traduction brute",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "galerie : images cliquables",
+    "ok": true,
+    "detail": "12"
+  },
+  {
+    "check": "lightbox : ouverture au clic",
+    "ok": true,
+    "detail": "display=flex"
+  },
+  {
+    "check": "social linkedin.com",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "social facebook.com",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "social instagram.com",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "social tiktok.com",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "social x.com",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "chatbot REPES AI présent",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "météo : iframe windy",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "mobile : aucun débordement horizontal",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "mobile : hero lisible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "EN : page charge",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "EN : traductions actives",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "check": "aucune erreur JS console",
+    "ok": true,
+    "detail": ""
+  }
+]

@@ -27,7 +27,8 @@ class PublicPortalController extends Controller
 
         return view('portal.index', [
             'programme' => $programme,
-            'posts' => Post::where('status', 'published')->latest('published_at')->limit(3)->get(),
+            'posts' => Post::where('status', 'published')->latest('published_at')->limit(4)->get(),
+            'terrainActivities' => \App\Models\Activite::with('resultat')->latest('start_date')->limit(3)->get(),
             'events' => Event::where('is_published', true)->where('starts_at', '>=', now())->orderBy('starts_at')->limit(3)->get(),
             'principles' => Principle::orderBy('position')->get(),
             'partners' => Partner::where('active', true)->orderBy('name')->get(),

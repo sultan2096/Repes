@@ -89,32 +89,42 @@ class DatabaseSeeder extends Seeder
             ])->save();
         });
 
-        $programme = Programme::firstOrCreate(['title' => 'REPES 2026-2030'], ['description' => 'Programme de renforcement de l’éducation', 'start_date' => '2026-01-01', 'end_date' => '2030-12-31']);
-        $resultat = Resultat::firstOrCreate(['programme_id' => $programme->id, 'code' => 'R1'], ['label' => 'Accès équitable amélioré']);
-        Indicateur::firstOrCreate(['resultat_id' => $resultat->id, 'label' => 'Écoles rénovées'], ['unit' => 'écoles', 'target' => 120, 'actual' => 12]);
+        $programme = Programme::firstOrCreate(['title' => 'REPES 2026-2030'], ['description' => 'Programme de gouvernance transparente des pêches', 'start_date' => '2026-01-01', 'end_date' => '2030-12-31']);
+        $resultat = Resultat::firstOrCreate(['programme_id' => $programme->id, 'code' => 'R1'], ['label' => 'Transparence de la gouvernance des pêches renforcée']);
+        Indicateur::firstOrCreate(['resultat_id' => $resultat->id, 'label' => 'Mareyeurs et mareyeuses formés à la traçabilité'], ['unit' => 'personnes', 'target' => 120, 'actual' => 12]);
         $ptba = Ptba::firstOrCreate(['programme_id' => $programme->id, 'year' => 2026], ['status' => 'draft']);
-        Activite::firstOrCreate(['ptba_id' => $ptba->id, 'title' => 'Diagnostiquer les écoles pilotes'], [
-            'resultat_id' => $resultat->id, 'description' => 'Collecte des besoins prioritaires',
+        Activite::firstOrCreate(['ptba_id' => $ptba->id, 'title' => 'Cartographie des sites de débarquement artisanal'], [
+            'resultat_id' => $resultat->id, 'description' => 'Identification et géolocalisation des principaux sites de débarquement de la pêche artisanale le long du littoral sénégalais.',
             'start_date' => '2026-01-15', 'end_date' => '2026-06-30', 'budget' => 1500000,
             'owner_id' => $agent->id, 'status' => 'in_progress',
+        ]);
+        Activite::firstOrCreate(['ptba_id' => $ptba->id, 'title' => 'Atelier de formation des comités de surveillance participative'], [
+            'resultat_id' => $resultat->id, 'description' => 'Renforcement des capacités des comités locaux de surveillance des pêches dans les communautés côtières pilotes.',
+            'start_date' => '2026-03-01', 'end_date' => '2026-09-30', 'budget' => 2200000,
+            'owner_id' => $agent->id, 'status' => 'in_progress',
+        ]);
+        Activite::firstOrCreate(['ptba_id' => $ptba->id, 'title' => 'Étude sur la transparence des accords de pêche'], [
+            'resultat_id' => $resultat->id, 'description' => 'Analyse de la publication des accords et licences de pêche et formulation de recommandations parlementaires.',
+            'start_date' => '2026-04-01', 'end_date' => '2026-12-15', 'budget' => 1800000,
+            'owner_id' => $agent->id, 'status' => 'planned',
         ]);
 
         Page::firstOrCreate(['slug' => 'programme'], [
             'title_fr' => 'Le programme O5 Sénégal EJF 2026',
             'title_en' => 'The O5 Senegal EJF 2026 programme',
-            'body_fr' => 'Le programme « O5 Sénégal EJF 2026 / GPS 2 » promeut les principes de transparence et renforce la surveillance participative des pêches au Sénégal. — contenu à compléter par le responsable communication.',
+            'body_fr' => 'Le programme « O5 Sénégal EJF 2026 / GPS 2 » porte l\'ambition du REPES : faire de la transparence un levier concret de bonne gouvernance des pêches au Sénégal.\n\nMission — Réunir les parlementaires sénégalais autour de la protection de l\'environnement marin et de la pêche artisanale, première source de protéines et de revenus pour des centaines de milliers de Sénégalais.\n\nVision — Un secteur de la pêche gouverné en toute transparence, où les communautés côtières participent à la surveillance des ressources et où les décisions publiques sont éclairées, partagées et redevables.\n\nObjectifs — Renforcer la surveillance participative des pêches, promouvoir l\'application effective des instruments de transparence, consolider la collaboration entre parlementaires, institutions, partenaires techniques et communautés de pêcheurs.\n\nLe programme se déploie sur la période 2026-2030 selon trois axes d\'intervention : la gouvernance et la transparence, la surveillance participative, et le renforcement des capacités des acteurs.',
             'body_en' => 'The programme promotes transparency principles and strengthens participatory fisheries monitoring in Senegal. — content to be completed.',
             'is_published' => true,
         ]);
         Page::firstOrCreate(['slug' => 'repes'], [
             'title_fr' => 'Le réseau REPES', 'title_en' => 'The REPES network',
-            'body_fr' => 'Présentation du réseau — contenu à compléter par le responsable communication.',
+            'body_fr' => 'Le REPES réunit les parlementaires sénégalais engagés pour la protection de l\'environnement marin et la gouvernance transparente des pêches. Le réseau œuvre au sein de l\'Assemblée nationale et en lien direct avec les communautés côtières, les institutions et les partenaires techniques et financiers.',
             'body_en' => 'Presentation of the network — content to be completed by the communication officer.',
             'is_published' => true,
         ]);
         Page::firstOrCreate(['slug' => 'principes'], [
             'title_fr' => 'Les 10 principes', 'title_en' => 'The 10 principles',
-            'body_fr' => 'Les 10 principes — contenu à compléter par le responsable communication.',
+            'body_fr' => 'Les 10 principes de transparence des pêches constituent le cadre d\'engagement du réseau. Leurs intitulés sont en cours de validation institutionnelle par les membres du REPES et seront publiés dès leur adoption officielle.',
             'body_en' => 'The 10 principles — content to be completed by the communication officer.',
             'is_published' => true,
         ]);
@@ -148,6 +158,18 @@ class DatabaseSeeder extends Seeder
                 'alt_fr' => $slide[1], 'alt_en' => $slide[2],
                 'caption_fr' => $slide[3], 'caption_en' => $slide[4],
                 'position' => $slide[5], 'duration' => 6000, 'active' => true,
+            ]);
+        }
+
+        // Galerie photographique publique — photographies authentiques du Sénégal (licences libres)
+        foreach ([
+            ['assets/repes/hero/pecheurs.webp', 'Pêcheurs sénégalais tirant un filet', 'Senegalese fishers pulling a net', 1],
+            ['assets/repes/hero/saint-louis-flotte.jpg', 'Flotte de pêche de Saint-Louis', 'Saint-Louis fishing fleet', 2],
+            ['assets/repes/hero/dakar-pirogues.jpg', 'Pirogues colorées de Dakar', 'Colourful pirogues of Dakar', 3],
+            ['assets/repes/hero/pirogues-africaines.jpg', 'Pêche artisanale en mer', 'Small-scale fisheries at sea', 4],
+        ] as $g) {
+            \App\Models\GalleryItem::firstOrCreate(['image_path' => $g[0]], [
+                'title_fr' => $g[1], 'title_en' => $g[2], 'sort_order' => $g[3], 'is_published' => true,
             ]);
         }
 
