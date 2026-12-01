@@ -1,0 +1,272 @@
+[
+  {
+    "test": "super-admin: connexion",
+    "ok": true,
+    "detail": "http://localhost:8090/dashboard"
+  },
+  {
+    "test": "super-admin: marqueur métier présent",
+    "ok": true,
+    "detail": "Utilisateurs par rôle"
+  },
+  {
+    "test": "super-admin: pas de clé brute",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "super-admin: pas d'erreur visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "super-admin: cloisonnement visuel",
+    "ok": true,
+    "detail": "Bibliothèque parlementaire; Frise chronologique"
+  },
+  {
+    "test": "super-admin: responsive mobile (pas de débordement)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "admin-repes: connexion",
+    "ok": false,
+    "detail": "http://localhost:8090/two-factor-challenge"
+  },
+  {
+    "test": "coordinateur: connexion",
+    "ok": true,
+    "detail": "http://localhost:8090/dashboard"
+  },
+  {
+    "test": "coordinateur: marqueur métier présent",
+    "ok": true,
+    "detail": "Frise chronologique"
+  },
+  {
+    "test": "coordinateur: pas de clé brute",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "coordinateur: pas d'erreur visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "coordinateur: cloisonnement visuel",
+    "ok": true,
+    "detail": "n/a"
+  },
+  {
+    "test": "coordinateur: responsive mobile (pas de débordement)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "suivi-evaluation: connexion",
+    "ok": true,
+    "detail": "http://localhost:8090/dashboard"
+  },
+  {
+    "test": "suivi-evaluation: marqueur métier présent",
+    "ok": true,
+    "detail": "Indicateurs de performance"
+  },
+  {
+    "test": "suivi-evaluation: pas de clé brute",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "suivi-evaluation: pas d'erreur visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "suivi-evaluation: cloisonnement visuel",
+    "ok": true,
+    "detail": "n/a"
+  },
+  {
+    "test": "suivi-evaluation: responsive mobile (pas de débordement)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "raf: connexion",
+    "ok": true,
+    "detail": "http://localhost:8090/dashboard"
+  },
+  {
+    "test": "raf: marqueur métier présent",
+    "ok": true,
+    "detail": "Consommation budgétaire"
+  },
+  {
+    "test": "raf: pas de clé brute",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "raf: pas d'erreur visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "raf: cloisonnement visuel",
+    "ok": true,
+    "detail": "Frise chronologique; Calendrier éditorial"
+  },
+  {
+    "test": "raf: responsive mobile (pas de débordement)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "communication: connexion",
+    "ok": true,
+    "detail": "http://localhost:8090/dashboard"
+  },
+  {
+    "test": "communication: marqueur métier présent",
+    "ok": true,
+    "detail": "Calendrier éditorial"
+  },
+  {
+    "test": "communication: pas de clé brute",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "communication: pas d'erreur visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "communication: cloisonnement visuel",
+    "ok": true,
+    "detail": "n/a"
+  },
+  {
+    "test": "communication: responsive mobile (pas de débordement)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "agent: connexion",
+    "ok": true,
+    "detail": "http://localhost:8090/dashboard"
+  },
+  {
+    "test": "agent: marqueur métier présent",
+    "ok": true,
+    "detail": "Mes activités assignées"
+  },
+  {
+    "test": "agent: pas de clé brute",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "agent: pas d'erreur visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "agent: cloisonnement visuel",
+    "ok": true,
+    "detail": "Utilisateurs par rôle; Consommation budgétaire par activité; Calendrier éditorial"
+  },
+  {
+    "test": "agent: responsive mobile (pas de débordement)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "parlementaire: connexion",
+    "ok": true,
+    "detail": "http://localhost:8090/dashboard"
+  },
+  {
+    "test": "parlementaire: marqueur métier présent",
+    "ok": true,
+    "detail": "Bibliothèque parlementaire"
+  },
+  {
+    "test": "parlementaire: pas de clé brute",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "parlementaire: pas d'erreur visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "parlementaire: cloisonnement visuel",
+    "ok": true,
+    "detail": "n/a"
+  },
+  {
+    "test": "parlementaire: responsive mobile (pas de débordement)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "partenaire: connexion",
+    "ok": true,
+    "detail": "http://localhost:8090/dashboard"
+  },
+  {
+    "test": "partenaire: marqueur métier présent",
+    "ok": true,
+    "detail": "Documents accessibles"
+  },
+  {
+    "test": "partenaire: pas de clé brute",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "partenaire: pas d'erreur visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "partenaire: cloisonnement visuel",
+    "ok": true,
+    "detail": "Utilisateurs par rôle; Validations en attente"
+  },
+  {
+    "test": "partenaire: responsive mobile (pas de débordement)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "404: page personnalisée",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "404: pas de fuite technique",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "403: page personnalisée",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "403: pas de fuite technique",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "403: lien retour présent",
+    "ok": true,
+    "detail": ""
+  }
+]

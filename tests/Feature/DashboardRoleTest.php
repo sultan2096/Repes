@@ -60,6 +60,6 @@ class DashboardRoleTest extends TestCase
     {
         $coord = $this->user('coordinateur');
         $this->activity($coord);
-        $this->actingAs($coord)->get('/dashboard')->assertOk()->assertSee('Activités par statut');
+        $this->actingAs($coord)->get('/dashboard')->assertOk()->assertSee('Frise chronologique');
     }
 }
