@@ -22,12 +22,30 @@ export function registerRepesChatbot(Alpine) {
         recognition: null,
         mediaRecorder: null,
         audioChunks: [],
+        slide: 0,
+        slideTotal: 6,
 
         init() {
             this.messages = [{ role: 'assistant', text: this.i18n.welcome, sources: [] }];
             fetch(this.statusUrl).then((r) => r.json()).then((d) => {
                 this.available = !!d.available;
             }).catch(() => { this.available = false; });
+            // Diaporama d'arriere-plan : rotation toutes les 7 s
+            setInterval(() => {
+                this.slide = (this.slide + 1) % this.slideTotal;
+                this.syncVideo();
+            }, 7000);
+        },
+
+        // La video d'ambiance ne joue que lorsque sa diapositive est visible
+        syncVideo() {
+            const vid = this.$el.querySelector('.ai-slide-video');
+            if (!vid) return;
+            if (this.slide === this.slideTotal - 1 && this.open) {
+                vid.play().catch(() => {});
+            } else {
+                vid.pause();
+            }
         },
 
         toggle() {
@@ -35,6 +53,7 @@ export function registerRepesChatbot(Alpine) {
             if (this.open) {
                 this.$nextTick(() => this.$refs.input?.focus());
             }
+            this.syncVideo();
         },
 
         newConversation() {
