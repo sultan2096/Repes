@@ -1,0 +1,74 @@
+[
+ {
+  "profil": "public",
+  "test": "images portail chargees",
+  "ok": true,
+  "detail": "0 brisees / 20 total"
+ },
+ {
+  "profil": "public",
+  "test": "images hero presentes",
+  "ok": true,
+  "detail": "18 images"
+ },
+ {
+  "profil": "public",
+  "test": "liens reseaux sociaux presents",
+  "ok": true,
+  "detail": "8 liens"
+ },
+ {
+  "profil": "public",
+  "test": "page actualites rendue",
+  "ok": true,
+  "detail": "1 blocs"
+ },
+ {
+  "profil": "public",
+  "test": "page publications accessible",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "public",
+  "test": "galerie images chargees",
+  "ok": false,
+  "detail": "2/6"
+ },
+ {
+  "profil": "public",
+  "test": "diversite images galerie",
+  "ok": true,
+  "detail": "5 images distinctes, 1 reutilisations"
+ },
+ {
+  "profil": "public",
+  "test": "page /agenda",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "public",
+  "test": "page /contact",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "ai",
+  "test": "service REPES AI disponible",
+  "ok": true,
+  "detail": "{\"available\": true}"
+ },
+ {
+  "profil": "ai",
+  "test": "widget chatbot present sur portail",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "ai",
+  "test": "bouton mode vocal present",
+  "ok": true,
+  "detail": ""
+ }
+]

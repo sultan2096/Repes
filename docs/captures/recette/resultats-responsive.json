@@ -1,0 +1,68 @@
+[
+ {
+  "profil": "ordinateur",
+  "test": "portail sans debordement horizontal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "ordinateur",
+  "test": "connexion agent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "ordinateur",
+  "test": "dashboard sans debordement horizontal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "tablette",
+  "test": "portail sans debordement horizontal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "tablette",
+  "test": "menu mobile present",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "tablette",
+  "test": "connexion agent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "tablette",
+  "test": "dashboard sans debordement horizontal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "telephone",
+  "test": "portail sans debordement horizontal",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "telephone",
+  "test": "menu mobile present",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "telephone",
+  "test": "connexion agent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "telephone",
+  "test": "dashboard sans debordement horizontal",
+  "ok": false,
+  "detail": ""
+ }
+]

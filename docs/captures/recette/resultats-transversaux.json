@@ -1,0 +1,104 @@
+[
+ {
+  "profil": "T1",
+  "test": "agent connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "T1",
+  "test": "formulaire avancement present",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "T1",
+  "test": "avancement persiste en base",
+  "ok": true,
+  "detail": "count=1"
+ },
+ {
+  "profil": "T1",
+  "test": "coordinateur connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "T1",
+  "test": "notification soumission visible",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "T1",
+  "test": "avancement valide par coordinateur",
+  "ok": true,
+  "detail": "status=validated form=True"
+ },
+ {
+  "profil": "T1",
+  "test": "suivi_evaluation connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "T1",
+  "test": "avancement visible pour suivi-evaluation",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "T2",
+  "test": "raf connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "T2",
+  "test": "formulaire depense present",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "T2",
+  "test": "depense persistee en base",
+  "ok": true,
+  "detail": "count=1"
+ },
+ {
+  "profil": "T2",
+  "test": "depense validee (tracee)",
+  "ok": true,
+  "detail": "status=validated"
+ },
+ {
+  "profil": "T3",
+  "test": "communication connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "T3",
+  "test": "brouillon cree",
+  "ok": true,
+  "detail": "id=5"
+ },
+ {
+  "profil": "T3",
+  "test": "brouillon invisible du public",
+  "ok": false,
+  "detail": ""
+ },
+ {
+  "profil": "T3",
+  "test": "publication via interface",
+  "ok": true,
+  "detail": "status=published action=edit-publish"
+ },
+ {
+  "profil": "T3",
+  "test": "article visible du public apres publication",
+  "ok": true,
+  "detail": ""
+ }
+]

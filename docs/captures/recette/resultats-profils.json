@@ -1,0 +1,290 @@
+[
+ {
+  "profil": "super_admin",
+  "test": "connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "super_admin",
+  "test": "capture dashboard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "super_admin",
+  "test": "acces /admin/users",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "super_admin",
+  "test": "acces /admin/audit-logs",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "super_admin",
+  "test": "acces /admin/contenus",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "admin_repes",
+  "test": "connexion",
+  "ok": false,
+  "detail": "http://localhost:8090/two-factor-challenge"
+ },
+ {
+  "profil": "coordinateur",
+  "test": "connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "coordinateur",
+  "test": "capture dashboard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "coordinateur",
+  "test": "acces /ptba",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "coordinateur",
+  "test": "acces /activites",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "coordinateur",
+  "test": "acces /meetings",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "coordinateur",
+  "test": "refus /admin/users",
+  "ok": true,
+  "detail": "HTTP 403"
+ },
+ {
+  "profil": "suivi_evaluation",
+  "test": "connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "suivi_evaluation",
+  "test": "capture dashboard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "suivi_evaluation",
+  "test": "acces /indicateurs",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "suivi_evaluation",
+  "test": "acces /indicateurs/create",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "suivi_evaluation",
+  "test": "acces /reports",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "suivi_evaluation",
+  "test": "refus /admin/users",
+  "ok": true,
+  "detail": "HTTP 403"
+ },
+ {
+  "profil": "raf",
+  "test": "connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "raf",
+  "test": "capture dashboard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "raf",
+  "test": "acces /budget",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "raf",
+  "test": "acces /ptba",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "raf",
+  "test": "refus /admin/users",
+  "ok": true,
+  "detail": "HTTP 403"
+ },
+ {
+  "profil": "communication",
+  "test": "connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "communication",
+  "test": "capture dashboard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "communication",
+  "test": "acces /admin/contenus",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "communication",
+  "test": "refus /admin/users",
+  "ok": true,
+  "detail": "HTTP 403"
+ },
+ {
+  "profil": "communication",
+  "test": "refus /admin/audit-logs",
+  "ok": true,
+  "detail": "HTTP 403"
+ },
+ {
+  "profil": "agent",
+  "test": "connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "agent",
+  "test": "capture dashboard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "agent",
+  "test": "acces /activites",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "agent",
+  "test": "acces /documents",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "agent",
+  "test": "acces /ptba",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "agent",
+  "test": "refus /budget",
+  "ok": true,
+  "detail": "HTTP 403"
+ },
+ {
+  "profil": "agent",
+  "test": "refus /admin/users",
+  "ok": true,
+  "detail": "HTTP 403"
+ },
+ {
+  "profil": "parlementaire",
+  "test": "connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "parlementaire",
+  "test": "capture dashboard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "parlementaire",
+  "test": "acces /meetings",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "parlementaire",
+  "test": "acces /parlement",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "parlementaire",
+  "test": "refus /meetings/create",
+  "ok": true,
+  "detail": "HTTP 403"
+ },
+ {
+  "profil": "parlementaire",
+  "test": "refus /admin/users",
+  "ok": true,
+  "detail": "HTTP 403"
+ },
+ {
+  "profil": "parlementaire",
+  "test": "refus /budget",
+  "ok": true,
+  "detail": "HTTP 403"
+ },
+ {
+  "profil": "partenaire",
+  "test": "connexion",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "partenaire",
+  "test": "capture dashboard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "profil": "partenaire",
+  "test": "acces /contributions",
+  "ok": true,
+  "detail": "HTTP 200"
+ },
+ {
+  "profil": "partenaire",
+  "test": "refus /partenaires-interne",
+  "ok": true,
+  "detail": "HTTP 403"
+ },
+ {
+  "profil": "partenaire",
+  "test": "refus /admin/users",
+  "ok": true,
+  "detail": "HTTP 403"
+ },
+ {
+  "profil": "partenaire",
+  "test": "refus /budget",
+  "ok": true,
+  "detail": "HTTP 403"
+ }
+]
