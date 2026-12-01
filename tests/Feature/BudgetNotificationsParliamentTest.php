@@ -42,10 +42,20 @@ class BudgetNotificationsParliamentTest extends TestCase
         $activity = $this->activity($finance);
         Notification::fake();
 
-        app(BudgetService::class)->recordExpense($finance, ['activite_id' => $activity->id, 'label' => 'a', 'amount' => 500, 'spent_at' => now()]);
-        Notification::assertNothingSent();
-        app(BudgetService::class)->recordExpense($finance, ['activite_id' => $activity->id, 'label' => 'b', 'amount' => 450, 'spent_at' => now()]);
-        Notification::assertSentTo($finance, RepesAlertNotification::class);
+        // Depuis la phase 3, seules les dépenses validées comptent dans la consommation.
+        $service = app(BudgetService::class);
+        $service->validate($service->recordExpense($finance, ['activite_id' => $activity->id, 'label' => 'a', 'amount' => 500, 'spent_at' => now()]), $finance);
+        Notification::assertNotSentTo(
+            $finance,
+            RepesAlertNotification::class,
+            fn ($n) => ($n->type ?? null) === 'budget'
+        );
+        $service->validate($service->recordExpense($finance, ['activite_id' => $activity->id, 'label' => 'b', 'amount' => 450, 'spent_at' => now()]), $finance);
+        Notification::assertSentTo(
+            $finance,
+            RepesAlertNotification::class,
+            fn ($n) => ($n->type ?? null) === 'budget'
+        );
     }
 
     public function test_negative_expense_is_refused(): void

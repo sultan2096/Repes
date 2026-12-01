@@ -82,6 +82,7 @@ Route::middleware([
     Route::post('activites/{activite}/avancements', [AvancementController::class, 'store'])->name('avancements.store')->middleware('permission:advancements.create');
     Route::patch('avancements/{avancement}/validate', [AvancementController::class, 'validate'])->name('avancements.validate');
     Route::patch('avancements/{avancement}/reject', [AvancementController::class, 'reject'])->name('avancements.reject');
+    Route::get('avancements/{avancement}/attachments/{attachment}', [AvancementController::class, 'downloadAttachment'])->name('avancements.attachments.download');
 
     Route::resource('indicateurs', \App\Http\Controllers\Suivi\IndicateurController::class)
         ->except(['show'])
@@ -154,8 +155,16 @@ Route::middleware([
     });
 
     Route::middleware(['feature:parliamentary.space', 'permission:parliamentary.access'])->get('parlement', [ParliamentController::class, 'index'])->name('parliament.index');
-    Route::middleware(['feature:budget', 'permission:budget.read'])->get('budget', [BudgetController::class, 'index'])->name('budget.index');
-    Route::middleware(['feature:budget', 'permission:budget.manage'])->post('budget/expenses', [BudgetController::class, 'store'])->name('budget.expenses.store');
+
+    Route::middleware(['feature:budget', 'permission:budget.read'])->group(function () {
+        Route::get('budget', [BudgetController::class, 'index'])->name('budget.index');
+        Route::get('budget/expenses/{expense}/receipt', [BudgetController::class, 'downloadReceipt'])->name('budget.expenses.receipt');
+    });
+    Route::middleware(['feature:budget', 'permission:budget.manage'])->group(function () {
+        Route::post('budget/expenses', [BudgetController::class, 'store'])->name('budget.expenses.store');
+        Route::patch('budget/expenses/{expense}/validate', [BudgetController::class, 'validate'])->name('budget.expenses.validate');
+        Route::patch('budget/expenses/{expense}/cancel', [BudgetController::class, 'cancel'])->name('budget.expenses.cancel');
+    });
     Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
 

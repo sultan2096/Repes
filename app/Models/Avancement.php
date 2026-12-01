@@ -35,4 +35,9 @@ class Avancement extends Model
     {
         return $this->belongsTo(User::class, 'validated_by');
     }
+
+    public function attachments()
+    {
+        return $this->hasMany(AvancementAttachment::class)->orderBy('created_at');
+    }
 }

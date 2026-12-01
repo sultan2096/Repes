@@ -26,5 +26,12 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // Erreurs métier (DomainException) : retour utilisateur avec message, jamais de 500.
+        $exceptions->render(function (\DomainException $e, $request) {
+            if ($request->expectsJson()) {
+                return response()->json(['message' => $e->getMessage()], 422);
+            }
+
+            return back()->withErrors(['business' => $e->getMessage()]);
+        });
     })->create();

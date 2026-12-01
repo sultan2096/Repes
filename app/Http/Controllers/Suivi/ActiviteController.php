@@ -46,7 +46,7 @@ class ActiviteController extends Controller
 
     public function show(Activite $activite)
     {
-        $activite->load(['ptba.programme', 'resultat.indicateurs', 'owner', 'avancements.author', 'avancements.validator']);
+        $activite->load(['ptba.programme', 'resultat.indicateurs', 'owner', 'avancements.author', 'avancements.validator', 'avancements.attachments']);
 
         return view('activites.show', ['activity' => $activite]);
     }
