@@ -348,6 +348,7 @@ return [
         'reports' => 'Rapports',
         'documents' => 'Documents',
         'meetings' => 'Réunions',
+        'contributions' => 'Contributions',
         'budget' => 'Budget',
         'parliament' => 'Espace parlementaire',
         'ai' => 'Assistance IA',
