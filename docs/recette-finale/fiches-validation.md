@@ -1,4 +1,5 @@
 # FICHES DE VALIDATION INSTITUTIONNELLE — REPES DIGITAL
+
 **Recette finale — branche `preprod/repes-digital-candidat` — environnement http://localhost:8090**
 
 Chaque fiche doit être signée par le responsable de l'espace concerné avant la mise en production.
@@ -8,10 +9,11 @@ Les 4 profils sensibles (super admin, admin REPES, coordinateur, parlementaire) 
 ---
 
 ## Fiche 1 — Super administrateur
+
 **Compte : admin.demo@repes.local**
 
 | Contrôle | Résultat | Preuve |
-|---|---|---|
+| --- | --- | --- |
 | Connexion 2FA | CONFORME | navigateur réel |
 | Gestion des utilisateurs `/admin/users` | CONFORME | HTTP 200 |
 | Journal d'audit `/admin/audit-logs` | CONFORME | HTTP 200 |
@@ -24,10 +26,11 @@ Validation institutionnelle : ☐ conforme ☐ réserves — Nom / date / signat
 ---
 
 ## Fiche 2 — Administrateur REPES
+
 **Compte : admin.repes.demo@repes.local**
 
 | Contrôle | Résultat | Preuve |
-|---|---|---|
+| --- | --- | --- |
 | Connexion 2FA | CONFORME | navigateur réel |
 | Consultation PTBA, partenaires, réunions | CONFORME | HTTP 200 ×3 |
 | Refus `/admin/users` (pouvoir retiré) | CONFORME | HTTP 403 |
@@ -40,10 +43,11 @@ Validation institutionnelle : ☐ conforme ☐ réserves — Nom / date / signat
 ---
 
 ## Fiche 3 — Coordonnateur du projet
+
 **Compte : coordinateur.demo@repes.local**
 
 | Contrôle | Résultat | Preuve |
-|---|---|---|
+| --- | --- | --- |
 | Connexion 2FA | CONFORME | navigateur réel |
 | PTBA, activités, réunions | CONFORME | HTTP 200 ×3 |
 | Refus `/admin/users` | CONFORME | HTTP 403 |
@@ -56,10 +60,11 @@ Validation institutionnelle : ☐ conforme ☐ réserves — Nom / date / signat
 ---
 
 ## Fiche 4 — Responsable suivi-évaluation
+
 **Compte : suivi.evaluation.demo@repes.local**
 
 | Contrôle | Résultat | Preuve |
-|---|---|---|
+| --- | --- | --- |
 | Connexion | CONFORME | navigateur réel |
 | Gestion des indicateurs `/indicateurs` + création | CONFORME | HTTP 200 ×2 |
 | Rapports `/reports` | CONFORME | HTTP 200 |
@@ -73,10 +78,11 @@ Validation institutionnelle : ☐ conforme ☐ réserves — Nom / date / signat
 ---
 
 ## Fiche 5 — Responsable administratif et financier (RAF)
+
 **Compte : resp.admin.financier.demo@repes.local**
 
 | Contrôle | Résultat | Preuve |
-|---|---|---|
+| --- | --- | --- |
 | Connexion | CONFORME | navigateur réel |
 | Budget `/budget` | CONFORME | HTTP 200 |
 | Consultation PTBA | CONFORME | HTTP 200 |
@@ -89,10 +95,11 @@ Validation institutionnelle : ☐ conforme ☐ réserves — Nom / date / signat
 ---
 
 ## Fiche 6 — Responsable communication
+
 **Compte : resp.communication.demo@repes.local**
 
 | Contrôle | Résultat | Preuve |
-|---|---|---|
+| --- | --- | --- |
 | Connexion | CONFORME | navigateur réel |
 | Gestion des contenus `/admin/contenus` | CONFORME | HTTP 200 |
 | Refus `/admin/users` et `/admin/audit-logs` | CONFORME | HTTP 403 ×2 |
@@ -105,10 +112,11 @@ Validation institutionnelle : ☐ conforme ☐ réserves — Nom / date / signat
 ---
 
 ## Fiche 7 — Agent de projet
+
 **Compte : agent.demo@repes.local**
 
 | Contrôle | Résultat | Preuve |
-|---|---|---|
+| --- | --- | --- |
 | Connexion | CONFORME | navigateur réel |
 | Mes activités, documents, consultation PTBA | CONFORME | HTTP 200 ×3 |
 | Refus `/budget` et `/admin/users` | CONFORME | HTTP 403 ×2 |
@@ -121,10 +129,11 @@ Validation institutionnelle : ☐ conforme ☐ réserves — Nom / date / signat
 ---
 
 ## Fiche 8 — Parlementaire
+
 **Compte : parlementaire.demo@repes.local**
 
 | Contrôle | Résultat | Preuve |
-|---|---|---|
+| --- | --- | --- |
 | Connexion 2FA | CONFORME | navigateur réel |
 | Consultation des réunions `/meetings` | CONFORME | HTTP 200 |
 | Espace parlementaire `/parlement` | CONFORME | HTTP 200 |
@@ -136,10 +145,11 @@ Validation institutionnelle : ☐ conforme ☐ réserves — Nom / date / signat
 ---
 
 ## Fiche 9 — Partenaire technique
+
 **Compte : partenaire.demo@repes.local**
 
 | Contrôle | Résultat | Preuve |
-|---|---|---|
+| --- | --- | --- |
 | Connexion | CONFORME | navigateur réel |
 | Module contributions `/contributions` | CONFORME | HTTP 200 |
 | Refus de l'annuaire interne des partenaires | CONFORME | HTTP 403 — cloisonnement des coordonnées personnelles |

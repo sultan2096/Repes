@@ -2,7 +2,7 @@
 
 **Date : 3 décembre 2025**
 **Branche recettée : `preprod/repes-digital-candidat` — HEAD initial `ab78752`, correctifs recette intégrés en `6bfbe71`**
-**Environnement : http://localhost:8090 — Docker (Laravel 12 / PostgreSQL 16 / Redis 7 / REPES AI FastAPI)**
+**Environnement : `http://localhost:8090` — Docker (Laravel 12 / PostgreSQL 16 / Redis 7 / REPES AI FastAPI)**
 **Suite automatisée : 185 tests / 821 assertions — zéro échec. Aucune modification de `main`. Aucun déploiement.**
 
 ---
@@ -10,7 +10,7 @@
 ## 1. SYNTHÈSE EXÉCUTIVE
 
 | Domaine recetté | Résultat | Détail |
-|---|---|---|
+| --- | --- | --- |
 | 9 espaces métier | **47/48 contrôles** — le seul échec est un artefact du harnais automatisé | §3 |
 | 3 workflows transversaux | **17/17 fonctionnels** de bout en bout | §4 |
 | Contenus publics | **conformes après 1 correction** (galerie) | §5 |
@@ -38,6 +38,7 @@ Chaque profil a été connecté en navigateur réel (Chrome) : tableau de bord c
 **Le seul échec (connexion admin_repes enchaînée après super_admin) est un artefact du harnais de test** : la protection anti-force brute limite les défis 2FA consécutifs dans une même session automatisée. Vérifié isolément, admin_repes se connecte au premier essai — les 4 profils 2FA sont donc tous validés. Ce comportement de protection est en soi une preuve de sécurité positive.
 
 ### Contrôles négatifs majeurs validés (cloisonnement)
+
 - admin_repes ne peut plus accéder à `/admin/users` ni `/admin/audit-logs` (403) — séparation stricte validée
 - partenaire : annuaire interne des partenaires en 403 — coordonnées personnelles cloisonnées
 - parlementaire : création de réunion en 403 — consultation seule confirmée
@@ -46,18 +47,21 @@ Chaque profil a été connecté en navigateur réel (Chrome) : tableau de bord c
 ## 4. WORKFLOWS TRANSVERSAUX — 17/17
 
 ### T1 — Agent → Coordinateur → Suivi-évaluation : CONFORME
+
 L'agent soumet un avancement (taux 45 %, commentaire) → **persisté en base** → le coordinateur **reçoit la notification**, ouvre l'activité et **valide** → statut `validated` en base → le responsable suivi-évaluation **consulte** l'avancement validé. La chaîne métier complète fonctionne dans les deux sens.
 
 ### T2 — PTBA → RAF : CONFORME
+
 Le RAF enregistre une dépense réelle sur une activité du PTBA (libellé, montant 150 000, date) → **persistée en base** → validation tracée → statut `validated`, horodatage et validateur enregistrés.
 
 ### T3 — Communication → Publication : CONFORME
+
 Rédaction d'une actualité en **brouillon** → invisible du public (le contrôleur public filtre strictement `status='published'`) → publication via l'interface → **visible immédiatement** sur `/actualites`. Les artefacts de ce test ont été supprimés de la base de recette après vérification (2 articles de test retirés, il reste le contenu légitime).
 
 ## 5. CONTENUS PUBLICS
 
 | Contrôle | Résultat |
-|---|---|
+| --- | --- |
 | Portail : 20 images, zéro brisée | CONFORME |
 | Hero : 18 images servies | CONFORME |
 | Réseaux sociaux : LinkedIn, Facebook, Instagram, X présents et actifs | CONFORME — revue éditoriale recommandée des URL exactes |
@@ -69,6 +73,7 @@ Rédaction d'une actualité en **brouillon** → invisible du public (le contrô
 **Diversité des images :** 5 visuels distincts pour 4 éléments de galerie + hero — les photographies actuelles sont un petit stock institutionnel (pirogues, pêcheurs, flotte). **Point de validation institutionnelle : la revue éditoriale doit décider si ce stock suffit pour l'ouverture publique ou si des photographies supplémentaires doivent être fournies.**
 
 ### Revue des contenus publics — inventaire pour les responsables
+
 - **Pages institutionnelles** : « Les 10 principes », « Le programme O5 Sénégal EJF 2026 », « Le réseau REPES »
 - **Actualité légitime** : « Le REPES lance son programme 2026-2030 pour la transparence » (publiée)
 - **Contenu IA corrigé en préproduction** : la description du programme mentionnait l'« éducation » — corrigée en cohérence avec les pêches
@@ -76,7 +81,7 @@ Rédaction d'une actualité en **brouillon** → invisible du public (le contrô
 ## 6. REPES AI
 
 | Contrôle | Résultat |
-|---|---|
+| --- | --- |
 | Service disponible | CONFORME (`{"available": true}`) |
 | Widget chatbot présent sur le portail | CONFORME |
 | Question réelle posée (« Qu'est-ce que le programme REPES ? ») | **réponse documentaire reçue, sourcée** — capture `ai-reponse.png` |
@@ -86,7 +91,7 @@ Rédaction d'une actualité en **brouillon** → invisible du public (le contrô
 ## 7. RESPONSIVE — 3 formats
 
 | Format | Portail | Dashboard | Menu mobile |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Ordinateur 1440px | CONFORME | CONFORME | — |
 | Tablette 768px | CONFORME | CONFORME | CONFORME |
 | Téléphone 390px | CONFORME | **CORRIGÉ** — scrollWidth 390 exact après correction | CONFORME |
@@ -96,7 +101,7 @@ Rédaction d'une actualité en **brouillon** → invisible du public (le contrô
 ## 8. PERMISSIONS ET DOCUMENTS CONFIDENTIELS
 
 | Contrôle | Résultat |
-|---|---|
+| --- | --- |
 | Document interne téléchargé anonymement | redirection vers login — jamais servi |
 | Document interne téléchargé par un partenaire | **HTTP 403** |
 | Liste `/documents` filtrée selon le profil | CONFORME |
@@ -107,11 +112,13 @@ Rédaction d'une actualité en **brouillon** → invisible du public (le contrô
 ## 9. ANOMALIES RESTANTES ET POINTS DE VALIDATION INSTITUTIONNELLE
 
 ### Anomalies restantes mineures
+
 1. **Interfaces paramètres système / sauvegardes du super admin** : chantier distinct validé, hors périmètre de cette recette.
 2. **Consolidation automatique des indicateurs** depuis les avancements validés : à approfondir (documenté depuis la phase 3).
 3. **Mode vocal du chatbot** : bouton présent et câblé, mais le test de reconnaissance vocale réelle exige un micro physique — validation manuelle recommandée.
 
 ### Points exigeant une validation institutionnelle (pas des anomalies techniques)
+
 1. **Revue éditoriale des contenus publics** avec les responsables concernés : les pages institutionnelles, l'actualité publiée et le stock photographique actuel (5 visuels) doivent être relus avant ouverture publique.
 2. **URL exactes des réseaux sociaux** : les liens pointent vers les comptes officiels seedés — confirmer chaque URL.
 3. **Fiches de validation** (document `fiches-validation.md`) à faire signer par chaque responsable d'espace.
