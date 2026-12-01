@@ -96,4 +96,17 @@ Note de harnais : les connexions 2FA en rafale déclenchent la protection anti-f
 
 1. **Vidéo hero 205 Mo** non exploitable sans compression (ffmpeg absent du poste) — hors périmètre espaces mais à traiter avant production.
 2. **Données de démonstration** : la base contient des artefacts de recette horodatés — production à seeder propre.
-3. **Emails de notification** non vérifiés bout en bout (pas de serveur SMTP réel en environn
+3. **Emails de notification** non vérifiés bout en bout (pas de serveur SMTP réel en environnement de test).
+4. **Cache de traduction** : après modification des fichiers `lang/`, un `cache:clear` est nécessaire dans le conteneur (constaté en recette).
+5. Les fonctionnalités derrière les feature flags (`surveillance`, `parliamentary.space`, `budget`) dépendent de la configuration d'offre — comportement conforme au cahier des charges commercial.
+
+## 8. Conformité aux règles absolues
+
+- Branche dédiée `feat/audit-espaces-metiers-v2` — `main` jamais modifié, aucune fusion, aucun déploiement.
+- Aucune fonctionnalité métier supprimée ; aucune permission contournée pour masquer un 403 — les corrections ont réparé les causes réelles (conflit JS, garde d'authentification, trait manquant).
+- Les menus sont filtrés par permissions côté serveur (middleware `permission:` sur chaque route), pas seulement côté vues.
+- Charte graphique premium REPES conservée (aucune modification visuelle des espaces internes).
+
+## 9. Critère final d'acceptation — état
+
+Chaque utilisateur travaille exclusivement dans son périmètre : la matrice automatisée de 135 contrôles le prouve sans exception. Aucun bouton mort ni lien mort détecté sur les 9 espaces. Zéro erreur JavaScript. Aucune erreur 403 injustifiée. Les deux seuls crashs réels découverts (suppression de compte) sont corrigés et couverts par des tests de non-régression. La plateforme est prête pour la validation institutionnelle finale — fusion et déploiement subordonnés à votre autorisation explicite.
