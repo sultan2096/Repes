@@ -40,6 +40,8 @@ $all = [
     ['exports.manage', 'Exporter des données', 'M3'],
     ['ai.use', 'Utiliser les fonctions IA', 'M13'],
     ['ai.validate', 'Valider les sorties IA', 'M13'],
+    ['contributions.submit', 'Transmettre une contribution', 'M7'],
+    ['contributions.review', 'Examiner les contributions', 'M7'],
     ['surveillance.submit', 'Soumettre un signalement', 'M12'],
     ['surveillance.validate', 'Valider un signalement', 'M12'],
 ];
@@ -52,6 +54,7 @@ $coordination = [
     'documents.read', 'documents.deposit', 'documents.manage', 'documents.internal', 'documents.parliamentary',
     'meetings.read', 'meetings.manage', 'partners.read', 'partners.manage',
     'parliamentary.access', 'budget.read', 'exports.manage', 'ai.use', 'ai.validate',
+    'contributions.review',
 ];
 
 return [
@@ -61,7 +64,8 @@ return [
         'super_admin' => ['label' => 'Super administrateur', 'permissions' => '*'],
         'admin_repes' => ['label' => 'Administrateur REPES', 'permissions' => array_values(array_diff(
             array_column($all, 0),
-            ['system.settings', 'backups.manage', 'surveillance.submit']
+            ['system.settings', 'backups.manage', 'surveillance.submit',
+             'users.manage', 'roles.manage', 'audit.view', 'budget.manage']
         ))],
         'coordinateur' => ['label' => 'Coordonnateur du projet', 'permissions' => $coordination],
         'suivi_evaluation' => ['label' => 'Responsable suivi-évaluation', 'permissions' => [
@@ -82,10 +86,10 @@ return [
             'documents.read', 'documents.deposit', 'documents.internal', 'meetings.read',
         ]],
         'parlementaire' => ['label' => 'Parlementaire', 'permissions' => [
-            'parliamentary.access', 'documents.read', 'documents.parliamentary', 'reports.read',
+            'parliamentary.access', 'documents.read', 'documents.parliamentary', 'reports.read', 'meetings.read',
         ]],
         'partenaire' => ['label' => 'Partenaire technique', 'permissions' => [
-            'documents.read', 'documents.deposit', 'reports.read', 'meetings.read', 'partners.read',
+            'documents.read', 'documents.deposit', 'reports.read', 'meetings.read', 'contributions.submit',
         ]],
     ],
 

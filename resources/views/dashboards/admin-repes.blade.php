@@ -13,7 +13,9 @@
         <a href="{{ route('ptba.index') }}" class="r-btn-ghost !py-2 text-sm">{{ __('repes.nav.ptba') }}</a>
         <a href="{{ route('meetings.index') }}" class="r-btn-ghost !py-2 text-sm">{{ __('repes.nav.meetings') }}</a>
         <a href="{{ route('documents.index') }}" class="r-btn-ghost !py-2 text-sm">{{ __('repes.nav.documents') }}</a>
-        <a href="{{ route('admin.users.index') }}" class="r-btn-ghost !py-2 text-sm">{{ __('repes.nav.users') }}</a>
+        @if(auth()->user()->hasPermission('users.manage'))
+            <a href="{{ route('admin.users.index') }}" class="r-btn-ghost !py-2 text-sm">{{ __('repes.nav.users') }}</a>
+        @endif
     </section>
 
     {{-- Vue opérationnelle du PTBA --}}

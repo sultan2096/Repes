@@ -96,7 +96,7 @@
                 {!! $item('import-export.index', 'import-export.*', __('repes.nav.import_export'), $icons['import']) !!}
             @endif
 
-            @if($user->hasPermission('documents.read') || $user->hasPermission('meetings.read') || $user->hasPermission('parliamentary.access') || $user->hasPermission('ai.use'))
+            @if($user->hasPermission('documents.read') || $user->hasPermission('meetings.read') || $user->hasPermission('parliamentary.access') || $user->hasPermission('ai.use') || $user->hasPermission('contributions.submit') || $user->hasPermission('contributions.review'))
             <p class="px-3 pt-4 text-[10px] font-semibold uppercase tracking-widest text-white/40">{{ __('repes.nav.group_travail') }}</p>
             @endif
             @if($user->hasPermission('documents.read'))
@@ -104,6 +104,9 @@
             @endif
             @if($user->hasPermission('meetings.read'))
                 {!! $item('meetings.index', 'meetings.*', __('repes.nav.meetings'), $icons['meetings']) !!}
+            @endif
+            @if($user->hasPermission('contributions.submit') || $user->hasPermission('contributions.review'))
+                {!! $item('contributions.index', 'contributions.*', __('repes.nav.contributions'), $icons['documents']) !!}
             @endif
             @if($user->hasPermission('parliamentary.access') && $repesEnabled('parliamentary.space'))
                 {!! $item('parliament.index', 'parliament.*', __('repes.nav.parliament'), $icons['parliament']) !!}

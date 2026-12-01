@@ -31,12 +31,12 @@
                         <div class="flex flex-wrap gap-3 text-xs font-semibold">
                             <a class="r-link" href="{{ route('admin.users.edit', $user) }}">{{ __('repes.ui.edit') }}</a>
                             @if($user->hasConfirmedTwoFactor())
-                            <form method="POST" action="{{ route('admin.users.reset-2fa', $user) }}" onsubmit="return confirm('Réinitialiser la 2FA ?')">
+                            <form method="POST" action="{{ route('admin.users.reset-2fa', $user) }}" data-confirm="Réinitialiser la 2FA ?">
                                 @csrf @method('PATCH')
                                 <button class="text-amber-600 hover:underline">{{ __('repes.ui.reset_2fa') }}</button>
                             </form>
                             @endif
-                            <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Désactiver ce compte ?')">
+                            <form method="POST" action="{{ route('admin.users.destroy', $user) }}" data-confirm="Désactiver ce compte ?">
                                 @csrf @method('DELETE')
                                 <button class="text-[#E31B23] hover:underline">{{ __('repes.ui.deactivate') }}</button>
                             </form>

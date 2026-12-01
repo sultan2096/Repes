@@ -20,6 +20,7 @@ class PtbaController extends Controller
 
     public function store(Request $request)
     {
+        abort_unless($request->user()->hasPermission('ptba.manage'), 403);
         $data = $request->validate([
             'programme_id' => ['required', Rule::exists('programmes', 'id')],
             'year' => ['required', 'integer', 'between:2020,2100'],

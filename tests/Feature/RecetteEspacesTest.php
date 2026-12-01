@@ -51,12 +51,12 @@ class RecetteEspacesTest extends TestCase
             ['activites', ['super_admin', 'admin_repes', 'coordinateur', 'suivi_evaluation', 'resp_admin_financier', 'agent']],
             ['budget', ['super_admin', 'admin_repes', 'coordinateur', 'resp_admin_financier']],
             ['documents', ['super_admin', 'admin_repes', 'coordinateur', 'suivi_evaluation', 'resp_admin_financier', 'resp_communication', 'agent', 'parlementaire', 'partenaire']],
-            ['meetings', ['super_admin', 'admin_repes', 'coordinateur', 'suivi_evaluation', 'agent', 'partenaire']],
+            ['meetings', ['super_admin', 'admin_repes', 'coordinateur', 'suivi_evaluation', 'agent', 'parlementaire', 'partenaire']],
             ['parlement', ['super_admin', 'admin_repes', 'coordinateur', 'suivi_evaluation', 'parlementaire']],
-            ['partenaires-interne', ['super_admin', 'admin_repes', 'coordinateur', 'suivi_evaluation', 'resp_communication', 'partenaire']],
+            ['partenaires-interne', ['super_admin', 'admin_repes', 'coordinateur', 'suivi_evaluation', 'resp_communication']],
             ['reports', ['super_admin', 'admin_repes', 'coordinateur', 'suivi_evaluation', 'parlementaire', 'partenaire']],
             ['import-export', ['super_admin', 'admin_repes', 'suivi_evaluation']],
-            ['admin/users', ['super_admin', 'admin_repes']],
+            ['admin/users', ['super_admin']],
             ['admin/contenus', ['super_admin', 'admin_repes', 'resp_communication']],
             ['ai', ['super_admin', 'admin_repes', 'coordinateur', 'suivi_evaluation']],
         ];
@@ -241,7 +241,8 @@ class RecetteEspacesTest extends TestCase
             $this->actingAs($this->user($roleCode))->get(route('admin.users.index'))->assertForbidden();
         }
         $this->actingAs($this->user('super_admin'))->get(route('admin.users.index'))->assertOk();
-        $this->actingAs($this->user('admin_repes'))->get(route('admin.users.index'))->assertOk();
+        // Phase 3 : users.manage est reserve au super administrateur.
+        $this->actingAs($this->user('admin_repes'))->get(route('admin.users.index'))->assertForbidden();
     }
 
     /* ---------- Contenus : réservé à la communication et admins ---------- */

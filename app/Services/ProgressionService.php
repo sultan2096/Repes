@@ -34,6 +34,17 @@ class ProgressionService
 
         AuditLogger::record('advancement.submitted', $progress, ['rate' => $rate], $author->id);
 
+        // Les validateurs (coordinateur, suivi-évaluation, admins) sont notifiés de la soumission.
+        User::whereHas('role.permissions', fn ($q) => $q->where('code', 'advancements.validate'))
+            ->where('active', true)
+            ->where('id', '!=', $author->id)
+            ->get()
+            ->each(fn (User $validator) => $validator->notify(new RepesAlertNotification(
+                'advancement_submitted',
+                'Avancement à valider : '.$activity->title.' ('.$rate.' %) — soumis par '.$author->name,
+                route('activites.show', $activity)
+            )));
+
         return $progress;
     }
 

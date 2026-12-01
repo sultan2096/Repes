@@ -13,6 +13,7 @@ use App\Http\Controllers\Portal\PublicPortalController;
 use App\Http\Controllers\Portal\RepeAiController;
 use App\Http\Controllers\Admin\AiAdminController;
 use App\Http\Controllers\Ged\MeetingController;
+use App\Http\Controllers\Partenaire\ContributionController;
 use App\Http\Controllers\Suivi\ActiviteController;
 use App\Http\Controllers\Surveillance\SurveillanceReportController;
 use App\Http\Controllers\Suivi\AvancementController;
@@ -71,17 +72,23 @@ Route::middleware([
 
     Route::middleware('permission:ptba.read')->group(function () {
         Route::get('ptba', [PtbaController::class, 'index'])->name('ptba.index');
-        Route::post('ptba', [PtbaController::class, 'store'])->name('ptba.store');
         Route::get('ptba/{ptba}', [PtbaController::class, 'show'])->name('ptba.show');
-        Route::patch('ptba/{ptba}/validate', [PtbaController::class, 'validatePtba'])->name('ptba.validate');
         Route::post('ptba/{ptba}/change-requests', [PtbaController::class, 'requestChange'])->name('ptba.change-requests.store');
-        Route::patch('ptba-change-requests/{change}/review', [PtbaController::class, 'reviewChange'])->name('ptba.change-requests.review');
     });
+    Route::post('ptba', [PtbaController::class, 'store'])->name('ptba.store')->middleware('permission:ptba.manage');
+    Route::patch('ptba/{ptba}/validate', [PtbaController::class, 'validatePtba'])->name('ptba.validate')->middleware('permission:ptba.validate');
+    Route::patch('ptba-change-requests/{change}/review', [PtbaController::class, 'reviewChange'])->name('ptba.change-requests.review')->middleware('permission:ptba.validate');
 
     Route::resource('activites', ActiviteController::class)->middleware('permission:activities.read');
-    Route::post('activites/{activite}/avancements', [AvancementController::class, 'store'])->name('avancements.store');
+    Route::post('activites/{activite}/avancements', [AvancementController::class, 'store'])->name('avancements.store')->middleware('permission:advancements.create');
     Route::patch('avancements/{avancement}/validate', [AvancementController::class, 'validate'])->name('avancements.validate');
     Route::patch('avancements/{avancement}/reject', [AvancementController::class, 'reject'])->name('avancements.reject');
+    Route::get('avancements/{avancement}/attachments/{attachment}', [AvancementController::class, 'downloadAttachment'])->name('avancements.attachments.download');
+
+    Route::resource('indicateurs', \App\Http\Controllers\Suivi\IndicateurController::class)
+        ->except(['show'])
+        ->parameters(['indicateurs' => 'indicateur'])
+        ->middleware('permission:indicators.read');
 
     Route::middleware('permission:reports.read')->group(function () {
         Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
@@ -114,6 +121,16 @@ Route::middleware([
         Route::patch('meeting-actions/{action}/complete', [MeetingController::class, 'completeAction'])->name('meeting-actions.complete')->withoutMiddleware('permission:meetings.manage');
         Route::patch('minutes/{minute}/approve', [MeetingController::class, 'approveMinutes'])->name('minutes.approve');
         Route::post('meetings/{meeting}/actions', [MeetingController::class, 'storeAction'])->name('meetings.actions.store');
+    });
+
+    // Contributions des partenaires : depot, suivi et examen par la coordination.
+    Route::middleware('permission:contributions.submit|contributions.review')->group(function () {
+        Route::get('contributions', [ContributionController::class, 'index'])->name('contributions.index');
+        Route::get('contributions/create', [ContributionController::class, 'create'])->name('contributions.create')->middleware('permission:contributions.submit');
+        Route::post('contributions', [ContributionController::class, 'store'])->name('contributions.store')->middleware('permission:contributions.submit');
+        Route::get('contributions/{contribution}', [ContributionController::class, 'show'])->whereNumber('contribution')->name('contributions.show');
+        Route::get('contributions/{contribution}/attachment', [ContributionController::class, 'downloadAttachment'])->whereNumber('contribution')->name('contributions.attachment');
+        Route::post('contributions/{contribution}/review', [ContributionController::class, 'review'])->whereNumber('contribution')->name('contributions.review')->middleware('permission:contributions.review');
     });
 
 
@@ -149,8 +166,16 @@ Route::middleware([
     });
 
     Route::middleware(['feature:parliamentary.space', 'permission:parliamentary.access'])->get('parlement', [ParliamentController::class, 'index'])->name('parliament.index');
-    Route::middleware(['feature:budget', 'permission:budget.read'])->get('budget', [BudgetController::class, 'index'])->name('budget.index');
-    Route::middleware(['feature:budget', 'permission:budget.manage'])->post('budget/expenses', [BudgetController::class, 'store'])->name('budget.expenses.store');
+
+    Route::middleware(['feature:budget', 'permission:budget.read'])->group(function () {
+        Route::get('budget', [BudgetController::class, 'index'])->name('budget.index');
+        Route::get('budget/expenses/{expense}/receipt', [BudgetController::class, 'downloadReceipt'])->name('budget.expenses.receipt');
+    });
+    Route::middleware(['feature:budget', 'permission:budget.manage'])->group(function () {
+        Route::post('budget/expenses', [BudgetController::class, 'store'])->name('budget.expenses.store');
+        Route::patch('budget/expenses/{expense}/validate', [BudgetController::class, 'validate'])->name('budget.expenses.validate');
+        Route::patch('budget/expenses/{expense}/cancel', [BudgetController::class, 'cancel'])->name('budget.expenses.cancel');
+    });
     Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
 
@@ -168,7 +193,12 @@ Route::middleware([
             Route::patch('contenus/pages/{page}', [ContentController::class, 'updatePage'])->name('content.pages.update');
             Route::patch('contenus/principes/{principle}', [ContentController::class, 'updatePrinciple'])->name('content.principles.update');
             Route::post('contenus/events', [ContentController::class, 'storeEvent'])->name('content.events.store');
+            Route::patch('contenus/events/{event}', [ContentController::class, 'updateEvent'])->name('content.events.update');
+            Route::delete('contenus/events/{event}', [ContentController::class, 'destroyEvent'])->name('content.events.destroy');
+            Route::get('contenus/posts/{post}/preview', [ContentController::class, 'previewPost'])->name('content.posts.preview');
             Route::post('contenus/gallery', [ContentController::class, 'storeGalleryItem'])->name('content.gallery.store');
+            Route::patch('contenus/gallery/{item}', [ContentController::class, 'updateGalleryItem'])->name('content.gallery.update');
+            Route::delete('contenus/gallery/{item}', [ContentController::class, 'destroyGalleryItem'])->name('content.gallery.destroy');
             Route::post('contenus/hero', [ContentController::class, 'storeHeroSlide'])->name('content.hero.store');
             Route::patch('contenus/hero/{slide}', [ContentController::class, 'updateHeroSlide'])->name('content.hero.update');
             Route::delete('contenus/hero/{slide}', [ContentController::class, 'destroyHeroSlide'])->name('content.hero.destroy');

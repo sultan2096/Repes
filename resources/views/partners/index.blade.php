@@ -47,7 +47,7 @@
                     <input type="hidden" name="organization" value="{{ $partner->organization }}">
                     <input type="hidden" name="email" value="{{ $partner->email }}">
                     <label class="flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-500">
-                        <input type="checkbox" name="active" value="1" @checked($partner->active) onchange="this.form.submit()" class="rounded border-slate-300 text-[#128C8A] focus:ring-[#128C8A]">
+                        <input type="checkbox" name="active" value="1" @checked($partner->active) data-autosubmit class="rounded border-slate-300 text-[#128C8A] focus:ring-[#128C8A]">
                         {{ __('repes.partners.active') }}
                     </label>
                 </form>
