@@ -82,10 +82,10 @@ return [
             'documents.read', 'documents.deposit', 'documents.internal', 'meetings.read',
         ]],
         'parlementaire' => ['label' => 'Parlementaire', 'permissions' => [
-            'parliamentary.access', 'documents.read', 'documents.parliamentary', 'reports.read',
+            'parliamentary.access', 'documents.read', 'documents.parliamentary', 'reports.read', 'meetings.read',
         ]],
         'partenaire' => ['label' => 'Partenaire technique', 'permissions' => [
-            'documents.read', 'documents.deposit', 'reports.read', 'meetings.read', 'partners.read',
+            'documents.read', 'documents.deposit', 'reports.read', 'meetings.read',
         ]],
     ],
 

@@ -12,6 +12,7 @@ class AvancementController extends Controller
 {
     public function store(Request $request, Activite $activite, ProgressionService $service)
     {
+        abort_unless($request->user()->hasPermission('advancements.create'), 403);
         abort_unless($activite->owner_id === $request->user()->id || $request->user()->hasPermission('activities.update_all'), 403);
         $data = $request->validate(['rate' => ['required', 'numeric', 'between:0,100'], 'comment' => ['nullable', 'string']]);
         $service->submit($activite, $request->user(), (float) $data['rate'], $data['comment'] ?? null);

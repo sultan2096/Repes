@@ -71,15 +71,15 @@ Route::middleware([
 
     Route::middleware('permission:ptba.read')->group(function () {
         Route::get('ptba', [PtbaController::class, 'index'])->name('ptba.index');
-        Route::post('ptba', [PtbaController::class, 'store'])->name('ptba.store');
         Route::get('ptba/{ptba}', [PtbaController::class, 'show'])->name('ptba.show');
-        Route::patch('ptba/{ptba}/validate', [PtbaController::class, 'validatePtba'])->name('ptba.validate');
         Route::post('ptba/{ptba}/change-requests', [PtbaController::class, 'requestChange'])->name('ptba.change-requests.store');
-        Route::patch('ptba-change-requests/{change}/review', [PtbaController::class, 'reviewChange'])->name('ptba.change-requests.review');
     });
+    Route::post('ptba', [PtbaController::class, 'store'])->name('ptba.store')->middleware('permission:ptba.manage');
+    Route::patch('ptba/{ptba}/validate', [PtbaController::class, 'validatePtba'])->name('ptba.validate')->middleware('permission:ptba.validate');
+    Route::patch('ptba-change-requests/{change}/review', [PtbaController::class, 'reviewChange'])->name('ptba.change-requests.review')->middleware('permission:ptba.validate');
 
     Route::resource('activites', ActiviteController::class)->middleware('permission:activities.read');
-    Route::post('activites/{activite}/avancements', [AvancementController::class, 'store'])->name('avancements.store');
+    Route::post('activites/{activite}/avancements', [AvancementController::class, 'store'])->name('avancements.store')->middleware('permission:advancements.create');
     Route::patch('avancements/{avancement}/validate', [AvancementController::class, 'validate'])->name('avancements.validate');
     Route::patch('avancements/{avancement}/reject', [AvancementController::class, 'reject'])->name('avancements.reject');
 

@@ -26,7 +26,7 @@ class PtbaProgressionTest extends TestCase
         $resultat = Resultat::create(['programme_id' => $programme->id, 'code' => 'R1', 'label' => 'Accès amélioré']);
         $ptba = Ptba::create(['programme_id' => $programme->id, 'year' => 2026]);
         $owner = User::factory()->create(['role_id' => Role::where('code', 'agent')->value('id')]);
-        $validator = User::factory()->create(['role_id' => Role::where('code', 'coordinateur')->value('id')]);
+        $validator = User::factory()->create(['role_id' => Role::where('code', 'coordinateur')->value('id'), 'two_factor_secret' => 'x', 'two_factor_confirmed_at' => now()]);
         $activity = Activite::create([
             'ptba_id' => $ptba->id, 'resultat_id' => $resultat->id, 'title' => 'Activité test',
             'start_date' => '2026-01-01', 'end_date' => now()->addMonth(), 'budget' => 1000,
@@ -41,7 +41,13 @@ class PtbaProgressionTest extends TestCase
         extract($this->fixtures());
         $ptba->update(['status' => Ptba::STATUS_VALIDATED]);
 
+        // Un agent n'a pas le droit de créer une activité (contrôle de permission, phase 3).
         $this->actingAs($owner)->post(route('activites.store'), [
+            'ptba_id' => $ptba->id, 'resultat_id' => $resultat->id, 'title' => 'Nouvelle',
+            'start_date' => '2026-01-01', 'end_date' => '2026-02-01', 'budget' => 100, 'owner_id' => $owner->id,
+        ])->assertForbidden();
+        // Même un profil autorisé est bloqué par le verrouillage du PTBA validé.
+        $this->actingAs($validator)->post(route('activites.store'), [
             'ptba_id' => $ptba->id, 'resultat_id' => $resultat->id, 'title' => 'Nouvelle',
             'start_date' => '2026-01-01', 'end_date' => '2026-02-01', 'budget' => 100, 'owner_id' => $owner->id,
         ])->assertStatus(422);
