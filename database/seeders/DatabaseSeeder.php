@@ -74,6 +74,21 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
+        // Comptes de démonstration à 2FA obligatoire : secret de démonstration fixe et documenté
+        // (base32 « JBSWY3DPEHPK3PXP ») afin qu'une installation neuve reproduise les tests de recette.
+        // Réservé aux comptes démo — jamais utilisé pour de vrais comptes.
+        $demoTotp = 'JBSWY3DPEHPK3PXP';
+        User::whereIn('email', [
+            'admin.demo@repes.local', 'admin.repes.demo@repes.local',
+            'coordinateur.demo@repes.local', 'parlementaire.demo@repes.local',
+        ])->whereNull('two_factor_confirmed_at')->get()->each(function (User $u) use ($demoTotp) {
+            $u->forceFill([
+                'two_factor_secret' => encrypt($demoTotp),
+                'two_factor_confirmed_at' => now(),
+                'two_factor_recovery_codes' => encrypt(json_encode(['demo-recovery-1', 'demo-recovery-2'])),
+            ])->save();
+        });
+
         $programme = Programme::firstOrCreate(['title' => 'REPES 2026-2030'], ['description' => 'Programme de renforcement de l’éducation', 'start_date' => '2026-01-01', 'end_date' => '2030-12-31']);
         $resultat = Resultat::firstOrCreate(['programme_id' => $programme->id, 'code' => 'R1'], ['label' => 'Accès équitable amélioré']);
         Indicateur::firstOrCreate(['resultat_id' => $resultat->id, 'label' => 'Écoles rénovées'], ['unit' => 'écoles', 'target' => 120, 'actual' => 12]);

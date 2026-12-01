@@ -1,0 +1,112 @@
+[
+  {
+    "test": "500: rendu isolé personnalisé",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "500: pas de fuite technique",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "portail accueil: 200",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "test": "portail actualités: 200",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "test": "portail publications: 200",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "test": "portail agenda: 200",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "test": "portail le-repes: 200",
+    "ok": false,
+    "detail": "404"
+  },
+  {
+    "test": "portail contact: 200",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "test": "réseau LinkedIn présent sur accueil",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "réseau Facebook présent sur accueil",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "réseau Instagram présent sur accueil",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "réseau TikTok présent sur accueil",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "réseau X présent sur accueil",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "liens sociaux noopener",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "carrousel hero présent",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "chatbot REPES AI présent",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "test": "proxy IA /ai/health répond",
+    "ok": true,
+    "detail": "404"
+  },
+  {
+    "test": "agent /ptba accessible",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "test": "agent /activites accessible",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "test": "agent /documents accessible",
+    "ok": true,
+    "detail": "200"
+  },
+  {
+    "test": "agent /budget refusé",
+    "ok": true,
+    "detail": "403"
+  },
+  {
+    "test": "agent /admin/users refusé",
+    "ok": true,
+    "detail": "403"
+  }
+]
