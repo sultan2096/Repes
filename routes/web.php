@@ -83,6 +83,11 @@ Route::middleware([
     Route::patch('avancements/{avancement}/validate', [AvancementController::class, 'validate'])->name('avancements.validate');
     Route::patch('avancements/{avancement}/reject', [AvancementController::class, 'reject'])->name('avancements.reject');
 
+    Route::resource('indicateurs', \App\Http\Controllers\Suivi\IndicateurController::class)
+        ->except(['show'])
+        ->parameters(['indicateurs' => 'indicateur'])
+        ->middleware('permission:indicators.read');
+
     Route::middleware('permission:reports.read')->group(function () {
         Route::get('reports', [ReportController::class, 'index'])->name('reports.index');
         Route::get('reports/{report}/download/{format}', [ReportController::class, 'download'])->name('reports.download');

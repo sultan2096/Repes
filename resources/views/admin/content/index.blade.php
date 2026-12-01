@@ -209,7 +209,7 @@
                         <button class="r-btn-primary !px-3 !py-1.5 text-xs">{{ __('repes.common.save') }}</button>
                     </div>
                 </form>
-                <form method="post" action="{{ route('admin.content.hero.destroy', $slide) }}" onsubmit="return confirm('Supprimer cette diapositive ?')" class="px-3 pb-3">
+                <form method="post" action="{{ route('admin.content.hero.destroy', $slide) }}" data-confirm="Supprimer cette diapositive ?" class="px-3 pb-3">
                     @csrf @method('delete')
                     <button class="r-btn-danger !px-3 !py-1.5 text-xs">{{ __('repes.common.delete') }}</button>
                 </form>

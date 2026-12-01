@@ -29,7 +29,7 @@
                     @csrf
                     <label class="r-btn-ghost !px-3 !py-1.5 cursor-pointer text-xs">
                         {{ __('repes.ui.new_version') }}
-                        <input type="file" name="file" required class="sr-only" onchange="this.form.submit()">
+                        <input type="file" name="file" required class="sr-only" data-autosubmit>
                     </label>
                 </form>
             </div>

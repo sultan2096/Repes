@@ -13,3 +13,19 @@ if (document.readyState === 'loading') {
 } else {
     initRepesAnimations();
 }
+
+/* Confirmation des actions sensibles, compatible CSP : <form data-confirm="Message"> */
+document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (form instanceof HTMLFormElement && form.dataset.confirm && !window.confirm(form.dataset.confirm)) {
+        event.preventDefault();
+    }
+});
+
+/* Soumission automatique au changement, compatible CSP : <input data-autosubmit> */
+document.addEventListener('change', (event) => {
+    const field = event.target;
+    if (field instanceof HTMLElement && field.hasAttribute('data-autosubmit') && field.form) {
+        field.form.requestSubmit();
+    }
+});

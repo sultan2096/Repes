@@ -19,6 +19,9 @@
                         <x-nav-link href="{{ route('ptba.index') }}" :active="request()->routeIs('ptba.*')">{{ __('repes.nav.ptba') }}</x-nav-link>
                         <x-nav-link href="{{ route('activites.index') }}" :active="request()->routeIs('activites.*')">{{ __('repes.nav.activities') }}</x-nav-link>
                     @endif
+                    @if (auth()->user()->hasPermission('indicators.read'))
+                        <x-nav-link href="{{ route('indicateurs.index') }}" :active="request()->routeIs('indicateurs.*')">{{ __('repes.nav.indicators') }}</x-nav-link>
+                    @endif
                     @if (auth()->user()->hasPermission('reports.read'))
                         <x-nav-link href="{{ route('reports.index') }}" :active="request()->routeIs('reports.*')">{{ __('repes.nav.reports') }}</x-nav-link>
                     @endif
@@ -190,7 +193,58 @@
             <x-responsive-nav-link href="{{ route('dashboard') }}" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
-        </div>
+
+            hasPermission('ptba.read'))
+            <x-responsive-nav-link href="{{ route('ptba.index') }}" :active="request()->routeIs('ptba.*')">{{ __('repes.nav.ptba') }}</x-responsive-nav-link>
+            <x-responsive-nav-link href="{{ route('activites.index') }}" :active="request()->routeIs('activites.*')">{{ __('repes.nav.activities') }}</x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->hasPermission('indicators.read'))
+            <x-responsive-nav-link href="{{ route('indicateurs.index') }}" :active="request()->routeIs('indicateurs.*')">{{ __('repes.nav.indicators') }}</x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->hasPermission('reports.read'))
+            <x-responsive-nav-link href="{{ route('reports.index') }}" :active="request()->routeIs('reports.*')">{{ __('repes.nav.reports') }}</x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->hasPermission('documents.read'))
+            <x-responsive-nav-link href="{{ route('documents.index') }}" :active="request()->routeIs('documents.*')">{{ __('repes.nav.documents') }}</x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->hasPermission('meetings.read'))
+            <x-responsive-nav-link href="{{ route('meetings.index') }}" :active="request()->routeIs('meetings.*')">{{ __('repes.nav.meetings') }}</x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->hasPermission('budget.read') && \App\Support\Repes::enabled('budget'))
+            <x-responsive-nav-link href="{{ route('budget.index') }}" :active="request()->routeIs('budget.*')">{{ __('repes.nav.budget') }}</x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->hasPermission('parliamentary.access') && \App\Support\Repes::enabled('parliamentary.space'))
+            <x-responsive-nav-link href="{{ route('parliament.index') }}" :active="request()->routeIs('parliament.*')">{{ __('repes.nav.parliament') }}</x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->hasPermission('ai.use'))
+            <x-responsive-nav-link href="{{ route('ai.index') }}" :active="request()->routeIs('ai.*')">{{ __('repes.nav.ai') }}</x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->hasPermission('imports.manage'))
+            <x-responsive-nav-link href="{{ route('import-export.index') }}" :active="request()->routeIs('import-export.*')">{{ __('repes.nav.import_export') }}</x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->hasPermission('surveillance.validate') && \App\Support\Repes::enabled('surveillance'))
+            <x-responsive-nav-link href="{{ route('surveillance.index') }}" :active="request()->routeIs('surveillance.*')">{{ __('repes.nav.surveillance') }}</x-responsive-nav-link>
+            @endif
+            <x-responsive-nav-link href="{{ route('notifications.index') }}" :active="request()->routeIs('notifications.*')">{{ __('repes.nav.notifications') }}</x-responsive-nav-link>
+            @if (auth()->user()->hasPermission('partners.read'))
+            <x-responsive-nav-link href="{{ route('partners.index') }}" :active="request()->routeIs('partners.*')">{{ __('repes.nav.partners') }}</x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->hasPermission('content.manage'))
+            <x-responsive-nav-link href="{{ route('admin.content.index') }}" :active="request()->routeIs('admin.content.*')">{{ __('repes.nav.content') }}</x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->hasPermission('users.manage'))
+            <x-responsive-nav-link href="{{ route('admin.users.index') }}" :active="request()->routeIs('admin.users.*')">
+            {{ __('repes.nav.users') }}
+            </x-responsive-nav-link>
+            @endif
+            @if (auth()->user()->hasPermission('audit.view'))
+            <x-responsive-nav-link href="{{ route('admin.audit-logs.index') }}" :active="request()->routeIs('admin.audit-logs.*')">
+            {{ __('repes.nav.audit') }}
+            </x-responsive-nav-link>
+            @endif
+            <x-responsive-nav-link href="{{ route('locale.switch', ['locale' => app()->getLocale() === 'fr' ? 'en' : 'fr']) }}">
+            {{ app()->getLocale() === 'fr' ? 'EN' : 'FR' }}
+            </x-responsive-nav-link>        </div>
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">
