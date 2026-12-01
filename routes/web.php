@@ -13,6 +13,7 @@ use App\Http\Controllers\Portal\PublicPortalController;
 use App\Http\Controllers\Portal\RepeAiController;
 use App\Http\Controllers\Admin\AiAdminController;
 use App\Http\Controllers\Ged\MeetingController;
+use App\Http\Controllers\Partenaire\ContributionController;
 use App\Http\Controllers\Suivi\ActiviteController;
 use App\Http\Controllers\Surveillance\SurveillanceReportController;
 use App\Http\Controllers\Suivi\AvancementController;
@@ -120,6 +121,16 @@ Route::middleware([
         Route::patch('meeting-actions/{action}/complete', [MeetingController::class, 'completeAction'])->name('meeting-actions.complete')->withoutMiddleware('permission:meetings.manage');
         Route::patch('minutes/{minute}/approve', [MeetingController::class, 'approveMinutes'])->name('minutes.approve');
         Route::post('meetings/{meeting}/actions', [MeetingController::class, 'storeAction'])->name('meetings.actions.store');
+    });
+
+    // Contributions des partenaires : depot, suivi et examen par la coordination.
+    Route::middleware('permission:contributions.submit|contributions.review')->group(function () {
+        Route::get('contributions', [ContributionController::class, 'index'])->name('contributions.index');
+        Route::get('contributions/create', [ContributionController::class, 'create'])->name('contributions.create')->middleware('permission:contributions.submit');
+        Route::post('contributions', [ContributionController::class, 'store'])->name('contributions.store')->middleware('permission:contributions.submit');
+        Route::get('contributions/{contribution}', [ContributionController::class, 'show'])->whereNumber('contribution')->name('contributions.show');
+        Route::get('contributions/{contribution}/attachment', [ContributionController::class, 'downloadAttachment'])->whereNumber('contribution')->name('contributions.attachment');
+        Route::post('contributions/{contribution}/review', [ContributionController::class, 'review'])->whereNumber('contribution')->name('contributions.review')->middleware('permission:contributions.review');
     });
 
 

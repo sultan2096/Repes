@@ -254,6 +254,8 @@ class DashboardService
             'docs_accessibles' => Document::where('visibility', 'public')->where('status', 'published')->latest()->limit(6)->get(),
             'docs_count' => Document::where('visibility', 'public')->where('status', 'published')->count(),
             'mes_documents' => Document::where('uploaded_by', $user->id)->latest()->limit(5)->get(),
+            'mes_contributions' => \App\Models\Contribution::where('user_id', $user->id)->latest()->limit(5)->get(),
+            'contributions_count' => \App\Models\Contribution::where('user_id', $user->id)->count(),
             'mes_reunions' => Meeting::whereHas('participants', fn ($q) => $q->where('user_id', $user->id)->orWhere('email', $user->email))->where('starts_at', '>=', now())->orderBy('starts_at')->limit(4)->get(),
             'rapports' => Rapport::latest('generated_at')->limit(4)->get(),
             'activites_en_cours' => Activite::where('status', Activite::STATUS_IN_PROGRESS)->count(),
