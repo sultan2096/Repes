@@ -17,7 +17,7 @@
                 @foreach($d['docs_accessibles'] as $doc)
                 <li class="flex items-center gap-3 py-3">
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-semibold text-slate-700">{{ $doc->title }}</p>
+                        <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $doc->title }}</p>
                         <p class="text-xs text-slate-400">{{ $doc->category }} · {{ $doc->created_at?->format('d/m/Y') }}</p>
                     </div>
                     <a href="{{ route('documents.download', $doc) }}" class="r-btn-ghost !px-3 !py-1.5 text-xs">{{ __('repes.ui.download') }}</a>
@@ -35,7 +35,7 @@
             <ul class="divide-y divide-slate-100">
                 @foreach($d['mes_reunions'] as $meeting)
                 <li class="py-3">
-                    <p class="truncate text-sm font-semibold text-slate-700">{{ $meeting->title }}</p>
+                    <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $meeting->title }}</p>
                     <p class="text-xs text-slate-400">{{ $meeting->starts_at?->format('d/m/Y H:i') }} · {{ $meeting->location }}</p>
                 </li>
                 @endforeach
@@ -54,7 +54,7 @@
                 @foreach($d['mes_contributions'] as $contribution)
                 <li class="flex items-center justify-between gap-3 py-2.5">
                     <div class="min-w-0">
-                        <p class="truncate text-sm font-semibold text-slate-700">{{ $contribution->title }}</p>
+                        <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $contribution->title }}</p>
                         <p class="text-xs text-slate-400">{{ $contribution->created_at?->format('d/m/Y') }}</p>
                     </div>
                     <span class="r-badge bg-[#0B2D4A]/5 text-[#0B2D4A] shrink-0">{{ __('repes.contributions.status.'.$contribution->status) }}</span>
@@ -73,7 +73,7 @@
             <ul class="divide-y divide-slate-100">
                 @foreach($d['mes_documents'] as $doc)
                 <li class="py-2.5">
-                    <p class="truncate text-sm font-semibold text-slate-700">{{ $doc->title }}</p>
+                    <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $doc->title }}</p>
                     <p class="text-xs text-slate-400">{{ $doc->created_at?->format('d/m/Y') }}</p>
                 </li>
                 @endforeach
@@ -90,7 +90,7 @@
             <ul class="divide-y divide-slate-100">
                 @foreach($d['rapports'] as $rapport)
                 <li class="py-2.5">
-                    <p class="truncate text-sm font-semibold text-slate-700">{{ $rapport->title }}</p>
+                    <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $rapport->title }}</p>
                     <p class="text-xs text-slate-400">{{ $rapport->generated_at?->format('d/m/Y') }}</p>
                 </li>
                 @endforeach

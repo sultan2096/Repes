@@ -23,7 +23,7 @@
         @forelse($contributions as $contribution)
         <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
             <div class="min-w-0">
-                <p class="truncate font-semibold text-[#0B2D4A]">{{ $contribution->title }}</p>
+                <p class="min-w-0 font-semibold text-[#0B2D4A]">{{ $contribution->title }}</p>
                 <p class="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-400">
                     <span class="r-badge bg-[#0B2D4A]/5 text-[#0B2D4A]">{{ __('repes.contributions.status.'.$contribution->status) }}</span>
                     @if($contribution->activite)<span>{{ $contribution->activite->title }}</span>@endif

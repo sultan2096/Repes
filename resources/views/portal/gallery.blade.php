@@ -6,7 +6,7 @@
     <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @forelse($items as $item)
         <li class="overflow-hidden rounded-[20px] bg-white shadow-md transition hover:-translate-y-1 hover:shadow-lg">
-            <img class="h-56 w-full object-cover" loading="lazy" src="{{ asset('storage/' . $item->image_path) }}" alt="{{ $item->localizedTitle() }}">
+            <img class="h-56 w-full object-cover" loading="lazy" src="{{ $item->imageUrl() }}" alt="{{ $item->localizedTitle() }}">
             @if($item->title_fr)<p class="p-4 text-sm font-semibold text-[#0B2D4A]">{{ $item->localizedTitle() }}</p>@endif
         </li>
         @empty

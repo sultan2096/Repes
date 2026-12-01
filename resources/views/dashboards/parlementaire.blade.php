@@ -18,7 +18,7 @@
                     <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h8l4 4v14H7z"/><path stroke-linecap="round" d="M15 3v4h4"/></svg>
                 </span>
                 <div class="min-w-0 flex-1">
-                    <p class="truncate text-sm font-semibold text-slate-700">{{ $doc->title }}</p>
+                    <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $doc->title }}</p>
                     <p class="text-xs text-slate-400">{{ $doc->category }} · {{ $doc->created_at?->format('d/m/Y') }}</p>
                 </div>
                 <a href="{{ route('documents.download', $doc) }}" class="r-btn-ghost !px-3 !py-1.5 text-xs">{{ __('repes.ui.download') }}</a>
@@ -37,7 +37,7 @@
             <ul class="divide-y divide-slate-100">
                 @foreach($d['minutes_validees'] as $minute)
                 <li class="py-3">
-                    <p class="truncate text-sm font-semibold text-slate-700">{{ $minute->meeting?->title }}</p>
+                    <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $minute->meeting?->title }}</p>
                     <p class="text-xs text-slate-400">{{ __('repes.dashboard.approved_on') }} {{ $minute->approved_at?->format('d/m/Y') }}</p>
                 </li>
                 @endforeach
@@ -53,7 +53,7 @@
             <ul class="divide-y divide-slate-100">
                 @foreach($d['rapports'] as $rapport)
                 <li class="py-3">
-                    <p class="truncate text-sm font-semibold text-slate-700">{{ $rapport->title }}</p>
+                    <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $rapport->title }}</p>
                     <p class="text-xs text-slate-400">{{ $rapport->generated_at?->format('d/m/Y') }}</p>
                 </li>
                 @endforeach
@@ -70,7 +70,7 @@
         <ul class="grid gap-3 sm:grid-cols-2">
             @foreach($d['docs_publics'] as $doc)
             <li class="rounded-xl bg-slate-50 px-4 py-3">
-                <p class="truncate text-sm font-semibold text-slate-700">{{ $doc->title }}</p>
+                <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $doc->title }}</p>
                 <p class="text-xs text-slate-400">{{ $doc->category }}</p>
             </li>
             @endforeach

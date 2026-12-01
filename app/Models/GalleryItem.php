@@ -15,4 +15,17 @@ class GalleryItem extends Model
         $en = app()->getLocale() === 'en';
         return ($en && $this->title_en) ? $this->title_en : $this->title_fr;
     }
+
+    /**
+     * URL publique de l'image : les visuels institutionnels seedes vivent dans
+     * public/assets/, les televersements du back-office dans storage/app/public/.
+     */
+    public function imageUrl(): string
+    {
+        $path = $this->image_path;
+        if (str_starts_with($path, 'assets/') || str_starts_with($path, 'build/')) {
+            return asset($path);
+        }
+        return asset('storage/' . $path);
+    }
 }

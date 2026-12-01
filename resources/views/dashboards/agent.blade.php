@@ -32,7 +32,7 @@
             @foreach($d['mes_activites'] as $act)
             <li class="flex flex-wrap items-center gap-3 py-3">
                 <div class="min-w-0 flex-1">
-                    <a href="{{ route('activites.show', $act) }}" class="truncate text-sm font-semibold text-[#0B2D4A] hover:text-[#128C8A]">{{ $act->title }}</a>
+                    <a href="{{ route('activites.show', $act) }}" class="block truncate text-sm font-semibold text-[#0B2D4A] hover:text-[#128C8A]">{{ $act->title }}</a>
                     <div class="mt-1 flex items-center gap-2">
                         <div class="h-2 w-32 overflow-hidden rounded-full bg-slate-100">
                             <div class="h-full rounded-full bg-[#128C8A]" style="width: {{ min(100, $act->currentRate()) }}%"></div>
@@ -58,7 +58,7 @@
                 @foreach($d['echeances'] as $act)
                 <li class="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2.5">
                     <time class="font-display text-sm font-bold text-[#C79A00]" datetime="{{ $act->end_date?->toDateString() }}">{{ $act->end_date?->format('d/m') }}</time>
-                    <span class="truncate text-xs font-semibold text-slate-600">{{ $act->title }}</span>
+                    <span class="min-w-0 text-xs font-semibold text-slate-600">{{ $act->title }}</span>
                 </li>
                 @endforeach
             </ul>
@@ -73,7 +73,7 @@
             <ul class="divide-y divide-slate-100">
                 @foreach($d['mes_reunions'] as $meeting)
                 <li class="py-2.5">
-                    <p class="truncate text-sm font-semibold text-slate-700">{{ $meeting->title }}</p>
+                    <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $meeting->title }}</p>
                     <p class="text-xs text-slate-400">{{ $meeting->starts_at?->format('d/m/Y H:i') }} · {{ $meeting->location }}</p>
                 </li>
                 @endforeach
@@ -89,7 +89,7 @@
             <ul class="divide-y divide-slate-100">
                 @foreach($d['mes_documents'] as $doc)
                 <li class="py-2.5">
-                    <p class="truncate text-sm font-semibold text-slate-700">{{ $doc->title }}</p>
+                    <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $doc->title }}</p>
                     <p class="text-xs text-slate-400">{{ $doc->created_at?->format('d/m/Y') }}</p>
                 </li>
                 @endforeach
@@ -108,7 +108,7 @@
             @foreach($d['avancements_pending'] as $av)
             <li class="flex items-center gap-3 py-3">
                 <div class="min-w-0 flex-1">
-                    <p class="truncate text-sm font-semibold text-slate-700">{{ $av->activite?->title }}</p>
+                    <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $av->activite?->title }}</p>
                     <p class="text-xs text-slate-400">{{ $av->created_at?->diffForHumans() }}</p>
                 </div>
                 <span class="r-badge bg-[#F2C300]/15 text-[#C79A00]">{{ (int) $av->rate }} %</span>

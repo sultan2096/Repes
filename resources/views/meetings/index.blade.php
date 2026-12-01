@@ -14,7 +14,7 @@
         @forelse($meetings as $meeting)
         <a class="flex flex-wrap items-center justify-between gap-4 px-6 py-4 transition hover:bg-slate-50" href="{{ route('meetings.show',$meeting) }}">
             <div class="min-w-0">
-                <p class="truncate font-semibold text-[#0B2D4A]">{{ $meeting->title }}</p>
+                <p class="min-w-0 font-semibold text-[#0B2D4A]">{{ $meeting->title }}</p>
                 <p class="mt-1 text-xs text-slate-400">{{ $meeting->starts_at->format('d/m/Y H:i') }} — {{ $meeting->location }}</p>
             </div>
             <div class="flex items-center gap-2">

@@ -88,7 +88,7 @@
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h8l4 4v14H7z"/><path stroke-linecap="round" d="M15 3v4h4"/></svg>
                     </span>
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-semibold text-slate-700">{{ $rapport->title }}</p>
+                        <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $rapport->title }}</p>
                         <p class="text-xs text-slate-400">{{ $rapport->generated_at?->format('d/m/Y H:i') }}</p>
                     </div>
                 </li>

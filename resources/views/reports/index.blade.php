@@ -33,7 +33,7 @@
         @forelse($reports as $report)
         <div class="flex flex-wrap items-center justify-between gap-4 px-6 py-4">
             <div class="min-w-0">
-                <p class="truncate font-semibold text-[#0B2D4A]">{{ $report->title }}</p>
+                <p class="min-w-0 font-semibold text-[#0B2D4A]">{{ $report->title }}</p>
                 <p class="mt-1 text-xs text-slate-400">{{ $report->period_start->format('d/m/Y') }} — {{ $report->period_end->format('d/m/Y') }}</p>
             </div>
             <div class="flex items-center gap-4 text-sm">

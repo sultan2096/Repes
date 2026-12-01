@@ -49,7 +49,7 @@
                 @foreach($d['avancements_pending'] as $av)
                 <li class="flex items-center gap-3 py-3">
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-semibold text-slate-700">{{ $av->activite?->title }}</p>
+                        <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $av->activite?->title }}</p>
                         <p class="text-xs text-slate-400">{{ $av->author?->name }} · {{ $av->created_at?->diffForHumans() }}</p>
                     </div>
                     <span class="r-badge bg-[#F2C300]/15 text-[#C79A00]">{{ (int) $av->rate }} %</span>

@@ -263,7 +263,7 @@
         @foreach($galleryItems as $i => $item)
         <li class="{{ $i === 0 ? 'col-span-2 row-span-2' : '' }}" data-reveal data-reveal-delay="{{ $i % 4 }}">
             <a href="#lightbox-{{ $item->id }}" class="group relative block overflow-hidden rounded-[20px] shadow-md transition hover:shadow-xl" aria-label="{{ $item->localizedTitle() }}">
-                <img src="{{ asset($item->image_path) }}" alt="{{ $item->localizedTitle() }}" loading="lazy" class="{{ $i === 0 ? 'aspect-[4/3] lg:aspect-auto lg:h-full' : 'aspect-[4/3]' }} w-full object-cover transition duration-500 group-hover:scale-110">
+                <img src="{{ $item->imageUrl() }}" alt="{{ $item->localizedTitle() }}" loading="lazy" class="{{ $i === 0 ? 'aspect-[4/3] lg:aspect-auto lg:h-full' : 'aspect-[4/3]' }} w-full object-cover transition duration-500 group-hover:scale-110">
                 <span class="absolute inset-0 flex items-end bg-gradient-to-t from-[#0B2D4A]/70 via-transparent to-transparent p-4 opacity-0 transition duration-300 group-hover:opacity-100">
                     <span class="text-sm font-medium text-white">{{ $item->localizedTitle() }}</span>
                 </span>
@@ -277,7 +277,7 @@
     <div id="lightbox-{{ $item->id }}" class="lightbox fixed inset-0 z-[100] hidden items-center justify-center bg-[#0B2D4A]/95 p-4 backdrop-blur target:flex" role="dialog" aria-modal="true" aria-label="{{ $item->localizedTitle() }}">
         <a href="#titre-galerie" class="absolute inset-0 cursor-default" aria-label="{{ __('repes.portal.close') }}"></a>
         <figure class="relative z-10 max-w-4xl">
-            <img src="{{ asset($item->image_path) }}" alt="{{ $item->localizedTitle() }}" class="max-h-[80vh] w-auto rounded-[18px] shadow-2xl">
+            <img src="{{ $item->imageUrl() }}" alt="{{ $item->localizedTitle() }}" class="max-h-[80vh] w-auto rounded-[18px] shadow-2xl">
             <figcaption class="mt-4 flex items-center justify-between gap-4 text-white">
                 <span class="text-sm">{{ $item->localizedTitle() }}</span>
                 <span class="flex gap-2">

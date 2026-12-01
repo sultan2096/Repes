@@ -27,7 +27,7 @@
             <ul class="mt-4 divide-y divide-slate-100">
                 @forelse($documents as $d)
                 <li class="flex items-center justify-between gap-3 py-3">
-                    <span class="truncate text-sm font-semibold text-slate-700">{{ $d->title }}</span>
+                    <span class="min-w-0 text-sm font-semibold text-slate-700">{{ $d->title }}</span>
                     <a class="r-link shrink-0 text-xs" href="{{ route('documents.download',$d) }}">{{ __('repes.ui.download') }}</a>
                 </li>
                 @empty

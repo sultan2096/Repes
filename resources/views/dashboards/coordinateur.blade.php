@@ -22,7 +22,7 @@
                     @foreach($d['timeline'] as $item)
                     <li>
                         <div class="mb-1 flex items-center justify-between gap-3 text-xs">
-                            <span class="truncate font-semibold text-slate-600">{{ $item['title'] }}</span>
+                            <span class="min-w-0 font-semibold text-slate-600">{{ $item['title'] }}</span>
                             <span class="shrink-0 font-bold text-slate-400">{{ $item['rate'] }} %</span>
                         </div>
                         <div class="relative h-4 rounded-full bg-slate-100">
@@ -54,7 +54,7 @@
                 <li class="flex flex-wrap items-center gap-3 py-3">
                     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F2C300]/15 font-display text-xs font-bold text-[#C79A00]">{{ strtoupper(substr($av->author?->name ?? '?', 0, 1)) }}</span>
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-semibold text-slate-700">{{ $av->activite?->title }}</p>
+                        <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $av->activite?->title }}</p>
                         <p class="text-xs text-slate-400">{{ $av->author?->name }} · {{ $av->created_at?->diffForHumans() }}</p>
                     </div>
                     <span class="r-badge bg-[#128C8A]/10 text-[#128C8A]">{{ (int) $av->rate }} %</span>
@@ -77,7 +77,7 @@
                         <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3m0 4h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
                     </span>
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-semibold text-slate-700">{{ $act->title }}</p>
+                        <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $act->title }}</p>
                         <p class="text-xs text-slate-400">{{ $act->owner?->name }} · {{ __('repes.dashboard.deadline') }} {{ $act->end_date?->format('d/m/Y') }}</p>
                     </div>
                     <span class="text-sm font-bold text-red-600">{{ $act->currentRate() }} %</span>
@@ -102,7 +102,7 @@
                         <span class="text-[9px] uppercase">{{ $act->end_date?->format('M') }}</span>
                     </time>
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-semibold text-slate-700">{{ $act->title }}</p>
+                        <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $act->title }}</p>
                         <p class="text-xs text-slate-400">{{ $act->owner?->name }}</p>
                     </div>
                     <span class="text-xs font-bold text-[#C79A00]">{{ __('repes.dashboard.days_left', ['count' => (int) now()->diffInDays($act->end_date)]) }}</span>
@@ -125,7 +125,7 @@
                         <span class="text-[9px] uppercase">{{ $meeting->starts_at?->format('M') }}</span>
                     </time>
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-semibold text-slate-700">{{ $meeting->title }}</p>
+                        <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $meeting->title }}</p>
                         <p class="text-xs text-slate-400">{{ $meeting->starts_at?->format('H:i') }} · {{ $meeting->location }}</p>
                     </div>
                 </li>

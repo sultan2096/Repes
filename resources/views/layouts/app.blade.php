@@ -168,7 +168,7 @@
             </button>
             <div class="min-w-0 flex-1">
                 @if (isset($header))
-                    <h1 class="truncate font-display text-lg font-bold text-[#0B2D4A]">{{ $header }}</h1>
+                    <h1 class="min-w-0 font-display text-lg font-bold text-[#0B2D4A]">{{ $header }}</h1>
                 @endif
             </div>
             <a href="{{ route('notifications.index') }}" class="relative rounded-full p-2 text-slate-500 transition hover:bg-slate-100" aria-label="{{ __('repes.nav.notifications') }}">

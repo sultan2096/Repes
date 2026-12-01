@@ -181,7 +181,7 @@
         <div class="mt-5 flex flex-wrap gap-4">
             @foreach($gallery as $item)
             <figure class="w-44">
-                <img src="{{ asset('storage/'.$item->image_path) }}" alt="{{ $item->title_fr }}" class="w-full rounded-2xl object-cover shadow-sm">
+                <img src="{{ $item->imageUrl() }}" alt="{{ $item->title_fr }}" class="w-full rounded-2xl object-cover shadow-sm">
                 <figcaption class="mt-1 truncate text-xs text-slate-500">{{ $item->title_fr }}</figcaption>
                 <form method="post" action="{{ route('admin.content.gallery.update', $item) }}" class="mt-2 grid gap-1.5 text-xs">
                     @csrf @method('patch')

@@ -28,7 +28,7 @@
                         <span class="text-[9px] uppercase">{{ $event->starts_at?->format('M') }}</span>
                     </time>
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-semibold text-slate-700">{{ $event->title_fr }}</p>
+                        <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $event->title_fr }}</p>
                         <p class="text-xs text-slate-400">{{ $event->location }}</p>
                     </div>
                     @unless($event->is_published)<x-status-badge status="draft" />@endunless
@@ -47,7 +47,7 @@
                 @foreach($d['posts_recent'] as $post)
                 <li class="flex items-center gap-3 py-3">
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-semibold text-slate-700">{{ $post->title_fr }}</p>
+                        <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $post->title_fr }}</p>
                         <p class="text-xs text-slate-400">{{ $post->published_at?->format('d/m/Y') ?? '—' }}</p>
                     </div>
                     <x-status-badge :status="$post->status" />
@@ -91,7 +91,7 @@
                 <li class="flex items-center gap-3 py-3">
                     @if(is_null($message->read_at))<span class="h-2 w-2 shrink-0 rounded-full bg-red-500" aria-label="{{ __('repes.dashboard.unread') }}"></span>@endif
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-semibold text-slate-700">{{ $message->subject ?: $message->name }}</p>
+                        <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $message->subject ?: $message->name }}</p>
                         <p class="text-xs text-slate-400">{{ $message->email }} · {{ $message->created_at?->diffForHumans() }}</p>
                     </div>
                 </li>

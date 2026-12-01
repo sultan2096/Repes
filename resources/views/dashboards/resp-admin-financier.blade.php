@@ -59,7 +59,7 @@
                 @foreach($d['expenses_recent'] as $expense)
                 <li class="flex items-center gap-3 py-3">
                     <div class="min-w-0 flex-1">
-                        <p class="truncate text-sm font-semibold text-slate-700">{{ $expense->label }}</p>
+                        <p class="min-w-0 text-sm font-semibold text-slate-700">{{ $expense->label }}</p>
                         <p class="text-xs text-slate-400">{{ $expense->activite?->title }} · {{ $expense->spent_at?->format('d/m/Y') }}</p>
                     </div>
                     <span class="font-display text-sm font-bold text-[#0B2D4A]">{{ number_format((float) $expense->amount, 0, ',', ' ') }}</span>
