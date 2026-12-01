@@ -237,13 +237,13 @@
             <h2 id="titre-meteo" class="mt-2 font-display text-2xl font-bold text-[#0B2D4A] sm:text-3xl">{{ __('repes.portal.weather_title') }}</h2>
             <p class="mt-2 max-w-2xl text-sm text-slate-500">{{ __('repes.portal.weather_subtitle') }}</p>
         </div>
-        <a href="https://embed.windy.com/embed2.html?lat=14.5&lon=-17.2&width=650&height=450&zoom=6&level=surface&overlay=wind&product=ecmwf&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=truedetail=&metricWind=km/h&metricTemp=%C2%B0C&radarRange=-1" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#128C8A] hover:underline">windy.com ↗</a>
+        <a href="https://embed.windy.com/embed2.html?lat=14.6&lon=-17.3&zoom=6&level=surface&overlay=wind&product=ecmwf&menu=&message=&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&metricWind=km/h&metricTemp=%C2%B0C&radarRange=-1" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#128C8A] hover:underline">windy.com ↗</a>
     </div>
     <div class="mt-6 overflow-hidden rounded-[20px] bg-white shadow-lg ring-1 ring-slate-100">
         <iframe
-            src="https://embed.windy.com/embed2.html?lat=14.5&lon=-17.2&width=650&height=450&zoom=6&level=surface&overlay=wind&product=ecmwf&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=truedetail=&metricWind=km/h&metricTemp=%C2%B0C&radarRange=-1"
+            src="https://embed.windy.com/embed2.html?lat=14.6&lon=-17.3&zoom=6&level=surface&overlay=wind&product=ecmwf&menu=&message=&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&metricWind=km/h&metricTemp=%C2%B0C&radarRange=-1"
             title="{{ __('repes.portal.weather_title') }}"
-            class="h-[480px] w-full sm:h-[560px]"
+            class="h-[420px] w-full sm:h-[600px]"
             loading="lazy"
             referrerpolicy="no-referrer"
             allowtransparency="true"></iframe>
