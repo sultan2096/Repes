@@ -254,7 +254,11 @@ return [
         'slide_prev' => 'Diapositive précédente',
         'slide_next' => 'Diapositive suivante',
 
-    ],
+            'weather_label' => 'Météo marine',
+        'weather_title' => 'Le vent en direct sur la côte sénégalaise',
+        'weather_subtitle' => 'Carte animée du vent, des rafales et des précipitations sur la façade atlantique — un outil au service des communautés de pêcheurs.',
+        'weather_credits' => 'Données et cartes : Windy.com. La carte interactive est fournie par un service externe.',
+],
     'notifications' => [
         'mail_greeting' => 'Bonjour :name,',
         'mail_action' => 'Consulter',

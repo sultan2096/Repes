@@ -254,7 +254,11 @@ return [
         'slide_prev' => 'Previous slide',
         'slide_next' => 'Next slide',
 
-    ],
+            'weather_label' => 'Marine weather',
+        'weather_title' => 'Live wind over the Senegalese coast',
+        'weather_subtitle' => 'Animated map of wind, gusts and precipitation over the Atlantic coast — a tool serving fishing communities.',
+        'weather_credits' => 'Data and maps: meteoblue. The interactive map is provided by an external service.',
+],
     'notifications' => [
         'mail_greeting' => 'Hello :name,',
         'mail_action' => 'View',

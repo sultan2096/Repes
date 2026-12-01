@@ -139,6 +139,18 @@ class DatabaseSeeder extends Seeder
             'active' => true,
         ]);
 
+        foreach ([
+            ['assets/repes/hero/saint-louis-flotte.jpg', 'La flotte de pêche de Saint-Louis du Sénégal', 'The fishing fleet of Saint-Louis, Senegal', 'Flotte de pêche artisanale — Saint-Louis', 'Small-scale fishing fleet — Saint-Louis', 2],
+            ['assets/repes/hero/dakar-pirogues.jpg', 'Pirogues de pêche colorées à Dakar', 'Colourful fishing boats in Dakar', 'Pirogues traditionnelles — Dakar', 'Traditional pirogues — Dakar', 3],
+            ['assets/repes/hero/pirogues-africaines.jpg', 'Pirogues de pêche artisanale en mer', 'Small-scale fishing boats at sea', 'Pêche artisanale — Atlantique ouest-africain', 'Small-scale fisheries — West African Atlantic', 4],
+        ] as $slide) {
+            \App\Models\HeroSlide::firstOrCreate(['image_path' => $slide[0]], [
+                'alt_fr' => $slide[1], 'alt_en' => $slide[2],
+                'caption_fr' => $slide[3], 'caption_en' => $slide[4],
+                'position' => $slide[5], 'duration' => 6000, 'active' => true,
+            ]);
+        }
+
         // Réseaux sociaux officiels du REPES — modifiables depuis le back-office
         $socialLinks = [
             ['network' => 'linkedin', 'url' => 'https://www.linkedin.com/in/repes-sn-659908452', 'position' => 1],

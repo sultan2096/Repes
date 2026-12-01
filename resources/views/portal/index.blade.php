@@ -34,8 +34,8 @@
     @if($heroSlides->count() > 1)
     <div class="absolute bottom-6 left-4 right-24 sm:left-6" aria-live="polite">
         @foreach($heroSlides as $i => $slide)
-            @if($slide->localizedTitle())
-            <p class="hero-caption absolute bottom-0 left-0 max-w-md text-sm text-white/70" x-show="isActive({{ $i }})" x-transition.opacity.duration.700ms>{{ $slide->localizedTitle() }}</p>
+            @if($slide->localizedCaption())
+            <p class="hero-caption absolute bottom-0 left-0 max-w-md text-sm text-white/70" x-show="isActive({{ $i }})" x-transition.opacity.duration.700ms>{{ $slide->localizedCaption() }}</p>
             @endif
         @endforeach
     </div>
@@ -61,21 +61,21 @@
 {{-- Chiffres clés chevauchant le hero --}}
 <section class="relative z-10 mx-auto -mt-16 max-w-7xl px-4 sm:px-6" aria-label="{{ __('repes.portal.stat_period') }}">
     <dl class="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div class="rounded-[20px] bg-white p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl" data-reveal>
-            <dt class="text-sm font-medium text-slate-500">{{ __('repes.portal.stat_activities') }}</dt>
-            <dd class="mt-2 font-display text-4xl font-bold text-[#0B2D4A]" data-counter="{{ $stats['activites'] }}">{{ $stats['activites'] }}</dd>
+        @foreach([
+            ['label' => __('repes.portal.stat_activities'), 'value' => $stats['activites'], 'color' => '#0B2D4A', 'delay' => 0],
+            ['label' => __('repes.portal.stat_partners'), 'value' => $stats['partenaires'], 'color' => '#128C8A', 'delay' => 1],
+            ['label' => __('repes.portal.stat_results'), 'value' => $stats['resultats'], 'color' => '#0B2D4A', 'delay' => 2],
+        ] as $stat)
+        <div class="group rounded-[20px] bg-white p-6 shadow-lg transition duration-300 hover:-translate-y-1.5 hover:shadow-xl" data-reveal data-reveal-delay="{{ $stat['delay'] }}">
+            <dt class="text-sm font-medium text-slate-500">{{ $stat['label'] }}</dt>
+            <dd class="mt-2 font-display text-4xl font-bold transition-transform duration-300 group-hover:scale-105" style="color: {{ $stat['color'] }}" data-counter="{{ $stat['value'] }}">{{ $stat['value'] }}</dd>
+            <span class="mt-3 block h-1 w-0 rounded-full transition-[width] duration-700 ease-out group-hover:w-full" style="background: {{ $stat['color'] }}" aria-hidden="true"></span>
         </div>
-        <div class="rounded-[20px] bg-white p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl" data-reveal>
-            <dt class="text-sm font-medium text-slate-500">{{ __('repes.portal.stat_partners') }}</dt>
-            <dd class="mt-2 font-display text-4xl font-bold text-[#128C8A]" data-counter="{{ $stats['partenaires'] }}">{{ $stats['partenaires'] }}</dd>
-        </div>
-        <div class="rounded-[20px] bg-white p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl" data-reveal>
-            <dt class="text-sm font-medium text-slate-500">{{ __('repes.portal.stat_results') }}</dt>
-            <dd class="mt-2 font-display text-4xl font-bold text-[#0B2D4A]" data-counter="{{ $stats['resultats'] }}">{{ $stats['resultats'] }}</dd>
-        </div>
-        <div class="rounded-[20px] bg-[#F2C300] p-6 shadow-lg transition hover:-translate-y-1 hover:shadow-xl" data-reveal data-reveal-delay="2">
+        @endforeach
+        <div class="group rounded-[20px] bg-[#F2C300] p-6 shadow-lg transition duration-300 hover:-translate-y-1.5 hover:shadow-xl" data-reveal data-reveal-delay="3">
             <dt class="text-sm font-medium text-[#0B2D4A]/70">{{ __('repes.portal.stat_period') }}</dt>
-            <dd class="mt-2 font-display text-4xl font-bold text-[#0B2D4A]">{{ $stats['annees'] }}</dd>
+            <dd class="mt-2 font-display text-4xl font-bold text-[#0B2D4A] transition-transform duration-300 group-hover:scale-105">{{ $stats['annees'] }}</dd>
+            <span class="mt-3 block h-1 w-0 rounded-full bg-[#0B2D4A] transition-[width] duration-700 ease-out group-hover:w-full" aria-hidden="true"></span>
         </div>
     </dl>
 </section>
@@ -227,6 +227,28 @@
             @endforelse
         </ul>
     </div>
+</section>
+
+{{-- Météo marine — carte animée du vent sur la façade atlantique sénégalaise --}}
+<section class="mx-auto max-w-7xl px-4 pb-16 sm:px-6" aria-labelledby="titre-meteo" data-reveal>
+    <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+            <p class="text-sm font-semibold uppercase tracking-widest text-[#128C8A]">{{ __('repes.portal.weather_label') }}</p>
+            <h2 id="titre-meteo" class="mt-2 font-display text-2xl font-bold text-[#0B2D4A] sm:text-3xl">{{ __('repes.portal.weather_title') }}</h2>
+            <p class="mt-2 max-w-2xl text-sm text-slate-500">{{ __('repes.portal.weather_subtitle') }}</p>
+        </div>
+        <a href="https://embed.windy.com/embed2.html?lat=14.5&lon=-17.2&width=650&height=450&zoom=6&level=surface&overlay=wind&product=ecmwf&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=truedetail=&metricWind=km/h&metricTemp=%C2%B0C&radarRange=-1" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[#128C8A] hover:underline">windy.com ↗</a>
+    </div>
+    <div class="mt-6 overflow-hidden rounded-[20px] bg-white shadow-lg ring-1 ring-slate-100">
+        <iframe
+            src="https://embed.windy.com/embed2.html?lat=14.5&lon=-17.2&width=650&height=450&zoom=6&level=surface&overlay=wind&product=ecmwf&menu=&message=&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=truedetail=&metricWind=km/h&metricTemp=%C2%B0C&radarRange=-1"
+            title="{{ __('repes.portal.weather_title') }}"
+            class="h-[480px] w-full sm:h-[560px]"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            allowtransparency="true"></iframe>
+    </div>
+    <p class="mt-3 text-xs text-slate-400">{{ __('repes.portal.weather_credits') }}</p>
 </section>
 
 {{-- Partenaires --}}

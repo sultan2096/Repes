@@ -30,6 +30,7 @@ class SecurityHeaders
                 "img-src 'self' data: https://*.tile.openstreetmap.org",
                 "font-src 'self' data:",
                 "connect-src 'self'",
+                "frame-src https://www.meteoblue.com https://embed.windy.com",
                 "frame-ancestors 'self'",
                 "base-uri 'self'",
                 "form-action 'self'",
