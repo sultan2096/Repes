@@ -80,6 +80,7 @@ export function registerHeroCarousel(Alpine) {
         count: 0,
         init() {
             this.count = this.$root.querySelectorAll('[data-slide]').length;
+            this.syncVideos();
             if (this.count <= 1 || reducedMotion) return;
             this.scheduleNext();
         },
@@ -98,6 +99,19 @@ export function registerHeroCarousel(Alpine) {
         goTo(index) {
             this.current = ((index % this.count) + this.count) % this.count;
             this.scheduleNext();
+            this.syncVideos();
+        },
+        // Les videos d'arriere-plan ne jouent que sur la diapositive visible
+        syncVideos() {
+            this.$root.querySelectorAll('[data-slide]').forEach((slide, i) => {
+                const vid = slide.querySelector('[data-hero-video]');
+                if (!vid) return;
+                if (i === this.current && !reducedMotion) {
+                    vid.play().catch(() => {});
+                } else {
+                    vid.pause();
+                }
+            });
         },
         next() {
             this.goTo(this.current + 1);

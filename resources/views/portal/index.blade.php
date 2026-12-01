@@ -8,10 +8,28 @@
     @if($heroSlides->isNotEmpty())
     <div class="absolute inset-0" aria-hidden="true">
         @foreach($heroSlides as $i => $slide)
-        <div data-slide data-duration="{{ $slide->duration }}" class="hero-slide absolute inset-0" :class="{ 'is-active': isActive({{ $i }}) }">
+        <div data-slide data-duration="{{ $slide->duration }}" class="hero-slide absolute inset-0" :class="{ 'is-active': isActive({{ $i }}) }" style="--kb-duration: {{ min(15000, max(3000, (int) $slide->duration)) + 2600 }}ms">
+            @if(\Illuminate\Support\Str::endsWith(strtolower($slide->image_path), ['.mp4', '.webm']))
+            <video class="hero-slide-video absolute inset-0 h-full w-full object-cover" src="{{ $slide->imageUrl() }}" muted loop playsinline preload="{{ $i === 0 ? 'auto' : 'metadata' }}" data-hero-video></video>
+            @else
             <img class="hero-slide-image absolute inset-0 h-full w-full object-cover" src="{{ $slide->imageUrl() }}" alt="" @if($i === 0) fetchpriority="high" @else loading="lazy" @endif>
+            @endif
         </div>
         @endforeach
+        {{-- Lueurs d'ambiance flottantes --}}
+        <div class="hero-glow" style="width: 340px; height: 340px; background: #128C8A; top: -90px; right: 8%"></div>
+        <div class="hero-glow" style="width: 260px; height: 260px; background: #F2C300; bottom: 6%; left: -70px; opacity: 0.2; animation-delay: -5s; animation-duration: 14s"></div>
+        {{-- Particules flottantes --}}
+        <span class="hero-particle" style="left: 6%;  width: 3px; height: 3px; --d: 13s; --t: 0s"></span>
+        <span class="hero-particle" style="left: 15%; width: 2px; height: 2px; --d: 17s; --t: -5s"></span>
+        <span class="hero-particle" style="left: 24%; width: 4px; height: 4px; --d: 14s; --t: -8s"></span>
+        <span class="hero-particle" style="left: 33%; width: 2px; height: 2px; --d: 18s; --t: -2s"></span>
+        <span class="hero-particle" style="left: 44%; width: 3px; height: 3px; --d: 12s; --t: -6s"></span>
+        <span class="hero-particle" style="left: 55%; width: 2px; height: 2px; --d: 16s; --t: -10s"></span>
+        <span class="hero-particle" style="left: 66%; width: 4px; height: 4px; --d: 13s; --t: -3s"></span>
+        <span class="hero-particle" style="left: 76%; width: 2px; height: 2px; --d: 17s; --t: -7s"></span>
+        <span class="hero-particle" style="left: 87%; width: 3px; height: 3px; --d: 15s; --t: -4s"></span>
+        <span class="hero-particle" style="left: 94%; width: 2px; height: 2px; --d: 19s; --t: -11s"></span>
     </div>
     @endif
     <div class="absolute inset-0 bg-gradient-to-r from-[#0B2D4A] via-[#0B2D4A]/85 to-[#0B2D4A]/40" aria-hidden="true"></div>

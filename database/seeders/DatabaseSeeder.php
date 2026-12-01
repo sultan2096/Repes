@@ -152,14 +152,18 @@ class DatabaseSeeder extends Seeder
         ]);
 
         foreach ([
-            ['assets/repes/hero/saint-louis-flotte.jpg', 'La flotte de pêche de Saint-Louis du Sénégal', 'The fishing fleet of Saint-Louis, Senegal', 'Flotte de pêche artisanale — Saint-Louis', 'Small-scale fishing fleet — Saint-Louis', 2],
-            ['assets/repes/hero/dakar-pirogues.jpg', 'Pirogues de pêche colorées à Dakar', 'Colourful fishing boats in Dakar', 'Pirogues traditionnelles — Dakar', 'Traditional pirogues — Dakar', 3],
-            ['assets/repes/hero/pirogues-africaines.jpg', 'Pirogues de pêche artisanale en mer', 'Small-scale fishing boats at sea', 'Pêche artisanale — Atlantique ouest-africain', 'Small-scale fisheries — West African Atlantic', 4],
+            ['assets/repes/hero/saint-louis-flotte.jpg', 'La flotte de pêche de Saint-Louis du Sénégal', 'The fishing fleet of Saint-Louis, Senegal', 'Flotte de pêche artisanale — Saint-Louis', 'Small-scale fishing fleet — Saint-Louis', 2, 7000],
+            ['assets/repes/hero/dakar-pirogues.jpg', 'Pirogues de pêche colorées à Dakar', 'Colourful fishing boats in Dakar', 'Pirogues traditionnelles — Dakar', 'Traditional pirogues — Dakar', 3, 7000],
+            ['assets/repes/hero/pirogues-africaines.jpg', 'Pirogues de pêche artisanale en mer', 'Small-scale fishing boats at sea', 'Pêche artisanale — Atlantique ouest-africain', 'Small-scale fisheries — West African Atlantic', 4, 7000],
+            ['assets/repes/ai-media/slide-1.jpg', 'Vue aérienne d\'un village de pêcheurs et de ses centaines de pirogues colorées', 'Aerial view of a fishing village and its hundreds of colourful pirogues', 'Le littoral sénégalais et ses communautés de pêche artisanale', 'The Senegalese coast and its small-scale fishing communities', 5, 8000],
+            ['assets/repes/ai-media/slide-2.jpg', 'Pirogues de pêche artisanale dispersées sur l\'océan', 'Small-scale fishing pirogues scattered across the ocean', 'La pêche artisanale au large des côtes sénégalaises', 'Small-scale fisheries off the Senegalese coast', 6, 8000],
+            ['assets/repes/ai-media/slide-3.jpg', 'Pirogue tirant son filet au coucher du soleil', 'Pirogue hauling its net at sunset', 'Le travail des pêcheurs au coucher du soleil', 'Fishers at work at sunset', 7, 8000],
+            ['assets/repes/ai-media/ambiance.mp4', 'Ambiance vidéo du littoral sénégalais', 'Senegalese coastal ambience video', 'Le Sénégal, terre de pêcheurs', 'Senegal, land of fishers', 8, 10000],
         ] as $slide) {
             \App\Models\HeroSlide::firstOrCreate(['image_path' => $slide[0]], [
                 'alt_fr' => $slide[1], 'alt_en' => $slide[2],
                 'caption_fr' => $slide[3], 'caption_en' => $slide[4],
-                'position' => $slide[5], 'duration' => 6000, 'active' => true,
+                'position' => $slide[5], 'duration' => $slide[6], 'active' => true,
             ]);
         }
 

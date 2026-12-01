@@ -100,6 +100,40 @@
     0% { transform: scale(1) translate(0, 0); }
     100% { transform: scale(1.12) translate(-1.5%, -1%); }
 }
+@keyframes repes-kenburns-alt {
+    0% { transform: scale(1.12) translate(1.5%, 1%); }
+    100% { transform: scale(1) translate(0, 0); }
+}
+
+/* Particules flottantes et lueurs du hero */
+@keyframes repes-hero-float {
+    0%   { transform: translateY(0) translateX(0); opacity: 0; }
+    10%  { opacity: 0.75; }
+    85%  { opacity: 0.4; }
+    100% { transform: translateY(-105vh) translateX(3vw); opacity: 0; }
+}
+.hero-particle {
+    position: absolute;
+    bottom: -8px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.55);
+    opacity: 0;
+    animation: repes-hero-float var(--d, 14s) linear infinite;
+    animation-delay: var(--t, 0s);
+    pointer-events: none;
+}
+@keyframes repes-hero-drift {
+    from { transform: translate(0, 0) scale(1); opacity: 0.28; }
+    to   { transform: translate(6vw, 4vh) scale(1.2); opacity: 0.42; }
+}
+.hero-glow {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(70px);
+    pointer-events: none;
+    animation: repes-hero-drift 11s ease-in-out infinite alternate;
+}
 @keyframes repes-fade-up {
     from { opacity: 0; transform: translateY(24px); }
     to { opacity: 1; transform: translateY(0); }
@@ -120,15 +154,24 @@
 
 .hero-slide {
     opacity: 0;
-    transition: opacity 1.4s ease-in-out;
+    filter: blur(8px);
+    transition: opacity 1.6s ease-in-out, filter 1.6s ease-in-out;
     pointer-events: none;
 }
 .hero-slide.is-active {
     opacity: 1;
+    filter: blur(0);
     pointer-events: auto;
 }
 .hero-slide.is-active .hero-slide-image {
-    animation: repes-kenburns 8s ease-out forwards;
+    animation: repes-kenburns var(--kb-duration, 9s) ease-out forwards;
+}
+/* Direction alternee : les diapositives paires zooment en sens inverse */
+.hero-slide:nth-child(even).is-active .hero-slide-image {
+    animation-name: repes-kenburns-alt;
+}
+.hero-slide-video {
+    opacity: 0.92;
 }
 .hero-caption {
     opacity: 0;
@@ -144,6 +187,8 @@
     [data-reveal] { opacity: 1; transform: none; transition: none; }
     .hero-slide { transition: none; }
     .hero-slide.is-active .hero-slide-image { animation: none; }
+    .hero-slide { filter: none; }
+    .hero-particle, .hero-glow { animation: none; display: none; }
     .hero-caption { opacity: 1; transform: none; transition: none; }
     .scroll-smooth { scroll-behavior: auto; }
 }
