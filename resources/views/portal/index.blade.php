@@ -243,7 +243,7 @@
         <iframe
             src="https://embed.windy.com/embed2.html?lat=14.6&lon=-17.3&zoom=6&level=surface&overlay=wind&product=ecmwf&menu=&message=&marker=&calendar=&pressure=&type=map&location=coordinates&detail=&metricWind=km/h&metricTemp=%C2%B0C&radarRange=-1"
             title="{{ __('repes.portal.weather_title') }}"
-            class="h-[420px] w-full sm:h-[600px]"
+            class="w-full" style="height: clamp(450px, 62vh, 780px); border: 0; display: block"
             loading="lazy"
             referrerpolicy="no-referrer"
             allowtransparency="true"></iframe>
