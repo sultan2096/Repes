@@ -38,6 +38,7 @@
                     <span class="font-semibold text-slate-700">{{ $post->title_fr }}</span>
                     <x-status-badge :status="$post->status" />
                     <span class="text-xs text-slate-400">{{ $post->published_at?->format('d/m/Y') }}</span>
+                    <a href="{{ route('admin.content.posts.preview', $post) }}" target="_blank" rel="noopener" class="r-link text-xs">{{ __('repes.content.preview') }}</a>
                 </summary>
                 <form method="post" action="{{ route('admin.content.posts.update',$post) }}" enctype="multipart/form-data" class="mt-3 grid gap-3">
                     @csrf @method('patch')
@@ -125,15 +126,43 @@
             </label>
             <div><button class="r-btn-accent">{{ __('repes.common.create') }}</button></div>
         </form>
-        <ul class="divide-y divide-slate-100 text-sm">
+        <div class="divide-y divide-slate-100 text-sm">
             @foreach($events as $event)
-            <li class="flex flex-wrap items-center gap-3 py-3">
-                <span class="r-badge bg-[#0B2D4A]/5 font-mono text-[#0B2D4A]">{{ $event->starts_at->format('d/m/Y H:i') }}</span>
-                <span class="font-semibold text-slate-700">{{ $event->title_fr }}</span>
-                @if($event->location)<span class="text-xs text-slate-400">{{ $event->location }}</span>@endif
-            </li>
+            <details class="group py-3">
+                <summary class="flex cursor-pointer flex-wrap items-center gap-3">
+                    <span class="r-badge bg-[#0B2D4A]/5 font-mono text-[#0B2D4A]">{{ $event->starts_at->format('d/m/Y H:i') }}</span>
+                    <span class="font-semibold text-slate-700">{{ $event->title_fr }}</span>
+                    @if($event->location)<span class="text-xs text-slate-400">{{ $event->location }}</span>@endif
+                    <x-status-badge :status="$event->is_published ? 'published' : 'draft'" />
+                </summary>
+                <form method="post" action="{{ route('admin.content.events.update', $event) }}" class="mt-3 grid gap-3">
+                    @csrf @method('patch')
+                    <div class="grid gap-3 md:grid-cols-2">
+                        <input name="title_fr" value="{{ $event->title_fr }}" class="r-input" required aria-label="Titre (FR)">
+                        <input name="title_en" value="{{ $event->title_en }}" class="r-input" aria-label="Title (EN)">
+                    </div>
+                    <textarea name="description_fr" rows="2" class="r-input" aria-label="Description (FR)">{{ $event->description_fr }}</textarea>
+                    <textarea name="description_en" rows="2" class="r-input" aria-label="Description (EN)">{{ $event->description_en }}</textarea>
+                    <div class="grid gap-3 md:grid-cols-3">
+                        <input type="datetime-local" name="starts_at" value="{{ $event->starts_at?->format('Y-m-d\TH:i') }}" class="r-input" required aria-label="Début">
+                        <input type="datetime-local" name="ends_at" value="{{ $event->ends_at?->format('Y-m-d\TH:i') }}" class="r-input" aria-label="Fin">
+                        <input name="location" value="{{ $event->location }}" class="r-input" aria-label="Lieu">
+                    </div>
+                    <label class="flex items-center gap-2 text-xs text-slate-600">
+                        <input type="checkbox" name="is_published" value="1" @checked($event->is_published) class="rounded border-slate-300">
+                        {{ __('repes.content.published_visible') }}
+                    </label>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button class="r-btn-accent !px-4 !py-2 text-xs">{{ __('repes.common.save') }}</button>
+                    </div>
+                </form>
+                <form method="post" action="{{ route('admin.content.events.destroy', $event) }}" class="mt-2" data-confirm="{{ __('repes.content.confirm_delete_event') }}">
+                    @csrf @method('delete')
+                    <button class="r-btn-ghost !px-4 !py-2 text-xs text-red-600">{{ __('repes.common.delete') }}</button>
+                </form>
+            </details>
             @endforeach
-        </ul>
+        </div>
         <div class="mt-4">{{ $events->appends(request()->except('events'))->links() }}</div>
     </section>
 
@@ -151,9 +180,24 @@
         </form>
         <div class="mt-5 flex flex-wrap gap-4">
             @foreach($gallery as $item)
-            <figure class="w-36">
+            <figure class="w-44">
                 <img src="{{ asset('storage/'.$item->image_path) }}" alt="{{ $item->title_fr }}" class="w-full rounded-2xl object-cover shadow-sm">
                 <figcaption class="mt-1 truncate text-xs text-slate-500">{{ $item->title_fr }}</figcaption>
+                <form method="post" action="{{ route('admin.content.gallery.update', $item) }}" class="mt-2 grid gap-1.5 text-xs">
+                    @csrf @method('patch')
+                    <input name="title_fr" value="{{ $item->title_fr }}" class="r-input !py-1 !text-xs" aria-label="Titre (FR)" placeholder="Titre (FR)">
+                    <input name="title_en" value="{{ $item->title_en }}" class="r-input !py-1 !text-xs" aria-label="Title (EN)" placeholder="Title (EN)">
+                    <input type="number" name="sort_order" value="{{ $item->sort_order }}" min="0" max="999" class="r-input !py-1 !text-xs" aria-label="Ordre" placeholder="Ordre">
+                    <label class="flex items-center gap-1.5 text-slate-600">
+                        <input type="checkbox" name="is_published" value="1" @checked($item->is_published) class="rounded border-slate-300">
+                        {{ __('repes.content.published_visible') }}
+                    </label>
+                    <button class="r-btn-ghost !px-3 !py-1 text-xs">{{ __('repes.common.save') }}</button>
+                </form>
+                <form method="post" action="{{ route('admin.content.gallery.destroy', $item) }}" class="mt-1" data-confirm="{{ __('repes.content.confirm_delete_photo') }}">
+                    @csrf @method('delete')
+                    <button class="r-btn-ghost !px-3 !py-1 text-xs text-red-600">{{ __('repes.common.delete') }}</button>
+                </form>
             </figure>
             @endforeach
         </div>

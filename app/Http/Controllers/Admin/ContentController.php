@@ -79,6 +79,15 @@ class ContentController extends Controller
     }
 
 
+    /**
+     * Prévisualisation fidèle d'une actualité avant publication :
+     * rendu avec le gabarit public, sans exiger le statut publié.
+     */
+    public function previewPost(Post $post)
+    {
+        return response()->view('portal.post', ['post' => $post, 'similar' => collect(), 'previous' => null, 'next' => null]);
+    }
+
     public function updatePrinciple(Request $request, Principle $principle)
     {
         $data = $request->validate([
@@ -88,7 +97,7 @@ class ContentController extends Controller
             'description_en' => 'nullable|string|max:2000',
         ]);
         $principle->update($data + ['is_provisional' => false]);
-        \App\Services\AuditLogger::record('content.principle.updated', $principle);
+        \App\Support\AuditLogger::record('content.principle.updated', $principle);
 
         return back()->with('status', 'Principe mis à jour.');
     }
@@ -137,6 +146,56 @@ class ContentController extends Controller
             'is_published' => true,
         ]);
         return back()->with('status', __('repes.content.saved'));
+    }
+
+    public function updateEvent(Request $request, Event $event)
+    {
+        $data = $request->validate([
+            'title_fr' => 'required|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'description_fr' => 'nullable|string',
+            'description_en' => 'nullable|string',
+            'starts_at' => 'required|date',
+            'ends_at' => 'nullable|date|after_or_equal:starts_at',
+            'location' => 'nullable|string|max:255',
+            'is_published' => 'boolean',
+        ]);
+        $event->update($data + ['is_published' => $request->boolean('is_published')]);
+        \App\Support\AuditLogger::record('content.event.updated', $event);
+        return back()->with('status', __('repes.content.saved'));
+    }
+
+    public function destroyEvent(Event $event)
+    {
+        \App\Support\AuditLogger::record('content.event.deleted', $event);
+        $event->delete();
+        return back()->with('status', __('repes.content.event_deleted'));
+    }
+
+    public function updateGalleryItem(Request $request, GalleryItem $item)
+    {
+        $data = $request->validate([
+            'title_fr' => 'nullable|string|max:255',
+            'title_en' => 'nullable|string|max:255',
+            'sort_order' => 'nullable|integer|min:0|max:999',
+            'is_published' => 'boolean',
+        ]);
+        $item->update([
+            'title_fr' => $data['title_fr'] ?? $item->title_fr,
+            'title_en' => $data['title_en'] ?? $item->title_en,
+            'sort_order' => $data['sort_order'] ?? $item->sort_order,
+            'is_published' => $request->boolean('is_published'),
+        ]);
+        \App\Support\AuditLogger::record('content.gallery.updated', $item);
+        return back()->with('status', __('repes.content.saved'));
+    }
+
+    public function destroyGalleryItem(GalleryItem $item)
+    {
+        \App\Support\AuditLogger::record('content.gallery.deleted', $item);
+        \Illuminate\Support\Facades\Storage::disk('public')->delete($item->image_path);
+        $item->delete();
+        return back()->with('status', __('repes.content.gallery_deleted'));
     }
 
     public function markMessageRead(ContactMessage $message)

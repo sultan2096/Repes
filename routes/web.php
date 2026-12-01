@@ -193,7 +193,12 @@ Route::middleware([
             Route::patch('contenus/pages/{page}', [ContentController::class, 'updatePage'])->name('content.pages.update');
             Route::patch('contenus/principes/{principle}', [ContentController::class, 'updatePrinciple'])->name('content.principles.update');
             Route::post('contenus/events', [ContentController::class, 'storeEvent'])->name('content.events.store');
+            Route::patch('contenus/events/{event}', [ContentController::class, 'updateEvent'])->name('content.events.update');
+            Route::delete('contenus/events/{event}', [ContentController::class, 'destroyEvent'])->name('content.events.destroy');
+            Route::get('contenus/posts/{post}/preview', [ContentController::class, 'previewPost'])->name('content.posts.preview');
             Route::post('contenus/gallery', [ContentController::class, 'storeGalleryItem'])->name('content.gallery.store');
+            Route::patch('contenus/gallery/{item}', [ContentController::class, 'updateGalleryItem'])->name('content.gallery.update');
+            Route::delete('contenus/gallery/{item}', [ContentController::class, 'destroyGalleryItem'])->name('content.gallery.destroy');
             Route::post('contenus/hero', [ContentController::class, 'storeHeroSlide'])->name('content.hero.store');
             Route::patch('contenus/hero/{slide}', [ContentController::class, 'updateHeroSlide'])->name('content.hero.update');
             Route::delete('contenus/hero/{slide}', [ContentController::class, 'destroyHeroSlide'])->name('content.hero.destroy');
