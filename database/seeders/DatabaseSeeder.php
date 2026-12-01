@@ -23,7 +23,9 @@ class DatabaseSeeder extends Seeder
         $password = env('REPES_ADMIN_PASSWORD');
 
         if ($email && $password) {
-            User::updateOrCreate(
+            // firstOrCreate : le mot de passe initial n'est jamais reecrit au redemarrage —
+            // en production, il se gere ensuite exclusivement depuis l'application.
+            User::firstOrCreate(
                 ['email' => mb_strtolower($email)],
                 [
                     'name' => env('REPES_ADMIN_NAME', 'Administrateur REPES'),
