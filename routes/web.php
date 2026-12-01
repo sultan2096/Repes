@@ -216,5 +216,14 @@ Route::middleware([
         Route::get('audit-logs', [AuditLogController::class, 'index'])
             ->name('audit-logs.index')
             ->middleware('permission:audit.view');
+        Route::get('parametres', [\App\Http\Controllers\Admin\SystemController::class, 'settings'])
+            ->name('settings.index')
+            ->middleware('permission:system.settings');
+        Route::middleware('permission:backups.manage')->group(function () {
+            Route::get('sauvegardes', [\App\Http\Controllers\Admin\SystemController::class, 'backups'])->name('backups.index');
+            Route::post('sauvegardes', [\App\Http\Controllers\Admin\SystemController::class, 'storeBackup'])->name('backups.store');
+            Route::get('sauvegardes/{name}/telecharger', [\App\Http\Controllers\Admin\SystemController::class, 'downloadBackup'])->name('backups.download');
+            Route::delete('sauvegardes/{name}', [\App\Http\Controllers\Admin\SystemController::class, 'destroyBackup'])->name('backups.destroy');
+        });
     });
 });

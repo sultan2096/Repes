@@ -72,6 +72,7 @@
                 'users' => '<path stroke-linecap="round" stroke-linejoin="round" d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2m20 0v-2a4 4 0 00-3-3.87M14 3.13a4 4 0 010 7.75M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>',
                 'audit' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>',
                 'surveillance' => '<path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.5-2.5v-13L9 7l6-2.5L20.5 7v13L15 17.5zm0 0V7m6 10.5V4.5M9 7L15 4.5"/>',
+                'settings' => '<path stroke-linecap="round" stroke-linejoin="round" d="M10.3 4.3a1.7 1.7 0 013.4 0 1.7 1.7 0 002.6 1 1.7 1.7 0 012.4 2.4 1.7 1.7 0 001 2.6 1.7 1.7 0 010 3.4 1.7 1.7 0 00-1 2.6 1.7 1.7 0 01-2.4 2.4 1.7 1.7 0 00-2.6 1 1.7 1.7 0 01-3.4 0 1.7 1.7 0 00-2.6-1 1.7 1.7 0 01-2.4-2.4 1.7 1.7 0 00-1-2.6 1.7 1.7 0 010-3.4 1.7 1.7 0 001-2.6 1.7 1.7 0 012.4-2.4 1.7 1.7 0 002.6-1zM15 12a3 3 0 11-6 0 3 3 0 016 0z"/>',
                 'import' => '<path stroke-linecap="round" stroke-linejoin="round" d="M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3M12 4v12m0 0l-4-4m4 4l4-4"/>',
                 'notifications' => '<path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.4-1.4A2 2 0 0118 14.2V11a6 6 0 00-4-5.7V5a2 2 0 10-4 0v.3A6 6 0 006 11v3.2a2 2 0 01-.6 1.4L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>',
             ];
@@ -121,7 +122,7 @@
                 {!! $item('surveillance.index', 'surveillance.*', __('repes.nav.surveillance'), $icons['surveillance']) !!}
             @endif
 
-            @if($user->hasPermission('content.manage') || $user->hasPermission('users.manage') || $user->hasPermission('audit.view'))
+            @if($user->hasPermission('content.manage') || $user->hasPermission('users.manage') || $user->hasPermission('audit.view') || $user->hasPermission('system.settings') || $user->hasPermission('backups.manage'))
             <p class="px-3 pt-4 text-[10px] font-semibold uppercase tracking-widest text-white/40">{{ __('repes.nav.group_admin') }}</p>
             @endif
             @if($user->hasPermission('content.manage'))
@@ -133,6 +134,12 @@
             @endif
             @if($user->hasPermission('audit.view'))
                 {!! $item('admin.audit-logs.index', 'admin.audit-logs.*', __('repes.nav.audit'), $icons['audit']) !!}
+            @endif
+            @if($user->hasPermission('system.settings'))
+                {!! $item('admin.settings.index', 'admin.settings.*', __('repes.nav.settings'), $icons['settings'] ?? $icons['users']) !!}
+            @endif
+            @if($user->hasPermission('backups.manage'))
+                {!! $item('admin.backups.index', 'admin.backups.*', __('repes.nav.backups'), $icons['import']) !!}
             @endif
 
             <p class="px-3 pt-4 text-[10px] font-semibold uppercase tracking-widest text-white/40">{{ __('repes.nav.group_compte') }}</p>
