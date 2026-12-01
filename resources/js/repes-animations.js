@@ -81,7 +81,7 @@ export function registerHeroCarousel(Alpine) {
         init() {
             this.count = this.$root.querySelectorAll('[data-slide]').length;
             this.syncVideos();
-            if (this.count <= 1 || reducedMotion) return;
+            if (this.count <= 1) return;
             this.scheduleNext();
         },
         durationOf(index) {
@@ -106,7 +106,7 @@ export function registerHeroCarousel(Alpine) {
             this.$root.querySelectorAll('[data-slide]').forEach((slide, i) => {
                 const vid = slide.querySelector('[data-hero-video]');
                 if (!vid) return;
-                if (i === this.current && !reducedMotion) {
+                if (i === this.current) {
                     vid.play().catch(() => {});
                 } else {
                     vid.pause();
