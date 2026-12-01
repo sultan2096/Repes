@@ -61,7 +61,8 @@ return [
         'super_admin' => ['label' => 'Super administrateur', 'permissions' => '*'],
         'admin_repes' => ['label' => 'Administrateur REPES', 'permissions' => array_values(array_diff(
             array_column($all, 0),
-            ['system.settings', 'backups.manage', 'surveillance.submit']
+            ['system.settings', 'backups.manage', 'surveillance.submit',
+             'users.manage', 'roles.manage', 'audit.view', 'budget.manage']
         ))],
         'coordinateur' => ['label' => 'Coordonnateur du projet', 'permissions' => $coordination],
         'suivi_evaluation' => ['label' => 'Responsable suivi-évaluation', 'permissions' => [
