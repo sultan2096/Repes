@@ -4,7 +4,7 @@
 
 @section('content')
 {{-- ============ HERO — diaporama photographique immersif ============ --}}
-<section class="relative overflow-hidden bg-[#0B2D4A] text-white" aria-label="{{ __('repes.portal.home') }}" x-data="heroCarousel" @mouseenter="pause()" @mouseleave="resume()">
+<section class="relative overflow-hidden bg-[#0B2D4A] text-white" aria-label="{{ __('repes.portal.home') }}" x-data="heroCarousel">
     @if($heroSlides->isNotEmpty())
     <div class="absolute inset-0" aria-hidden="true">
         @foreach($heroSlides as $i => $slide)
@@ -62,7 +62,7 @@
         @endforeach
     </div>
 
-    <div class="absolute bottom-8 right-4 flex items-center gap-4 sm:right-6">
+    <div class="absolute bottom-8 right-4 flex items-center gap-4 sm:right-6" @mouseenter="pause()" @mouseleave="resume()">
         <div class="flex items-center gap-2" role="tablist" aria-label="{{ __('repes.portal.slides_label') }}">
             @foreach($heroSlides as $i => $slide)
             <button type="button" @click="goTo({{ $i }})" class="h-2.5 rounded-full transition-all duration-500 focus-visible:ring-2 focus-visible:ring-[#F2C300]" :class="isActive({{ $i }}) ? 'w-9 bg-[#F2C300]' : 'w-2.5 bg-white/40 hover:bg-white/70'" :aria-current="isActive({{ $i }}).toString()" aria-label="{{ __('repes.portal.slide_n') }} {{ $i + 1 }}"></button>
