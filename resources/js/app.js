@@ -2,16 +2,21 @@ import './bootstrap';
 import Alpine from '@alpinejs/csp';
 import { initRepesAnimations, registerHeroCarousel } from './repes-animations';
 import { registerRepesChatbot } from './repes-chatbot';
+import { initRepesProfile } from './repes-profile';
 
 window.Alpine = Alpine;
 registerHeroCarousel(Alpine);
 registerRepesChatbot(Alpine);
 Alpine.start();
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initRepesAnimations);
-} else {
+function boot() {
     initRepesAnimations();
+    initRepesProfile();
+}
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+} else {
+    boot();
 }
 
 /* Confirmation des actions sensibles, compatible CSP : <form data-confirm="Message"> */

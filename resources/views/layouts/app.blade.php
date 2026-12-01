@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name', 'REPES DIGITAL') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @livewireStyles
+    
 </head>
 <body class="bg-[#F3F6F8] font-sans antialiased" x-data="{ sidebarOpen: false }">
 @php
@@ -196,6 +196,6 @@
 </div>
 
 @stack('modals')
-@livewireScripts
+
 </body>
 </html>

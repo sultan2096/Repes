@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Ai\AiController;
 use App\Http\Controllers\BudgetController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ParliamentController;
 use App\Http\Controllers\Ged\DocumentController;
 use App\Http\Controllers\ImportExport\ImportExportController;
@@ -178,6 +179,8 @@ Route::middleware([
     });
     Route::get('notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('notifications/read-all', [NotificationController::class, 'readAll'])->name('notifications.read-all');
+    Route::delete('user/other-browser-sessions', [ProfileController::class, 'destroySessions'])->name('profile.sessions.destroy');
+    Route::delete('user/account', [ProfileController::class, 'destroyAccount'])->name('profile.account.destroy');
 
     Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('users', UserController::class)
