@@ -23,7 +23,7 @@ class ProfileController extends Controller
             'password.current_password' => __('repes.profile.password_incorrect'),
         ]);
 
-        Auth::logoutOtherDevices($request->input('password'));
+        Auth::guard('web')->logoutOtherDevices($request->input('password'));
 
         if (config('session.driver') === 'database') {
             DB::table('sessions')
@@ -44,7 +44,7 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
-        Auth::logout();
+        Auth::guard('web')->logout();
         $deleter->delete($user);
 
         $request->session()->invalidate();
