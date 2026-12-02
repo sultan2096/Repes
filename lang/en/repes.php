@@ -260,7 +260,7 @@ return [
         'tagline' => 'Network of Parliamentarians for Environmental Protection in Senegal',
         'network' => 'The network',
         'footer_about' => 'REPES is a network of Senegalese parliamentarians committed to environmental protection and fisheries transparency.',
-        'footer_address' => 'National Assembly of Senegal · www.repes.org',
+        'footer_address' => 'National Assembly of Senegal · www.repes.sn',
         'footer_rights' => 'All rights reserved',
         'contact_form' => 'Contact form',
         'secure_area' => 'Secure area',

@@ -260,7 +260,7 @@ return [
         'tagline' => 'Réseau des Parlementaires pour la Protection de l’Environnement au Sénégal',
         'network' => 'Le réseau',
         'footer_about' => 'Le REPES est un réseau de parlementaires sénégalais engagés pour la protection de l’environnement et la transparence des pêches.',
-        'footer_address' => 'Assemblée nationale du Sénégal · www.repes.org',
+        'footer_address' => 'Assemblée nationale du Sénégal · www.repes.sn',
         'footer_rights' => 'Tous droits réservés',
         'contact_form' => 'Formulaire de contact',
         'secure_area' => 'Espace sécurisé',

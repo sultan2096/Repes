@@ -146,7 +146,7 @@
         <div>
             <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-[#F2C300]">{{ __('repes.portal.contact') }}</h2>
             <ul class="mt-4 space-y-2 text-sm text-white/75">
-                <li>{{ __('repes.portal.footer_address') }}</li>
+                <li><a class="transition hover:text-white" href="https://www.assemblee.sn/fr" target="_blank" rel="noopener noreferrer">{{ __('repes.portal.footer_address') }}</a></li>
                 <li><a class="transition hover:text-white" href="{{ route('portal.contact') }}">{{ __('repes.portal.contact_form') }}</a></li>
                 <li><a class="transition hover:text-white" href="{{ route('login') }}">{{ __('repes.portal.secure_area') }}</a></li>
             </ul>
