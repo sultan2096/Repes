@@ -265,7 +265,7 @@ class ContentController extends Controller
     public function storeSocialLink(Request $request)
     {
         $data = $request->validate([
-            'network' => 'required|in:' . implode(',', SocialLink::networks()),
+            'network' => 'required|unique:social_links,network|in:' . implode(',', SocialLink::networks()),
             'url' => 'required|url|max:500',
             'position' => 'nullable|integer|min:1|max:50',
         ]);
@@ -279,7 +279,7 @@ class ContentController extends Controller
     public function updateSocialLink(Request $request, SocialLink $link)
     {
         $data = $request->validate([
-            'network' => 'required|in:' . implode(',', SocialLink::networks()),
+            'network' => 'required|in:' . implode(',', SocialLink::networks()) . '|unique:social_links,network,' . $link->id,
             'url' => 'required|url|max:500',
             'position' => 'nullable|integer|min:1|max:50',
         ]);
