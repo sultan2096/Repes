@@ -122,7 +122,13 @@ class DatabaseSeeder extends Seeder
         Page::firstOrCreate(['slug' => 'programme'], [
             'title_fr' => 'Le programme O5 Sénégal EJF 2026',
             'title_en' => 'The O5 Senegal EJF 2026 programme',
-            'body_fr' => 'Le programme « O5 Sénégal EJF 2026 / GPS 2 » porte l\'ambition du REPES : faire de la transparence un levier concret de bonne gouvernance des pêches au Sénégal.\n\nMission — Réunir les parlementaires sénégalais autour de la protection de l\'environnement marin et de la pêche artisanale, première source de protéines et de revenus pour des centaines de milliers de Sénégalais.\n\nVision — Un secteur de la pêche gouverné en toute transparence, où les communautés côtières participent à la surveillance des ressources et où les décisions publiques sont éclairées, partagées et redevables.\n\nObjectifs — Renforcer la surveillance participative des pêches, promouvoir l\'application effective des instruments de transparence, consolider la collaboration entre parlementaires, institutions, partenaires techniques et communautés de pêcheurs.\n\nLe programme se déploie sur la période 2026-2030 selon trois axes d\'intervention : la gouvernance et la transparence, la surveillance participative, et le renforcement des capacités des acteurs.',
+            'body_fr' => 'Le programme « O5 Sénégal EJF 2026 / GPS 2 » porte l\'ambition du REPES : faire de la transparence un levier concret de bonne gouvernance des pêches au Sénégal.
+
+Leur mission est de réunir les parlementaires sénégalais autour de la protection de l\'environnement marin et de la pêche artisanale, première source de protéines et de revenus pour des centaines de milliers de Sénégalais. Avec comme vision, un secteur de la pêche gouverné en toute transparence, où les communautés côtières participent à la surveillance des ressources et où les décisions publiques sont éclairées, partagées et redevables.
+
+Les objectifs du REPES sont de renforcer la surveillance participative des pêches, promouvoir l\'application effective des instruments de transparence, consolider la collaboration entre parlementaires, institutions, partenaires techniques et communautés de pêcheurs.
+
+Le programme se déploie sur la période 2026-2030 selon trois axes d\'intervention : la gouvernance et la transparence, la surveillance participative, et le renforcement des capacités des acteurs.',
             'body_en' => 'The programme promotes transparency principles and strengthens participatory fisheries monitoring in Senegal. — content to be completed.',
             'is_published' => true,
         ]);
