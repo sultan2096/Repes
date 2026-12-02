@@ -4,6 +4,16 @@
 <div class="space-y-6">
     @if(session('status'))<div class="r-flash" role="status">{{ session('status') }}</div>@endif
 
+    @if(session('invitation_url'))
+    <div class="rounded-2xl border-2 border-[#F2C300] bg-[#F2C300]/10 p-5" role="alert">
+        <p class="font-semibold text-[#0B2D4A]">Lien d'invitation pour {{ session('invitation_email') }}</p>
+        <p class="mt-1 text-sm text-slate-600">Copiez ce lien et transmettez-le à l'utilisateur (WhatsApp, SMS, e-mail manuel…) — il est valable 72 heures et ne s'affiche qu'une seule fois.</p>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+            <input type="text" readonly value="{{ session('invitation_url') }}" onclick="this.select()" class="w-full max-w-2xl rounded-xl border-slate-200 bg-white px-3 py-2 font-mono text-xs shadow-sm">
+        </div>
+    </div>
+    @endif
+
     <div class="flex justify-end">
         <a href="{{ route('admin.users.create') }}" class="r-btn-primary">{{ __('repes.ui.invite_user') }}</a>
     </div>

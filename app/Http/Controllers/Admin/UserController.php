@@ -44,7 +44,14 @@ class UserController extends Controller
         Notification::route('mail', $data['email'])->notify(new UserInvitationNotification($token));
         AuditLogger::record('user.invited', $invitation, ['email' => $data['email'], 'role_id' => $data['role_id']]);
 
-        return redirect()->route('admin.users.index')->with('status', 'Invitation envoyée. Elle expire dans 72 heures.');
+        // Lien affiché dans l'interface : indispensable tant que le SMTP n'est pas configuré,
+        // et utile ensuite comme canal de secours (copie manuelle, WhatsApp…).
+        $invitationUrl = route('register', ['token' => $token]);
+
+        return redirect()->route('admin.users.index')
+            ->with('status', 'Invitation créée. Elle expire dans 72 heures.')
+            ->with('invitation_url', $invitationUrl)
+            ->with('invitation_email', $data['email']);
     }
 
     public function edit(User $user)
