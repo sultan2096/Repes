@@ -8,14 +8,14 @@ services:
       APP_ENV: production
       APP_LOCALE: fr
       APP_DEBUG: "false"
-      APP_URL: http://localhost:${HTTP_PORT:-8080}
+      APP_URL: ${APP_URL:-http://localhost:8080}
       APP_KEY: ${APP_KEY:-}
       DB_CONNECTION: pgsql
       DB_HOST: postgres
       DB_PORT: 5432
       DB_DATABASE: repes
       DB_USERNAME: repes
-      DB_PASSWORD: repes-secret
+      DB_PASSWORD: ${DB_PASSWORD:-repes-secret}
       REDIS_HOST: redis
       REDIS_CLIENT: predis
       CACHE_STORE: redis
@@ -33,6 +33,14 @@ services:
       REPES_AI_ENABLED: ${REPES_AI_ENABLED:-true}
       REPES_ADMIN_EMAIL: ${REPES_ADMIN_EMAIL:-admin@example.org}
       REPES_ADMIN_PASSWORD: ${REPES_ADMIN_PASSWORD:-ChangeMe-Repes-123!}
+      MAIL_MAILER: ${MAIL_MAILER:-log}
+      MAIL_SCHEME: ${MAIL_SCHEME:-}
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-465}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-noreply@repes.sn}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-REPES DIGITAL}
     volumes:
       - repes_storage:/var/www/html/storage/app
     depends_on:
@@ -47,7 +55,7 @@ services:
     environment:
       POSTGRES_DB: repes
       POSTGRES_USER: repes
-      POSTGRES_PASSWORD: repes-secret
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-repes-secret}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
