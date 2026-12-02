@@ -21,6 +21,7 @@ if [ ! -f .env ]; then
     sed -i "s|^DB_PASSWORD=.*|DB_PASSWORD=$DB_PASS|" .env
     grep -q "^DB_PASSWORD" .env || echo "DB_PASSWORD=$DB_PASS" >> .env
     grep -q "^POSTGRES_PASSWORD" .env || echo "POSTGRES_PASSWORD=$DB_PASS" >> .env
+    grep -q "^REPES_ADMIN_EMAIL" .env || echo "REPES_ADMIN_EMAIL=admin@repes.sn" >> .env
     grep -q "^REPES_ADMIN_PASSWORD" .env || echo "REPES_ADMIN_PASSWORD=$ADMIN_PASS" >> .env
     echo "MOT DE PASSE ADMIN: $ADMIN_PASS" | tee .admin-password.txt
     echo "(conservez-le precieusement, il est aussi dans .admin-password.txt)"
