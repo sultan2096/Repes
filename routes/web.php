@@ -189,6 +189,9 @@ Route::middleware([
         Route::patch('users/{user}/reset-2fa', [UserController::class, 'resetTwoFactor'])
             ->name('users.reset-2fa')
             ->middleware('permission:users.manage');
+        Route::delete('users/{user}/force', [UserController::class, 'forceDestroy'])
+            ->name('users.force-destroy')
+            ->middleware('permission:users.manage');
         Route::middleware('permission:content.manage')->group(function () {
             Route::get('contenus', [ContentController::class, 'index'])->name('content.index');
             Route::post('contenus/posts', [ContentController::class, 'storePost'])->name('content.posts.store');

@@ -3,6 +3,7 @@
 
 <div class="space-y-6">
     @if(session('status'))<div class="r-flash" role="status">{{ session('status') }}</div>@endif
+    @if($errors->any())<div class="rounded-xl bg-[#E31B23]/10 px-4 py-3 text-sm font-semibold text-[#E31B23]" role="alert">{{ $errors->first() }}</div>@endif
 
     @if(session('invitation_url'))
     <div class="rounded-2xl border-2 border-[#F2C300] bg-[#F2C300]/10 p-5" role="alert">
@@ -50,6 +51,12 @@
                                 @csrf @method('DELETE')
                                 <button class="text-[#E31B23] hover:underline">{{ __('repes.ui.deactivate') }}</button>
                             </form>
+                            @if($user->id !== auth()->id())
+                            <form method="POST" action="{{ route('admin.users.force-destroy', $user) }}" data-confirm="SUPPRESSION DÉFINITIVE : le compte et son accès seront effacés sans retour possible. Confirmer ?">
+                                @csrf @method('DELETE')
+                                <button class="font-bold text-[#E31B23] hover:underline">{{ __('repes.ui.delete') }}</button>
+                            </form>
+                            @endif
                         </div>
                     </td>
                 </tr>

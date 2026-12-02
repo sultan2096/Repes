@@ -102,6 +102,30 @@ class UserController extends Controller
         return back()->with('status', 'Compte désactivé et placé en corbeille.');
     }
 
+    public function forceDestroy(Request $request, User $user)
+    {
+        abort_if($user->id === $request->user()->id, 422, 'Vous ne pouvez pas supprimer votre propre compte.');
+
+        // Protection du dernier super administrateur actif
+        if ($user->role?->code === 'super_admin') {
+            $otherSuperAdmins = User::where('id', '!=', $user->id)
+                ->whereHas('role', fn ($q) => $q->where('code', 'super_admin'))
+                ->where('active', true)
+                ->count();
+            abort_if($otherSuperAdmins === 0, 422, 'Impossible de supprimer le dernier super administrateur actif.');
+        }
+
+        try {
+            $email = $user->email;
+            $user->forceDelete();
+            AuditLogger::record('user.deleted_permanently', null, ['email' => $email]);
+        } catch (\Illuminate\Database\QueryException $e) {
+            return back()->withErrors('Suppression impossible : ce compte est lié à des données (activités, documents…). Désactivez-le plutôt.');
+        }
+
+        return back()->with('status', 'Compte supprimé définitivement.');
+    }
+
     public function resetTwoFactor(User $user)
     {
         $user->forceFill([
