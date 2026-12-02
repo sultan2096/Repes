@@ -166,7 +166,7 @@ class DatabaseSeeder extends Seeder
             ['assets/repes/ai-media/slide-1.webp', 'Vue aérienne d\'un village de pêcheurs et de ses centaines de pirogues colorées', 'Aerial view of a fishing village and its hundreds of colourful pirogues', 'Le littoral sénégalais et ses communautés de pêche artisanale', 'The Senegalese coast and its small-scale fishing communities', 5, 5000],
             ['assets/repes/ai-media/slide-2.webp', 'Pirogues de pêche artisanale dispersées sur l\'océan', 'Small-scale fishing pirogues scattered across the ocean', 'La pêche artisanale au large des côtes sénégalaises', 'Small-scale fisheries off the Senegalese coast', 6, 5000],
             ['assets/repes/ai-media/slide-3.webp', 'Pirogue tirant son filet au coucher du soleil', 'Pirogue hauling its net at sunset', 'Le travail des pêcheurs au coucher du soleil', 'Fishers at work at sunset', 7, 5000],
-            ['assets/repes/ai-media/ambiance-large.mp4', 'Ambiance vidéo du littoral sénégalais', 'Senegalese coastal ambience video', 'Le Sénégal, terre de pêcheurs', 'Senegal, land of fishers', 8, 9000],
+            ['assets/repes/ai-media/ambiance-large.mp4', 'Ambiance vidéo du littoral sénégalais', 'Senegalese coastal ambience video', 'Le Sénégal, terre de pêcheurs', 'Senegal, land of fishers', 0, 9000],
         ] as $slide) {
             \App\Models\HeroSlide::firstOrCreate(['image_path' => $slide[0]], [
                 'alt_fr' => $slide[1], 'alt_en' => $slide[2],
