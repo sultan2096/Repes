@@ -152,12 +152,12 @@ class DatabaseSeeder extends Seeder
         ]);
 
         foreach ([
-            ['assets/repes/hero/saint-louis-flotte.jpg', 'La flotte de pêche de Saint-Louis du Sénégal', 'The fishing fleet of Saint-Louis, Senegal', 'Flotte de pêche artisanale — Saint-Louis', 'Small-scale fishing fleet — Saint-Louis', 2, 7000],
-            ['assets/repes/hero/dakar-pirogues.jpg', 'Pirogues de pêche colorées à Dakar', 'Colourful fishing boats in Dakar', 'Pirogues traditionnelles — Dakar', 'Traditional pirogues — Dakar', 3, 7000],
-            ['assets/repes/hero/pirogues-africaines.jpg', 'Pirogues de pêche artisanale en mer', 'Small-scale fishing boats at sea', 'Pêche artisanale — Atlantique ouest-africain', 'Small-scale fisheries — West African Atlantic', 4, 7000],
-            ['assets/repes/ai-media/slide-1.jpg', 'Vue aérienne d\'un village de pêcheurs et de ses centaines de pirogues colorées', 'Aerial view of a fishing village and its hundreds of colourful pirogues', 'Le littoral sénégalais et ses communautés de pêche artisanale', 'The Senegalese coast and its small-scale fishing communities', 5, 8000],
-            ['assets/repes/ai-media/slide-2.jpg', 'Pirogues de pêche artisanale dispersées sur l\'océan', 'Small-scale fishing pirogues scattered across the ocean', 'La pêche artisanale au large des côtes sénégalaises', 'Small-scale fisheries off the Senegalese coast', 6, 8000],
-            ['assets/repes/ai-media/slide-3.jpg', 'Pirogue tirant son filet au coucher du soleil', 'Pirogue hauling its net at sunset', 'Le travail des pêcheurs au coucher du soleil', 'Fishers at work at sunset', 7, 8000],
+            ['assets/repes/hero/saint-louis-flotte.webp', 'La flotte de pêche de Saint-Louis du Sénégal', 'The fishing fleet of Saint-Louis, Senegal', 'Flotte de pêche artisanale — Saint-Louis', 'Small-scale fishing fleet — Saint-Louis', 2, 7000],
+            ['assets/repes/hero/dakar-pirogues.webp', 'Pirogues de pêche colorées à Dakar', 'Colourful fishing boats in Dakar', 'Pirogues traditionnelles — Dakar', 'Traditional pirogues — Dakar', 3, 7000],
+            ['assets/repes/hero/pirogues-africaines.webp', 'Pirogues de pêche artisanale en mer', 'Small-scale fishing boats at sea', 'Pêche artisanale — Atlantique ouest-africain', 'Small-scale fisheries — West African Atlantic', 4, 7000],
+            ['assets/repes/ai-media/slide-1.webp', 'Vue aérienne d\'un village de pêcheurs et de ses centaines de pirogues colorées', 'Aerial view of a fishing village and its hundreds of colourful pirogues', 'Le littoral sénégalais et ses communautés de pêche artisanale', 'The Senegalese coast and its small-scale fishing communities', 5, 8000],
+            ['assets/repes/ai-media/slide-2.webp', 'Pirogues de pêche artisanale dispersées sur l\'océan', 'Small-scale fishing pirogues scattered across the ocean', 'La pêche artisanale au large des côtes sénégalaises', 'Small-scale fisheries off the Senegalese coast', 6, 8000],
+            ['assets/repes/ai-media/slide-3.webp', 'Pirogue tirant son filet au coucher du soleil', 'Pirogue hauling its net at sunset', 'Le travail des pêcheurs au coucher du soleil', 'Fishers at work at sunset', 7, 8000],
             ['assets/repes/ai-media/ambiance.mp4', 'Ambiance vidéo du littoral sénégalais', 'Senegalese coastal ambience video', 'Le Sénégal, terre de pêcheurs', 'Senegal, land of fishers', 8, 10000],
         ] as $slide) {
             \App\Models\HeroSlide::firstOrCreate(['image_path' => $slide[0]], [
@@ -170,9 +170,9 @@ class DatabaseSeeder extends Seeder
         // Galerie photographique publique — photographies authentiques du Sénégal (licences libres)
         foreach ([
             ['assets/repes/hero/pecheurs.webp', 'Pêcheurs sénégalais tirant un filet', 'Senegalese fishers pulling a net', 1],
-            ['assets/repes/hero/saint-louis-flotte.jpg', 'Flotte de pêche de Saint-Louis', 'Saint-Louis fishing fleet', 2],
-            ['assets/repes/hero/dakar-pirogues.jpg', 'Pirogues colorées de Dakar', 'Colourful pirogues of Dakar', 3],
-            ['assets/repes/hero/pirogues-africaines.jpg', 'Pêche artisanale en mer', 'Small-scale fisheries at sea', 4],
+            ['assets/repes/hero/saint-louis-flotte.webp', 'Flotte de pêche de Saint-Louis', 'Saint-Louis fishing fleet', 2],
+            ['assets/repes/hero/dakar-pirogues.webp', 'Pirogues colorées de Dakar', 'Colourful pirogues of Dakar', 3],
+            ['assets/repes/hero/pirogues-africaines.webp', 'Pêche artisanale en mer', 'Small-scale fisheries at sea', 4],
         ] as $g) {
             \App\Models\GalleryItem::firstOrCreate(['image_path' => $g[0]], [
                 'title_fr' => $g[1], 'title_en' => $g[2], 'sort_order' => $g[3], 'is_published' => true,
