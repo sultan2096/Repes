@@ -37,6 +37,10 @@ class DatabaseSeeder extends Seeder
             );
         }
 
+        // Contenu editorial reel (pages, hero, galerie, reseaux sociaux) :
+        // requis en production, ce ne sont PAS des donnees de demonstration.
+        $this->productionContent();
+
         if (app()->environment(['local', 'testing']) || env('REPES_SEED_DEMO', false)) {
             $this->demoData();
         }
@@ -111,6 +115,10 @@ class DatabaseSeeder extends Seeder
             'owner_id' => $agent->id, 'status' => 'planned',
         ]);
 
+    }
+
+    private function productionContent(): void
+    {
         Page::firstOrCreate(['slug' => 'programme'], [
             'title_fr' => 'Le programme O5 Sénégal EJF 2026',
             'title_en' => 'The O5 Senegal EJF 2026 programme',
