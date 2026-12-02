@@ -2,6 +2,9 @@
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="scroll-smooth">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="{{ asset('assets/repes/logos/favicon-32.png') }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ asset('assets/repes/logos/favicon-180.png') }}">
+<link rel="icon" type="image/png" sizes="192x192" href="{{ asset('assets/repes/logos/favicon-192.png') }}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>@yield('title', __('repes.portal_title'))</title>
 <meta name="description" content="@yield('meta_description', __('repes.portal.intro'))">
