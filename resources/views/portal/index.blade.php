@@ -398,7 +398,13 @@
         <p class="mt-2 text-center text-sm text-slate-500">{{ __('repes.portal.partners_subtitle') }}</p>
         <ul class="mt-10 flex flex-wrap items-stretch justify-center gap-4">
             @foreach($partners as $partner)
-            <li class="flex min-w-[180px] items-center justify-center rounded-[20px] bg-slate-50 px-7 py-6 text-center font-display text-sm font-semibold text-[#0B2D4A] ring-1 ring-slate-100 transition hover:-translate-y-1 hover:bg-white hover:shadow-lg" data-reveal>{{ $partner->name }}</li>
+            <li class="flex h-24 w-52 items-center justify-center rounded-[20px] bg-white px-6 py-4 ring-1 ring-slate-100 transition hover:-translate-y-1 hover:shadow-lg" data-reveal title="{{ $partner->name }}">
+                @if($partner->logo)
+                <img src="{{ asset($partner->logo) }}" alt="{{ $partner->name }}" loading="lazy" class="max-h-16 max-w-full object-contain">
+                @else
+                <span class="text-center font-display text-sm font-semibold text-[#0B2D4A]">{{ $partner->name }}</span>
+                @endif
+            </li>
             @endforeach
         </ul>
     </div>

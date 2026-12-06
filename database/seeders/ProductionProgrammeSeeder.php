@@ -43,12 +43,29 @@ class ProductionProgrammeSeeder extends Seeder
         }
 
         // Partenaires réels du réseau, documentés par les activités 2025-2026
-        foreach ([
-            'PNUD', 'ONUDI', 'IPAR', 'CRADESC', 'UNICEF', 'CONAFE', 'ASI — Action Solidaire Internationale',
-            'Natural Justice', 'PRCM', 'Enda Énergie', 'IIED', 'Comic Relief', 'Terranga Lab',
-            'Fondation Heinrich Böll', 'Afrobarometer', 'Université Côte d’Azur',
-        ] as $name) {
-            Partner::firstOrCreate(['name' => $name], ['active' => true]);
+        $partenairesLogos = [
+            'PNUD' => 'pnud.png',
+            'ONUDI' => 'onudi.png',
+            'IPAR' => 'ipar.png',
+            'CRADESC' => 'cradesc.png',
+            'UNICEF' => 'unicef.png',
+            'CONAFE' => 'conafe.png',
+            'ASI — Action Solidaire Internationale' => 'asi.png',
+            'Natural Justice' => 'natural-justice.png',
+            'PRCM' => 'prcm.png',
+            'Enda Énergie' => 'enda-energie.png',
+            'IIED' => 'iied.png',
+            'Comic Relief' => 'comic-relief.png',
+            'Terranga Lab' => 'terranga-lab.png',
+            'Fondation Heinrich Böll' => 'heinrich-boll.svg',
+            'Afrobarometer' => 'afrobarometer.svg',
+            'Université Côte d’Azur' => 'univ-cotedazur.png',
+        ];
+        foreach ($partenairesLogos as $name => $logo) {
+            Partner::updateOrCreate(['name' => $name], [
+                'active' => true,
+                'logo' => 'assets/repes/partenaires/' . $logo,
+            ]);
         }
 
         if (! $ownerId) {
