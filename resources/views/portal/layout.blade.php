@@ -170,5 +170,24 @@
     </div>
 </footer>
 <x-repes-ai-chatbot />
+<script>
+document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-copy-link]');
+    if (!btn) return;
+    var url = btn.getAttribute('data-copy-link');
+    var done = function () {
+        btn.classList.add('!bg-emerald-600');
+        setTimeout(function () { btn.classList.remove('!bg-emerald-600'); }, 1500);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(function () {});
+    } else {
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); done(); } catch (err) {}
+        document.body.removeChild(ta);
+    }
+});
+</script>
 </body>
 </html>
