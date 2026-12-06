@@ -183,15 +183,18 @@ Le programme se déploie sur la période 2026-2030 selon trois axes d\'intervent
 
         // Galerie photographique publique — photographies authentiques du Sénégal (licences libres)
         foreach ([
-            ['assets/repes/hero/pecheurs.webp', 'Pêcheurs sénégalais tirant un filet', 'Senegalese fishers pulling a net', 1],
-            ['assets/repes/hero/saint-louis-flotte.webp', 'Flotte de pêche de Saint-Louis', 'Saint-Louis fishing fleet', 2],
-            ['assets/repes/hero/dakar-pirogues.webp', 'Pirogues colorées de Dakar', 'Colourful pirogues of Dakar', 3],
-            ['assets/repes/hero/pirogues-africaines.webp', 'Pêche artisanale en mer', 'Small-scale fisheries at sea', 4],
+            ['assets/repes/hero/pecheurs.webp', 'Pêcheurs sénégalais tirant un filet', 'Senegalese fishers pulling a net', 5],
+            ['assets/repes/hero/saint-louis-flotte.webp', 'Flotte de pêche de Saint-Louis', 'Saint-Louis fishing fleet', 6],
+            ['assets/repes/hero/dakar-pirogues.webp', 'Pirogues colorées de Dakar', 'Colourful pirogues of Dakar', 7],
+            ['assets/repes/hero/pirogues-africaines.webp', 'Pêche artisanale en mer', 'Small-scale fisheries at sea', 8],
         ] as $g) {
             \App\Models\GalleryItem::firstOrCreate(['image_path' => $g[0]], [
                 'title_fr' => $g[1], 'title_en' => $g[2], 'sort_order' => $g[3], 'is_published' => true,
             ]);
         }
+
+        $this->call(ProductionProgrammeSeeder::class);
+        $this->call(ActualitesSeeder::class);
 
         // Réseaux sociaux officiels du REPES — modifiables depuis le back-office
         $socialLinks = [

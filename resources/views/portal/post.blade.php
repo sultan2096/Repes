@@ -2,7 +2,7 @@
 @section('title', $post->localizedTitle() . ' — ' . __('repes.portal_title'))
 @section('meta_description', Str::limit(strip_tags($post->localizedBody()), 160))
 @section('og_type', 'article')
-@if($post->image)@section('og_image', Storage::url($post->image))@endif
+@if($post->image)@section('og_image', $post->imageUrl())@endif
 
 @section('content')
 @php
@@ -20,11 +20,23 @@
 
     <h1 class="mt-3 font-display text-3xl font-bold leading-tight text-[#0B2D4A] sm:text-4xl">{{ $post->localizedTitle() }}</h1>
 
-    @if($post->image)<img src="{{ Storage::url($post->image) }}" alt="{{ $post->localizedTitle() }}" class="mt-6 w-full rounded-[20px] object-cover shadow-md" loading="lazy">@endif
+    @if($post->image)<img src="{{ $post->imageUrl() }}" alt="{{ $post->localizedTitle() }}" class="mt-6 w-full rounded-[20px] object-cover shadow-md" loading="lazy">@endif
 
     <div class="prose prose-slate mt-6 max-w-none rounded-[20px] bg-white p-8 leading-relaxed text-slate-700 shadow-md">
         {!! nl2br(e($post->localizedBody())) !!}
     </div>
+
+    @if($post->videoUrl())
+    <video class="mt-6 w-full rounded-[20px] bg-black shadow-md" controls playsinline preload="metadata" src="{{ $post->videoUrl() }}"></video>
+    @endif
+
+    @if(count($post->galleryUrls()) > 1)
+    <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3" aria-label="{{ __('repes.portal.gallery') }}">
+        @foreach(array_slice($post->galleryUrls(), 1) as $url)
+        <li><a href="{{ $url }}" target="_blank" rel="noopener"><img src="{{ $url }}" alt="{{ $post->localizedTitle() }}" loading="lazy" class="aspect-[4/3] w-full rounded-[16px] object-cover shadow-md transition hover:scale-[1.02]"></a></li>
+        @endforeach
+    </ul>
+    @endif
 
     {{-- Partage --}}
     <div class="mt-6 flex flex-wrap items-center gap-3 rounded-[20px] bg-white p-5 shadow-md">
@@ -48,7 +60,7 @@
     <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @foreach($similar as $post)
         <article class="group overflow-hidden rounded-[20px] bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl" data-reveal>
-            @if($post->image)<img src="{{ Storage::url($post->image) }}" alt="" class="h-36 w-full object-cover" loading="lazy">@endif
+            @if($post->image)<img src="{{ $post->imageUrl() }}" alt="" class="h-36 w-full object-cover" loading="lazy">@endif
             <div class="p-5">
                 <time class="text-xs font-semibold uppercase tracking-wider text-[#128C8A]" datetime="{{ $post->published_at?->toDateString() }}">{{ $post->published_at?->translatedFormat('d F Y') }}</time>
                 <h3 class="mt-2 font-display text-base font-bold text-[#0B2D4A]">

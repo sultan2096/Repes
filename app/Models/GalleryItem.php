@@ -28,4 +28,9 @@ class GalleryItem extends Model
         }
         return asset('storage/' . $path);
     }
+
+    public function isVideo(): bool
+    {
+        return str_ends_with(strtolower($this->image_path), '.mp4');
+    }
 }

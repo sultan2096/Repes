@@ -18,7 +18,7 @@
     <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @forelse($posts as $post)
         <article class="group flex flex-col overflow-hidden rounded-[20px] bg-white shadow-md transition hover:-translate-y-1 hover:shadow-xl" data-reveal>
-            @if($post->image)<img src="{{ Storage::url($post->image) }}" alt="" class="h-44 w-full object-cover" loading="lazy">
+            @if($post->image)<img src="{{ $post->imageUrl() }}" alt="" class="h-44 w-full object-cover" loading="lazy">
             @else<div class="h-44 bg-gradient-to-br from-[#0B2D4A] to-[#128C8A]" aria-hidden="true"></div>@endif
             <div class="flex flex-1 flex-col p-5">
                 <div class="flex flex-wrap items-center gap-2">

@@ -6,7 +6,11 @@
     <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         @forelse($items as $item)
         <li class="overflow-hidden rounded-[20px] bg-white shadow-md transition hover:-translate-y-1 hover:shadow-lg">
+            @if($item->isVideo())
+            <video class="h-56 w-full bg-black object-cover" controls playsinline preload="metadata" src="{{ $item->imageUrl() }}#t=0.5"></video>
+            @else
             <img class="h-56 w-full object-cover" loading="lazy" src="{{ $item->imageUrl() }}" alt="{{ $item->localizedTitle() }}">
+            @endif
             @if($item->title_fr)<p class="p-4 text-sm font-semibold text-[#0B2D4A]">{{ $item->localizedTitle() }}</p>@endif
         </li>
         @empty

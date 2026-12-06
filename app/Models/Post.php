@@ -7,9 +7,9 @@ use Illuminate\Support\Str;
 
 class Post extends Model
 {
-    protected $fillable = ['title_fr','title_en','body_fr','body_en','status','published_at','author_id','image','category','author_name','slug'];
+    protected $fillable = ['title_fr','title_en','body_fr','body_en','status','published_at','author_id','image','category','author_name','slug','images','video'];
 
-    protected $casts = ['published_at' => 'datetime'];
+    protected $casts = ['published_at' => 'datetime', 'images' => 'array'];
 
     protected static function booted(): void
     {
@@ -41,5 +41,28 @@ class Post extends Model
     public function authorLabel(): string
     {
         return $this->author_name ?: 'REPES';
+    }
+
+    public static function mediaUrl(?string $path): ?string
+    {
+        if (! $path) {
+            return null;
+        }
+        return str_starts_with($path, 'assets/') ? asset($path) : asset('storage/' . $path);
+    }
+
+    public function imageUrl(): ?string
+    {
+        return static::mediaUrl($this->image);
+    }
+
+    public function videoUrl(): ?string
+    {
+        return static::mediaUrl($this->video);
+    }
+
+    public function galleryUrls(): array
+    {
+        return collect($this->images ?? [])->map(fn ($p) => static::mediaUrl($p))->filter()->values()->all();
     }
 }

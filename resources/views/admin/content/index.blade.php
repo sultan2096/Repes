@@ -34,7 +34,7 @@
             @foreach($posts as $post)
             <details class="group py-3">
                 <summary class="flex cursor-pointer flex-wrap items-center gap-3 text-sm">
-                    @if($post->image)<img src="{{ asset('storage/'.$post->image) }}" alt="" class="h-10 w-14 rounded-lg object-cover">@endif
+                    @if($post->image)<img src="{{ $post->imageUrl() }}" alt="" class="h-10 w-14 rounded-lg object-cover">@endif
                     <span class="font-semibold text-slate-700">{{ $post->title_fr }}</span>
                     <x-status-badge :status="$post->status" />
                     <span class="text-xs text-slate-400">{{ $post->published_at?->format('d/m/Y') }}</span>
